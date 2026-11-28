@@ -49,13 +49,14 @@
   \label{#1}}
 
 % A figure's note (Chris, 2026-11-27 14:36:37 EST): a paragraph beginning "Note:" under the figure, in smaller type,
-% as close under the figure as it can be set. Each figure's PDF keeps a white margin of at least 7.6pt (as printed)
-% below its lowest mark, so the note is raised 6pt into it. The web page does the same in proportion to the page's
-% width: TractableBufferStock.cfg styles p.fignote.
+% as close under the figure as it can be set. It starts where the figure's box ends, so the only space between them
+% is the white margin inside the figure itself. It is not raised into that margin: in the book's dark mode, where
+% a figure stays white and text turns light, the raised first line was half hidden (Chris, 2026-11-28 11:35:09 EST;
+% the fix approved at 11:47:54). TractableBufferStock.cfg styles the web page's p.fignote the same way.
 \ifdefined\HCode
   \newcommand{\FigNote}[1]{\ifvmode\IgnorePar\fi\EndP\HCode{<p class="fignote">}\IgnorePar Note: #1\HCode{</p>}}
 \else
-  \newcommand{\FigNote}[1]{\par\nointerlineskip\vspace{-6pt}{\small\noindent Note: #1\par}}
+  \newcommand{\FigNote}[1]{\par\nointerlineskip{\small\noindent Note: #1\par}}
 \fi
 
 % A note that is a margin note in the book's chapter prints as a footnote here (the book's rule
