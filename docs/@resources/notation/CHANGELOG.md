@@ -3,6 +3,37 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.1.1 — 2026-11-28
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\DiscFacMaxGICTBS`, β̄_TBS.** Its gloss said "below it the model has a solution", as if the bound were a
+  condition for a solution. It is not: given the RIC, the employed consumer's consumption function exists where
+  the GIC-TBS fails (β ≥ β̄_TBS), because G̊ < R there, so human wealth is finite even if income grew by G̊
+  forever (TractableBufferStock's appendix, "The Δc^e = 0 Locus Exists Under the Weaker GIC-TBS"). The GIC-TBS
+  is the condition for the Δc^e = 0 locus to exist and slope upward, and the gloss now says that. The owner, in
+  the cc:course-choice session (as relayed by it), 2026-11-22 21:02:57 EST, choosing from a menu: "Fix the
+  gloss; keep the label (Recommended)". The label, TractableBufferStock's `eq:GICExistsSoln`, keeps its name.
+  As for capital-share's gloss in v14.2.0, the gloss says when it changed and the row's 2026-11-18 ruling stays.
+
+## v15.1.0 — 2026-11-28
+
+MINOR: the end-of-period macros take the stage notation's names, ending in Cntn. Nothing prints differently and
+nothing is removed: the old names stay as retired aliases.
+- **`\hNrmCntn`** (h_≻) is end-of-period human wealth's macro; `\hNrmEnd` is a retired alias.
+- **`\vCntn`** (v_≻), the shortcuts' name already, is the end-of-period value function's macro; `\vEndFunc` is a
+  retired alias.
+- **New rows:** `\cCntn` (c_≻), the consumed function; `\CCntn` (C_≻) and `\VCntn` (V_≻), the capitals.
+  `\cEndFunc` and `\CEndFunc` stay in `econark-shortcuts.sty` as retired aliases. No shared file defined
+  `\VEndFunc`, so it has no alias.
+- The …Cntn macros are unbraced, as `\vCntn` always was: `\cCntn^{a}` stacks the superscript over the mark, and a
+  period index is written out, `\cFunc_{\cntn,t}`. The retired aliases are braced, so an older `\cEndFunc_{t}`
+  still compiles. They go once no maintained document writes them (SolvingMicroDSOPs still does).
+
+The owner, in the cc_econ-ark-tools session on ccarroll (as relayed), 15:25:07 EST: "we should retire \vEndFunc and
+\CEndFunc and \VEndFunc and \cEndFunc in favor of \vCntn and \CCntn and \VCntn and \cCntn"; in this session,
+19:15:36 EST, giving this session the work; 19:21:20 EST, choosing "Keep as aliases", "Rename to \hNrmCntn" and
+"Push and merge on green".
+
 ## v15.0.0 — 2026-11-28
 
 MAJOR: four existing prints change. End-of-period objects carry the subscript ≻ (`\succ`, the shortcuts'
