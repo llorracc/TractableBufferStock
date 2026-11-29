@@ -78,8 +78,7 @@ At $\GPFachFix=1$ both terms are zero: the two loci are parallel, and no target 
 
 For any fixed $\urate$ and $\WGroFac$ and $\Rfree$ we can find some $\WGroShortfall$ for which $\WGroFac = \Rfree (1-\WGroShortfall \urate)$, and using this $\WGroShortfall$ it turns out to be useful to rewrite
 \begin{equation}\begin{gathered}\begin{aligned}
-  \RNrmByG^{-1} & =  \WGroFachFix/\Rfree
-\\ & =  \frac{\WGroFac}{\Rfree(1-\urate)}
+  \RNrmByG^{-1} & =  \WGroFachFix/\Rfree =  \frac{\WGroFac}{\Rfree(1-\urate)}
 \\ & =  \frac{\Rfree(1-\WGroShortfall \urate)}{\Rfree(1-\urate)}
 \\ & =  (1-\WGroShortfall \urate + \urate - \urate)/(1-\urate)
 \\ & =  (1-\urate+(1-\WGroShortfall) \urate)/(1-\urate)
@@ -119,7 +118,10 @@ In the case where the $\FHWChFix$~holds ($\WGroShortfall > 1$), we need the righ
     \MPC \straight & >  (\WGroShortfall-1)\urate/(1-\urate)
 \\   \straight & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)
 \\   \straight^{\CRRA} & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}
-\\  (\GPFachFix^{-\CRRA}-1)\urate^{-1} = \straight^{\CRRA}-1 & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1
+\end{aligned}\end{gathered}\end{equation}
+or, subtracting 1 from both sides,
+\begin{equation}\begin{gathered}\begin{aligned}
+  (\GPFachFix^{-\CRRA}-1)\urate^{-1} = \straight^{\CRRA}-1 & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1
 \\  (\GPFachFix^{-\CRRA}-1) & >  \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right]
 \\  \GPFachFix^{-\CRRA} & >  1  + \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right]
 \\  \GPFachFix & <  \left\{1  + \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right] \right\}^{-1/\CRRA} \label{eq:GPFacRawReqForTarget}
@@ -143,7 +145,10 @@ The apparently harder case is when $\WGroShortfall>1$ and $\urate > 0$.  But not
 \\  \left(\frac{(\WGroShortfall-1)\urate}{(1-\RPFac) (1-\urate)}\right) & =  1
 \\  \left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right) & =  1-\RPFac
 \\  1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right) & =  \RPFac
-\\                  \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right] & =  (\Rfree \DiscFac)^{1/\CRRA}/\Rfree
+\end{aligned}\end{gathered}\end{equation}
+and, substituting for $\RPFac$,
+\begin{equation}\begin{gathered}\begin{aligned}
+                    \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right] & =  (\Rfree \DiscFac)^{1/\CRRA}/\Rfree
 \\  \Rfree^{\CRRA}  \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right]^{\CRRA} & =  (\Rfree \DiscFac)
 \\  \Rfree^{\CRRA-1}\left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right]^{\CRRA} & =  \DiscFacMaxGICWhenFHWCTBSHolds \label{eq:DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied}
 .\end{aligned}\end{gathered}\end{equation}
@@ -196,7 +201,10 @@ If a target value $\mTrgNrm$ exists it will be at the point of intersection betw
 \\  \left(\RNrmByG\left\{\frac{\cLocusSlope}{1+\cLocusSlope}-1\right\}+1\right)\mTrgNrm^{\hideSup} & =  1
 \\  \left(\RNrmByG\left\{\frac{\cLocusSlope-(1+\cLocusSlope)}{1+\cLocusSlope}\right\}+\frac{1+\cLocusSlope}{1+\cLocusSlope}\right)\mTrgNrm^{\hideSup} & =  1
 \\  \left(\frac{1+\cLocusSlope-\RNrmByG}{1+\cLocusSlope}\right)\mTrgNrm^{\hideSup} & =  1
-\\  \mTrgNrm^{\hideSup} & =  \left(\frac{1+\cLocusSlope}{1+\cLocusSlope-\RNrmByG}\right)
+\end{aligned}\end{gathered}\end{equation}
+so that
+\begin{equation}\begin{gathered}\begin{aligned}
+    \mTrgNrm^{\hideSup} & =  \left(\frac{1+\cLocusSlope}{1+\cLocusSlope-\RNrmByG}\right)
 \\  \mTrgNrm^{\hideSup} & =  \left(\frac{1+\cLocusSlope+\RNrmByG-\RNrmByG}{1+\cLocusSlope-\RNrmByG}\right)
 \\ & =  1 + \left(\frac{\RNrmByG}{1+\cLocusSlope-\RNrmByG}\right)
 \\ & =  1 + \left(\frac{\Rfree}{\WGroFachFix+\cLocusSlope\WGroFachFix-\Rfree}\right)  \label{eq:mTarget}
@@ -224,9 +232,7 @@ We now show that the RIC and $\GIChFix$~ensure that the denominator of the fract
  \\& >   \WGroFachFix+\Rfree \left(1-\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)
 \left(\frac{(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\WGroFachFix})^{-\CRRA}-1}{1}+1\right)^{1/\CRRA}-\Rfree
  \\& =  \WGroFachFix+\Rfree\left(1-\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)\frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}-\Rfree
- \\& =  \WGroFachFix+\Rfree \frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}- \WGroFachFix - \Rfree
- \\& =  \Rfree \left(\frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}-1\right)
- \\& >  0.
+ \\& =  \WGroFachFix+\Rfree \frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}- \WGroFachFix - \Rfree =  \Rfree \left(\frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}-1\right) >  0.
 \end{aligned}\end{gathered}\end{equation}
 
 The bound replaces $\urate$ by 1 only where it divides $\GPFachFix^{-\CRRA}-1$; since $\WGroFachFix$ and $\GPFachFix$ also depend on $\urate$, it says nothing about how the denominator changes with $\urate$.
