@@ -34,5 +34,6 @@ Interpretation" summarizes. In the book, it is a Supplemental Note, on the site 
 | The computed results: the notebook's checks and figures | `reproduce/computed.sh`, or in a container, `docker build --load -f reproduce/Dockerfile -t tractable-buffer-stock . && docker run --rm tractable-buffer-stock` | Python 3.12, `uv` or Docker |
 | Where the handout, its appendix and its note differ from the chapter, its appendix and its Supplemental Note | `./check-book-sync.py` | Python 3 |
 | Objects written with their notation macros, in all three documents | `./check-object-macros.py` | Python 3 |
+| Every link and image in the web pages, and the PDFs Pages serves | `./check-web.py`, or with `--no-external` or `--no-live` to skip the links to other sites or what Pages serves | Python 3 |
 
 `docs/` is the web page's folder. It also holds copies of this repository's other files.
