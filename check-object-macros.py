@@ -13,10 +13,23 @@ Two checks:
   Euler's e, the differential d, an operator, the generic variables of a math fact) or is a throwaway letter (Chris,
   2026-11-11: a regression's or a fitted function's coefficients, a small perturbation). ALLOWED lists each, with
   where it is allowed and why.
-- **A function's macro used as a number:** a \\xFunc or \\XFunc with a date subscript and no argument, as in
-  \\VFunc_{t}. The function's macro names the function; the number is another object, with a macro of its own. Chris,
-  2026-11-15 10:45:09 EST, of value: "It can be \\vLvl_{t} or \\VLvl_{t} but \\vFunc_{t} is the value function always
-  and everywhere (nonitalic roman)". A function named with its date, not used as a number, goes in FUNC_ALLOWED.
+- **A function's macro without its argument:** a \\xFunc or \\XFunc with a date subscript and no argument, as in
+  \\VFunc_{t}. Fix it by writing the argument, \\VFunc_{t}(...), or (\\cdot) where the function itself is meant: a
+  function stays upright and never becomes an italic quantity's macro. Chris, 2026-11-30 11:13:23 EST (typed in the
+  workspace-course-choice session): "Our universal notational convention is that functions are upright Roman letters,
+  and quantities are italic.  Your change makes the value function render as a scalar quantity instead of a
+  function.  Wherever that notational convention is set, reinforce the strictness with which we want to implement it, so
+  this kind of mistake will be less likely in the future." The ruling is functions-upright-strictly, in
+  workspace-course-choice's notation/rulings.yml and notation/schema-2026-11-15/notation-schema.md, Shape (C). It holds
+  for the whole book and every handout connected to it, not for this handout alone: Chris, 2026-11-30 11:39:55 EST
+  (typed in this repository's session): "This was not intended as a ruling specific to the TractableBufferStock context;
+  it was meant to apply for the entire book and all the connected handouts." A number's macro (\\vNrm_{t}, \\VLvl_{t})
+  is only for a value at a point, where the text says what it is the value of; when it is unclear whether an object is a
+  function or a number, ask, and never guess toward italic. Until that ruling this check advised writing "the number's
+  own macro", and that advice turned BlanchardFiniteHorizon's argument-less value function \\VFunc_{t} into an italic
+  number. Chris, 2026-11-15 10:45:09 EST, of value: "It can be \\vLvl_{t} or \\VLvl_{t} but \\vFunc_{t} is the value
+  function always and everywhere (nonitalic roman)". FUNC_ALLOWED is for a function that must stand without an argument,
+  with the reason; a FUNC_HELD flag resolves toward the function.
 
 HELD and FUNC_HELD list what waits for a decision of Chris's; it is reported, and doesn't fail the check. An entry of
 any list that no longer matches anything fails it, so the lists can't go stale.
@@ -63,8 +76,8 @@ HELD = [
      ' its macro, \\cFunc, prints an upright c (a symbol batch)'),
 ]
 
-# Functions' macros used as numbers. (macro, where, why): the macro, as a pattern; where, a pattern searched in the
-# math around it (its whole equation).
+# Functions' macros without their argument. (macro, where, why): the macro, as a pattern; where, a pattern searched
+# in the math around it (its whole equation).
 FUNC_ALLOWED = []
 FUNC_HELD = []
 
@@ -140,8 +153,8 @@ def raw_letters(text, spans):
                 yield s + m.start(), tok
 
 
-def functions_as_numbers(text, spans):
-    """Yield (offset, the macro with its scripts, its whole equation) for each function's macro used as a number."""
+def functions_without_argument(text, spans):
+    """Yield (offset, the macro with its scripts, its whole equation) for each dated function's macro with no argument."""
     for s, e in spans:
         span = text[s:e]
         for m in FUNC.finditer(span):
@@ -172,7 +185,7 @@ def check(path, problems, held_found, used):
         else:
             used.add(hit)
 
-    for pos, macro, equation in functions_as_numbers(text, spans):
+    for pos, macro, equation in functions_without_argument(text, spans):
         hit = next((('func allowed', k) for k, (what, where, _) in enumerate(FUNC_ALLOWED)
                     if re.match(what, macro) and re.search(where, equation)), None)
         if hit is None:
@@ -181,9 +194,11 @@ def check(path, problems, held_found, used):
             if hit:
                 held_found.setdefault(hit, []).append(line_of(pos))
         if hit is None:
-            problems.append(f'{name}:{line_of(pos)}: {macro} is a function\'s macro used as a number (no argument). '
-                            'Write the number\'s own macro; if it names the function, add it to FUNC_ALLOWED with the '
-                            'reason')
+            problems.append(f'{name}:{line_of(pos)}: {macro} is a function\'s macro without its argument. Write its '
+                            'argument, as in \\VFunc_{t}(...), or (\\cdot) where the function itself is meant: a '
+                            'function stays upright and never becomes an italic quantity\'s macro '
+                            '(functions-upright-strictly). Unsure whether it is a function or a number? Ask; never '
+                            'guess toward italic')
         else:
             used.add(hit)
 
