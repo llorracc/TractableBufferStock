@@ -71,10 +71,7 @@ ALLOWED = [
 ]
 
 # (letter, where, why it waits): raw object letters left for a decision of Chris's, which the macro would anticipate.
-HELD = [
-    ('c', r'\\tilde\{\\mathbf\{\[\[c\]\]\}\}', "reverse shooting's approximation to the consumption function, a bold c:"
-     ' its macro, \\cFunc, prints an upright c (a symbol batch)'),
-]
+HELD = []
 
 # Functions' macros without their argument. (macro, where, why): the macro, as a pattern; where, a pattern searched
 # in the math around it (its whole equation).
