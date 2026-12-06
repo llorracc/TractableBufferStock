@@ -22,7 +22,8 @@ appendix, "the handout" and "the handout's" are accepted wherever the page says 
 "the chapter's": the appendix names the document it belongs to.
 
 It compares the title, the wording (headings, equations, notes and figure captions), equation
-labels, citations, external links, the figures, the notebook beside the chapter, and the symbols
+labels, citations, external links (the handout's link into the book's site against the chapter's
+link to a label on that page), the figures, the notebook beside the chapter, and the symbols
 the macros render. It ignores macro names that render the same, a macro that prints a single
 letter or symbol against that symbol written raw (rule D's conversions), quotation marks and
 emphasis, and does not compare the bibliography's entries or the second argument of a heading's
@@ -66,6 +67,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = 'https://raw.githubusercontent.com/intertemporal-choice/intertemporal-choice.github.io/{ref}/{path}'
+BOOK_SITE = 'https://intertemporal-choice.github.io/'  # the book's pages, which the handout can link
 CHAPTER = 'content/consumption/TractableBufferStock'
 HANDOUT = 'TractableBufferStock.tex'
 # Where the shared text starts, in both, and where the handout's ends.
@@ -461,9 +463,21 @@ def compare_marks(plain, md, problems, links_used):
     # HAND_REWRITES has turned them into the tokens the chapter's links to the same sections become.
     for pattern, replacement in HAND_REWRITES:
         plain = re.sub(pattern, replacement, plain)
-    h_links = {text: url for url, text in re.findall(r'\\href\{([^}]*)\}\{([^}]*)\}', plain) if url not in CROSS_LINKS}
+    # In a LaTeX argument, such as a footnote's, a URL writes % and # as \% and \#: compare the address it links
+    # to. A link's text writes its dashes as TeX's -- and ---.
+    h_links = {text.replace('---', '—').replace('--', '–'): url.replace('\\%', '%').replace('\\#', '#')
+               for url, text in re.findall(r'\\href\{([^}]*)\}\{([^}]*)\}', plain) if url not in CROSS_LINKS}
     # A link's text in code font is `x` in the chapter and \texttt{\href{..}{x}} in the handout: compare x.
     b_links = {text.strip('`'): url for text, url in re.findall(r'\[([^\]]*)\]\(([^)#][^)]*)\)', md)}
+    # The chapter's link to a label on another of the book's pages, [text](#fig:Name), is the handout's link to
+    # that page of the book's site, at the label's anchor, #fig-name (first, the saddle-path note's link to the
+    # Ramsey-Cass-Koopmans figure, 2026-12-06).
+    b_label_links = {text.strip('`'): label for text, label in re.findall(r'\[([^\]]*)\]\(#([^)]+)\)', md)}
+    for text, url in list(h_links.items()):
+        if text not in b_links and text in b_label_links and url.startswith(BOOK_SITE):
+            del h_links[text]
+            if url.partition('#')[2] != re.sub(r'[^a-z0-9]+', '-', b_label_links[text].lower()):
+                problems.append(f'Link "{text}":\n    book:    #{b_label_links[text]}\n    handout: {url}')
     for text in sorted(set(b_links) | set(h_links)):
         b_url, h_url = b_links.get(text), h_links.get(text)
         if h_url is None and text in ACCEPTED_LINKS:
