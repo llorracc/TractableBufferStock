@@ -108,7 +108,7 @@ PFCRRA = ('each document points to the perfect-foresight material its own way: t
 ACCEPTED_REWRITES = [
     (r'(?:[Tt]he )?\[[Pp]erfect foresight CRRA\]\(#sec:PerfForesightCRRA\)(?: section)?', 'PFCRRAREF', PFCRRA),
     (r'\[appendix to perfect foresight CRRA\]\(#sec:\w+\)', 'appendix to PFCRRAREF', PFCRRA),
-    (r"\bthe chapter's (?=\[notebook\])", "the handout's ", NBSELF_REWRITE),
+    (r"\b([Tt]he) chapter's (?=\[notebook\])", r"\1 handout's ", NBSELF_REWRITE),
     (r"\b([Tt]his) chapter's figures", r"\1 handout's figures", NBSELF_REWRITE),
     (r"\b([Tt]he) chapter's notebook\b", r"\1 handout's notebook", NBSELF_REWRITE),
     # The appendix's value function links the perfect-foresight model's closed-form value (finding 8 of the
