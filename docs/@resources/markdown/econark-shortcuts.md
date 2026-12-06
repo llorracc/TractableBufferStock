@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.2.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.5.1) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -374,7 +374,8 @@
 \newcommand{\Risky}{\mathbf{R}}
 \newcommand{\risky}{\mathbf{r}}
 \newcommand{\riskyELog}{\risky}
-\newcommand{\riskyELev}{\boldsymbol{r}}
+\newcommand{\riskyELvl}{\boldsymbol{r}}
+\newcommand{\riskyELev}{\riskyELvl}
 \newcommand{\riskyshare}{{\varsigma}}
 \newcommand{\splurge}{\gimel}
 \newcommand{\riskyvar}{\std^{2}_{\risky}}
@@ -393,9 +394,10 @@
 \newcommand{\PDV}{{\mathbb{P}}}
 \newcommand{\Wage}{{\mathsf{W}}}
 \newcommand{\wage}{{\mathsf{w}}}
-\newcommand{\TaxRte}{\tau}
-\newcommand{\tax}{\tau}
-\newcommand{\taxFree}{\cancel{\tax}}
+\newcommand{\taxRte}{\tau}
+\newcommand{\TaxRte}{\taxRte}
+\newcommand{\tax}{\taxRte}
+\newcommand{\taxFree}{\cancel{\taxRte}}
 \newcommand{\Alt}{\grave}
 \newcommand{\urate}{{\mho}}
 \newcommand{\erate}{{\cancel{\mho}}}
@@ -448,7 +450,10 @@
 \newcommand{\kapRent}{\varkappa}
 \newcommand{\VFuncCts}{\mathcal{V}}
 \newcommand{\GovSpend}{X}
-\newcommand{\TaxLev}{T}
+\newcommand{\TaxLump}{\mathsf{T}}
+\newcommand{\taxLump}{\mathsf{t}}
+\newcommand{\TaxLvl}{T}
+\newcommand{\TaxLev}{\TaxLvl}
 \newcommand{\age}{\mathrm{s}}
 \newcommand{\Debt}{D}
 \newcommand{\Knwl}{\mathcal{K}}
@@ -458,6 +463,8 @@
 \newcommand{\hCapAvg}{\hCap_{\mathrm{a}}}
 \newcommand{\extElas}{\eta}
 \newcommand{\hCapProd}{\phi}
+\newcommand{\kBroad}{\widehat{\kLvl}}
+\newcommand{\PtyBroad}{\widehat{\PtyAgg}}
 \newcommand{\labShare}{\nu}
 \newcommand{\rfreeEff}{\mathring{\mathsf{r}}}
 \newcommand{\discRteEff}{\mathring{\discRte}}
