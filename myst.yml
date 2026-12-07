@@ -1,0 +1,38 @@
+# The MyST version of the handout and its two companions, a page each: TractableBufferStock.md,
+# TractableBufferStock-Appendix.md and TractableBufferStock-Macro.md, written from their .tex by ./tex2myst.py.
+# Build the site with `myst build --html` (into _build/, which git ignores), or preview it with `myst start`.
+# Ported from llorracc/PerfForesightCRRA's (2026-11-25). For GitHub Pages, build with BASE_URL=/TractableBufferStock,
+# as ./publish-pages.py does.
+version: 1
+extends:
+  # The math's shared macros, as the registry (econ-ark-tools, vendored in @resources/) defines them: no copies,
+  # no local overrides. The handout's own few are in each page's frontmatter, from @local/TractableBufferStock.sty.
+  - "@resources/notation/econark-math.yml"
+project:
+  id: 7584d83f-be2d-41db-92b5-d0a6a1d80497
+  title: A Tractable Model of Buffer Stock Saving
+  authors:
+    - name: Christopher D. Carroll
+  bibliography:
+    - TractableBufferStock.bib # every key the handout cites is here (the LaTeX build also reads system.bib)
+  downloads: # the page's download menu offers the PDFs, not this generated Markdown
+    - file: TractableBufferStock.pdf
+      title: The handout (PDF)
+    - file: TractableBufferStock-Appendix.pdf
+      title: Its appendix (PDF)
+    - file: TractableBufferStock-Macro.pdf
+      title: Its macroeconomic interpretation (PDF)
+  toc: # the handout first: its page is the site's front page
+    - file: TractableBufferStock.md
+    - file: TractableBufferStock-Appendix.md
+    - file: TractableBufferStock-Macro.md
+site:
+  # Built for Pages (BASE_URL=/TractableBufferStock), the browser tab reads "<page title> - <site title>"; with the
+  # handout's title here too it would read the title twice (PerfForesightCRRA, gh-pages 4532456).
+  title: TractableBufferStock
+  # Pinned to the release the book pins (its myst.yml says why): the bare name `book-theme` fetches the theme's main
+  # branch, which since v2.0.0 (2026-11-10) needs a newer mystmd than 1.10.1.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
+  options:
+    style: myst-page-style.css # text justified, with hyphenation, as on every handout's web page
+    logo_text: TractableBufferStock
