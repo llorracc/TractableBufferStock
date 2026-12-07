@@ -37,9 +37,11 @@ that wrap it, its row breaks, and \\lefteqn, which KaTeX lacks; marks that print
 \\tSS); and the labels' letters in the wording, whose upright print is compared once, by
 compare_labels.
 
-The notes: the chapters write their notes as margin notes and the handouts keep footnotes (Chris
-Carroll, 2026-11-15 15:58:48 EST). The handout's footnotes are compared with the chapter's notes,
-footnotes or margin notes, as one sequence of words in order. A footnote marks a word mid-sentence
+The notes: the chapters write their notes as margin notes and the handouts' PDFs print footnotes (Chris
+Carroll, 2026-11-15 15:58:48 EST). A note can stay a footnote in the chapter, and the handout's markup
+says which: \\marginFootnote for a margin note, \\footnote for a footnote (2026-11-16 10:45:02 EST); the
+handout's MyST pages render them the same way. The handout's notes are compared with the chapter's as one
+sequence of words in order, and each note's kind with the chapter's. A footnote marks a word mid-sentence
 and a margin note sits beside its paragraph, so where a note hangs is not compared, and two notes
 merged into one compare the same as two. The handout's instructor notes, \\opt{MarginNotes}{...},
 print only with that option and aren't in the chapter, so they are left out.
@@ -319,7 +321,7 @@ def handout_words(t):
         t = unwrap(t, opener)
     t = unwrap(t, r'\\caption', ' CAP ', ' ENDCAP ')
     t = unwrap(t, r'\\FigNote', ' CAP Note: ', ' ENDCAP ')  # the note under a figure, which is part of its caption
-    t = unwrap(t, r'\\marginFootnote', ' FOOT ', ' ENDFOOT ')  # a margin note in the chapter
+    t = unwrap(t, r'\\marginFootnote', ' MARGIN ', ' ENDFOOT ')  # a margin note in the chapter
     return tokens(unwrap(t, r'\\footnote', ' FOOT ', ' ENDFOOT '))
 
 
@@ -345,9 +347,10 @@ def book_words(md, used, start=BOOK_START):
     b = unwrap(b, r'\\texttt')  # as the handout's side does
     b = re.sub(r'^\[\^([\w-]+)\]:[ \n]((?:.*\n?)(?:(?:[ ]{4}.*|)\n)*)', keep, b, flags=re.M)
     b = re.sub(r'\[\^([\w-]+)\]', lambda m: ' FOOT ' + footnotes.get(m[1], 'MISSING') + ' ENDFOOT ', b)
-    # A margin block is read as the same note as the handout's footnote (Chris, 2026-11-15 15:58:48 EST).
-    # A target on a margin note's first line is where a link lands (the figure notes' "[live version]"), not words.
-    b = re.sub(r'^:::\{margin\}\n(?:\([A-Za-z:-]+\)=\n)?(.*?)\n:::$', r' FOOT \1 ENDFOOT ', b, flags=re.M | re.S)
+    # A margin block is the same note as the handout's \marginFootnote, which the handout prints as a footnote (Chris,
+    # 2026-11-15 15:58:48 and 2026-11-16 10:45:02 EST). A target on a margin note's first line is where a link lands
+    # (the figure notes' "[live version]"), not words.
+    b = re.sub(r'^:::\{margin\}\n(?:\([A-Za-z:-]+\)=\n)?(.*?)\n:::$', r' MARGIN \1 ENDFOOT ', b, flags=re.M | re.S)
     # A figure's caption: its title, and the paragraph "Note: ..." under it, which the handout writes as \caption and
     # \FigNote (Chris, 2026-11-27 14:36:37 EST).
     b = re.sub(r'^:::\{figure\}[^\n]*\n(?::[a-z]+:[^\n]*\n)*(.*?)\n:::$', r' CAP \1 ENDCAP ', b, flags=re.M | re.S)
@@ -390,21 +393,38 @@ def tokens(s):
 
 
 def split_notes(words):
-    """The words of the text, of the notes and of the figure captions, each in order, and how many notes.
+    """The words of the text, of the notes and of the figure captions, each in order, and each note's kind (margin
+    note or footnote) with its first words.
 
     Notes and captions are compared by order, not by where they sit: a footnote sits at its mark and a
     margin note beside its paragraph, and a LaTeX figure floats away from where the chapter places it."""
     streams = {None: [], 'FOOT': [], 'CAP': []}
-    inside, count = None, 0
+    inside, kinds = None, []
     for w in words:
-        if w in ('FOOT', 'CAP'):
-            inside = w
-            count += w == 'FOOT'
+        if w in ('FOOT', 'MARGIN', 'CAP'):
+            inside = 'CAP' if w == 'CAP' else 'FOOT'
+            if w != 'CAP':
+                kinds.append(('margin note' if w == 'MARGIN' else 'footnote', len(streams['FOOT'])))
         elif w in ('ENDFOOT', 'ENDCAP'):
             inside = None
         else:
             streams[inside].append(w)
-    return streams[None], streams['FOOT'], streams['CAP'], count
+    notes = streams['FOOT']
+    return streams[None], notes, streams['CAP'], [(k, ' '.join(notes[i:i + 8])) for k, i in kinds]
+
+
+def compare_kinds(hand, book, problems):
+    """Each note's kind against the book's: a \\marginFootnote is a margin note there, a \\footnote a footnote (Chris,
+    2026-11-16 10:45:02 EST), and the MyST pages render them so. Paired in order; where one side has merged two notes
+    into one, the kinds can be compared only if every note on both sides is of one kind."""
+    if len(hand) == len(book):
+        for (h_kind, _), (b_kind, b_first) in zip(hand, book):
+            if h_kind != b_kind:
+                problems.append(f'Kind of note: the book\'s note "{b_first} ..." is a {b_kind}, the handout\'s a '
+                                f'{h_kind}; a margin note is \\marginFootnote in the handout, a footnote \\footnote')
+    elif len({k for k, _ in hand + book}) > 1:
+        problems.append(f'Kinds of note: the book has {len(book)} notes and the handout {len(hand)}, of both kinds, '
+                        'so they can\'t be paired; mark each note as the book has it')
 
 
 def diff_words(hand, book, accepted, problems, what):
@@ -426,12 +446,13 @@ def diff_words(hand, book, accepted, problems, what):
 
 
 def compare_words(hand, book, accepted, problems):
-    """The text, and then the notes as one sequence, each against the other document's."""
-    (h_text, h_notes, h_caps, h_n), (b_text, b_notes, b_caps, b_n) = split_notes(hand), split_notes(book)
+    """The text, and then the notes as one sequence, each against the other document's, and the notes' kinds."""
+    (h_text, h_notes, h_caps, h_kinds), (b_text, b_notes, b_caps, b_kinds) = split_notes(hand), split_notes(book)
     matched = diff_words(h_text, b_text, accepted, problems, 'Wording')
     matched |= diff_words(h_notes, b_notes, accepted, problems, 'Wording in the notes')
     matched |= diff_words(h_caps, b_caps, accepted, problems, 'Wording in the figure captions')
-    return matched, h_n, b_n
+    compare_kinds(h_kinds, b_kinds, problems)
+    return matched, len(h_kinds), len(b_kinds)
 
 
 def compare_marks(plain, md, problems, links_used):
