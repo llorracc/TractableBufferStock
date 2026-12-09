@@ -108,9 +108,7 @@ interpretation is that the condition guarantees that the present discounted valu
 
 :::{margin}
 “Pathologically patient” consumers who do not satisfy this condition can be thought of as people who would hoard any incremental resources in order to enable even more extra spending in the distant future.
-:::
 
-:::{margin}
 For a perfect foresight consumer, [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that consumption grows by the factor $\APFac = (\Rfree\DiscFac)^{1/\CRRA}$, so if we do not impose the RIC, consumption would “want” to grow by a factor greater than the factor $\Rfree$ by which it is being discounted.
 :::
 

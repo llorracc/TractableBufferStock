@@ -41,12 +41,18 @@ The notes: the chapters write their notes as margin notes and the handouts' PDFs
 Carroll, 2026-11-15 15:58:48 EST). A note can stay a footnote in the chapter, and the handout's markup
 says which: \\marginFootnote for a margin note, \\footnote for a footnote (2026-11-16 10:45:02 EST); the
 handout's MyST pages render them the same way. The handout's notes are compared with the chapter's as one
-sequence of words in order, and each note's kind with the chapter's. A footnote marks a word mid-sentence
-and a margin note sits beside its paragraph, so where a note hangs is not compared, and two notes
-merged into one compare the same as two. The handout's instructor notes, \\opt{MarginNotes}{...},
-print only with that option and aren't in the chapter, so they are left out.
+sequence of words in order, and each note's kind with the chapter's (a \\marginFootnoteAfterDisplay is a margin
+note too, one the chapter hangs right after a display). In the .tex a footnote marks a word mid-sentence, so the
+words can't say where a margin note hangs, and two notes merged into one compare the same as two there. So where
+each margin note hangs is compared on the MyST pages, the book's against the handout's, which tex2myst.py writes
+from the .tex: the kinds of the blocks just before and after each note (a paragraph, a display, a figure, a
+heading, a table) and how many paragraphs it has (compare_placement). Chris Carroll asked for that on 2026-12-08
+(18:15:21 EST, "I want to take all your recommendations on the above and apply them"), after book #211
+[margin-overlaps] merged two notes and moved another, which the words alone didn't show. The handout's instructor
+notes, \\opt{MarginNotes}{...}, print only with that option and aren't in the chapter, so they are left out.
 
-It also runs ./check-object-macros.py, the handout's rule-D check, and reports its problems.
+It also runs ./check-object-macros.py, the handout's rule-D check, and ./tex2myst.py --check, since the notes'
+places are read from the MyST pages it writes, and reports their problems.
 
 A difference that should stay goes in one of the ACCEPTED lists below, with its reason. An entry
 that no longer matches anything is reported too, so the lists can't go stale. The handout's
@@ -321,7 +327,7 @@ def handout_words(t):
         t = unwrap(t, opener)
     t = unwrap(t, r'\\caption', ' CAP ', ' ENDCAP ')
     t = unwrap(t, r'\\FigNote', ' CAP Note: ', ' ENDCAP ')  # the note under a figure, which is part of its caption
-    t = unwrap(t, r'\\marginFootnote', ' MARGIN ', ' ENDFOOT ')  # a margin note in the chapter
+    t = unwrap(t, r'\\marginFootnote(?:AfterDisplay)?', ' MARGIN ', ' ENDFOOT ')  # a margin note in the chapter
     return tokens(unwrap(t, r'\\footnote', ' FOOT ', ' ENDFOOT '))
 
 
@@ -605,6 +611,128 @@ def as_chapter(words):
     return out, n
 
 
+MYST_FENCE = re.compile(r'(`{3,}|:{3,})')
+
+
+def myst_blocks(md):
+    """A MyST page's blocks, in order: split at blank lines and comment lines (%), with a fenced block (``` or :::)
+    kept whole; the frontmatter, target lines ((label)=) and blocks that print nothing are left out."""
+    md = re.sub(r'\A---\n.*?\n---\n', '', md, flags=re.S)
+    lines, blocks, i = md.split('\n'), [], 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s or s.startswith('%') or re.fullmatch(r'\(\S+\)=', s):
+            i += 1
+            continue
+        fence, j = MYST_FENCE.match(s), i + 1
+        if fence:
+            while j < len(lines) and lines[j].strip() != fence.group(1):
+                j += 1
+            j += 1
+        else:
+            while j < len(lines) and lines[j].strip() and not lines[j].strip().startswith('%') \
+                    and not MYST_FENCE.match(lines[j].strip()):
+                j += 1
+        blocks.append('\n'.join(lines[i:j]))
+        i = j
+    return [b for b in blocks if block_kind(b)]
+
+
+def block_kind(block):
+    """What a MyST block is, in the words compare_placement uses; None for one that prints nothing (an HTML comment,
+    or an empty {div} that only carries a target)."""
+    s = block.strip()
+    if s.startswith(':::{margin}'):
+        return 'margin note'
+    if s.startswith('<!--') or re.fullmatch(r':{3,}\{div\}\s*:{3,}', s):
+        return None
+    if re.match(r'`{3,}\{math\}|\$\$', s):
+        return 'display'
+    if re.match(r'(`{3,}|:{3,})\{figure\}', s):
+        return 'figure'
+    if s.startswith('#'):
+        return 'heading'
+    if s.startswith('|'):
+        return 'table'
+    if s.startswith('[^'):
+        return 'footnote'
+    return 'paragraph'
+
+
+def myst_words(text):
+    """The words of MyST text, lowercased, without its math, its links' targets or its roles' names."""
+    text = re.sub(r'\{math\}`[^`]*`|\$[^$]*\$', ' ', text)
+    text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)
+    text = re.sub(r'\{[a-z:-]+\}`([^`]*)`', r'\1', text).replace('\u2019', "'")
+    return re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)*", text.lower())
+
+
+def margin_placements(md):
+    """Each margin note on a MyST page, in order: the words of each of its paragraphs, and the kinds of the blocks
+    just before and after it, passing over other notes beside the same text."""
+    blocks = myst_blocks(md)
+    kinds = [block_kind(b) for b in blocks]
+    notes = []
+    for k, block in enumerate(blocks):
+        if kinds[k] != 'margin note':
+            continue
+        inner = '\n'.join(ln for ln in block.split('\n')[1:-1] if not re.fullmatch(r'\(\S+\)=', ln.strip()))
+        paras = [myst_words(p) for p in re.split(r'\n\s*\n', inner) if p.strip()]
+        before = next((kinds[j] for j in range(k - 1, -1, -1) if kinds[j] != 'margin note'), 'start')
+        after = next((kinds[j] for j in range(k + 1, len(kinds)) if kinds[j] != 'margin note'), 'end')
+        notes.append({'paras': paras or [[]], 'before': before, 'after': after})
+    return notes
+
+
+def compare_placement(book_md, hand_md, what, problems):
+    """Where each margin note hangs, and how many paragraphs it has, on the book's page against the handout's MyST
+    page. A note is paired with the one whose first paragraph begins most like it: at least 60 percent of the first
+    twenty words alike, as difflib measures it, since the handout names itself where the book says "the chapter",
+    and links its own notebook. Returns the number of pairs."""
+    def alike(a, b):
+        return difflib.SequenceMatcher(None, a[:20], b[:20]).ratio()
+
+    def start(note):
+        return ' '.join(note['paras'][0][:6])
+
+    def where(kind):
+        return {'start': 'the start of the page', 'end': 'the end of the page'}.get(kind, f'a {kind}')
+
+    book, hand = margin_placements(book_md), margin_placements(hand_md)
+    paired = set()
+    for b in book:
+        score, k = max(((alike(b['paras'][0], h['paras'][0]), k) for k, h in enumerate(hand) if k not in paired),
+                       default=(0, None))
+        if score < 0.6:
+            problems.append(f'{what}: the book\'s margin note beginning "{start(b)}" has none like it on the MyST page')
+            continue
+        paired.add(k)
+        h = hand[k]
+        if (h['before'], h['after']) != (b['before'], b['after']):
+            problems.append(f'{what}: the margin note beginning "{start(b)}" hangs between {where(b["before"])} and '
+                            f'{where(b["after"])} in the book, but between {where(h["before"])} and '
+                            f'{where(h["after"])} on the MyST page')
+        if len(h['paras']) != len(b['paras']):
+            problems.append(f'{what}: the margin note beginning "{start(b)}" has {len(b["paras"])} paragraph(s) in '
+                            f'the book, {len(h["paras"])} on the MyST page')
+    for k, h in enumerate(hand):
+        if k not in paired:
+            later = next((start(b) for b in book if any(alike(h['paras'][0], p) >= 0.6 for p in b['paras'][1:])),
+                         None)
+            problems.append(f'{what}: the MyST page\'s margin note beginning "{start(h)}" has none like it in the book'
+                            + (f'; there it is a later paragraph of the note beginning "{later}"' if later else ''))
+    return len(paired)
+
+
+def myst_current(problems):
+    """The handout's MyST pages must be what tex2myst.py writes from the .tex now, since compare_placement reads them."""
+    run = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'tex2myst.py'), '--check'],
+                         capture_output=True, text=True)
+    if run.returncode != 0:
+        problems.append('The MyST pages are not what tex2myst.py writes from the .tex: run ./tex2myst.py ('
+                        + ' '.join((run.stdout + run.stderr).split()) + ')')
+
+
 def main():
     global BOOK_DIR, BOOK_GIT
     parser = argparse.ArgumentParser(description='Report where the handout and its appendix have drifted from the book.')
@@ -712,6 +840,20 @@ def main():
     elif hashlib.sha256(book_nb).digest() != hashlib.sha256(open(os.path.join(HERE, NOTEBOOK), 'rb').read()).digest():
         problems.append(f"The notebook {NOTEBOOK} differs from the book's: copy it again, with ditto")
 
+    # Where each margin note hangs, on the MyST pages: the handout's are tex2myst.py's, so they must be current.
+    myst_current(problems)
+    n_placed = 0
+    for tex_path, book_page, what, compared in ((args.handout, md, 'The handout', split),
+                                                (args.appendix, app_md, 'The appendix', split),
+                                                (args.note, note_md, 'The note', bool(note_md))):
+        page = os.path.splitext(tex_path)[0] + '.md'
+        if not compared:
+            continue
+        if not os.path.exists(page):
+            problems.append(f"{what}'s MyST page {os.path.basename(page)} is missing: run ./tex2myst.py")
+            continue
+        n_placed += compare_placement(book_page, open(page, encoding='utf8').read(), what, problems)
+
     rule_d_summary = rule_d(problems)
 
     if split:
@@ -735,6 +877,7 @@ def main():
     print(f'Figures, in order: {len(figures)} pairs; ' + FIGURES_DIFFER + '.')
     print(f'Accepted: {len(matched)} wording differences, {sum(used.values())} rewrites, '
           f'{n_sym} symbols that render differently.')
+    print(f'Margin notes on the MyST pages, where each hangs and how many paragraphs it has: {n_placed} pairs.')
     print(f'Rule D (check-object-macros.py): {rule_d_summary}.')
     if not problems:
         print('Nothing to resolve.')

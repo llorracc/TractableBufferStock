@@ -428,6 +428,7 @@ yielding from \eqref{eq:naturalMPC} a quadratic equation in $\MPCE$:
   \left(1+\DiscFacAlt \RNrmByG (\erate \MPCE + \urate (\cTrgNrm^{\UnempLbl}/\cTrgNrm^{\EmpLbl})^{-\CRRA-1}  \MPC) \right)\MPCE & =  \DiscFacAlt \RNrmByG (\erate \MPCE + \urate (\cTrgNrm^{\UnempLbl}/\cTrgNrm^{\EmpLbl})^{-\CRRA-1} \MPC) \label{eq:quadraticForTargetMPC}
 \end{aligned}\end{gathered}\end{equation} 
 which has exactly one solution for $\MPCE$ in the interval $(0,1)$, which is the MPC at target wealth; its other solution is negative.\marginFootnote{The handout's figures come from its notebook, which computes this solution by \hyperref[eq:MPCatTarget]{its closed form} and then constructs the consumption function by reverse shooting.  Its results have been checked against those of HARK's \texttt{TractableConsumerType}, which solves the model by the same method.}
+
 To see this, and to solve the equation, write $\natural = \natural^{\EmpLbl}\MPCE+\natural^{\UnempLbl}$, where $\natural^{\EmpLbl} \equiv \DiscFacAlt\RNrmByG\erate$ and $\natural^{\UnempLbl} \equiv \DiscFacAlt\RNrmByG\urate\straight^{\CRRA+1}\MPC$ are both positive.  Then \eqref{eq:quadraticForTargetMPC} is
 \begin{equation}\begin{gathered}\begin{aligned}
   \natural^{\EmpLbl}(\MPCE)^{2}+(1+\natural^{\UnempLbl}-\natural^{\EmpLbl})\MPCE-\natural^{\UnempLbl} & =  0 ,

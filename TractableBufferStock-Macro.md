@@ -24,13 +24,13 @@ evolves according to
 ,
 ```
 
-where the first subscript denotes the date being examined and the second denotes
-the period of birth of the generation being examined.
-
 :::{margin}
 (TractableBufferStockMacro-FigureNotebook)=
 The handout's [notebook](https://github.com/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb) draws these figures: run it in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=TractableBufferStock.ipynb), [Colab](https://colab.research.google.com/github/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb) or [Binder](https://mybinder.org/v2/gh/llorracc/TractableBufferStock/main?labpath=TractableBufferStock.ipynb).
 :::
+
+where the first subscript denotes the date being examined and the second denotes
+the period of birth of the generation being examined.
 
 We make strong assumptions that permit straightforward aggregation. The first such assumption is that newly unemployed households immediately migrate out of the
 country (think of British retirees moving to southern

@@ -34,7 +34,9 @@ then run this script. Don't edit the .md by hand.
   (names, not numbers). The PDFs print both as footnotes. Chris: margin notes in the book, 2026-11-15 15:42:05;
   the handout's markup says which, 2026-11-16 10:45:02; and, on seeing footnotes on this site's preview,
   "You do not seem to have converted footnotes to margin notes here; do you do that only in the online
-  chapter?" (2026-12-06 21:16:35 EST).
+  chapter?" (2026-12-06 21:16:35 EST). A \\marginFootnoteAfterDisplay is a margin note that the book hangs right
+  after a display, ahead of the words that finish the paragraph, which hold its mark (book #211 [margin-overlaps],
+  2026-12-08). A margin note's paragraphs stay paragraphs.
 - The instructor notes, \\opt{MarginNotes}{...}, are left out, as the PDF leaves them out.
 - A figure shows the notebook's PNG of the same name in the figures' folder, the image the chapter shows; the
   PDF shows the notebook's PDF. Its \\FigNote becomes the book's note under the figure.
@@ -211,6 +213,7 @@ class Converter:
             self.paths[k] = pdf.with_suffix(".md").name
         self.footnotes = []  # (name, text)
         self.margin_notes = []  # their text, in order; the paragraph that held each mark holds \x01index\x01
+        self.after_display = []  # for each margin note, whether it is a \marginFootnoteAfterDisplay
         self.math_text = []  # every piece of math, to find the local macros it uses
 
     # ---- math ----------------------------------------------------------------------------------
@@ -420,10 +423,14 @@ class Converter:
             self.footnotes.append((fn, text))
             out.append(f"[^{fn}]")
             return k
-        # A margin note in the book: document() puts it after the paragraph that holds this mark.
-        if name == "marginFootnote":
+        # A margin note in the book: document() puts it after the paragraph that holds this mark; a
+        # \marginFootnoteAfterDisplay, between the display and the words after it that hold the mark. Its paragraphs
+        # stay paragraphs.
+        if name in ("marginFootnote", "marginFootnoteAfterDisplay"):
             body, k = read_group(s, j)
-            self.margin_notes.append(" ".join(self.convert(body).split()))
+            paras = (" ".join(p.split()) for p in re.split(r"\n[ \t]*\n", self.convert(body)))
+            self.margin_notes.append("\n\n".join(p for p in paras if p))
+            self.after_display.append(name == "marginFootnoteAfterDisplay")
             out.append(f"\x01{len(self.margin_notes) - 1}\x01")
             return k
         # The instructor notes, \opt{MarginNotes}{\marginpar{...}}, which the PDF leaves out too.
@@ -640,16 +647,21 @@ class Converter:
         # just before it: the handout's \hypertarget{GIFMax}{}\hypertarget{DiscountMaxGICTBS}{}, two names for one
         # place in the PDF, stay two anchors on the page.
         # A margin note goes right after the block that held its mark, as the book places it beside its paragraph;
-        # a paragraph that a display interrupts is two blocks here, and the note follows the one with the mark.
+        # a paragraph that a display interrupts is two blocks here, and the note follows the one with the mark. A
+        # \marginFootnoteAfterDisplay goes just before the block that held its mark, which must follow a display.
         fixed = []
         for b in split_blocks(md):
             targets = re.findall(r"\x00([^\x00]+)\x00", b)
-            notes = [self.margin_notes[int(i)] for i in re.findall(r"\x01(\d+)\x01", b)]
-            if targets or notes:
+            marks = [int(i) for i in re.findall(r"\x01(\d+)\x01", b)]
+            if targets or marks:
                 b = re.sub(r"\x00[^\x00]+\x00|\x01\d+\x01", "", b).strip("\n")
+            ahead = [self.margin_block(self.margin_notes[i]) for i in marks if self.after_display[i]]
+            if ahead and not (fixed and fixed[-1].strip().startswith("```{math}") and fixed[-1].strip().endswith("```")):
+                raise ConversionError("a \\marginFootnoteAfterDisplay whose words don't come right after a display")
+            fixed += ahead
             extra = "".join(f"({t})=\n:::{{div}}\n:::\n\n" for t in targets[:-1])
             fixed.append(extra + (f"({targets[-1]})=\n" if targets else "") + b)
-            fixed += [self.margin_block(n) for n in notes]
+            fixed += [self.margin_block(self.margin_notes[i]) for i in marks if not self.after_display[i]]
         md = "\n\n".join(fixed)
 
         # Tidy: no indentation or trailing spaces outside fenced blocks (trailing spaces would make
