@@ -1,0 +1,37 @@
+/* Every handout's web page is justified, flush at both margins as in the PDF, with hyphenation on:
+   Chris, 2026-11-15 16:31 and 22:26:20 EST, in cc_TractableBufferStock (its rule is TractableBufferStock
+   31ccad6, on the body). Ported from PerfForesightCRRA's myst-page-style.css, with the book's selectors
+   (css/custom.css): the article's own prose, its paragraphs and list items, and not captions, tables, the
+   outline or the bibliography, which keep their own alignment. And the footnotes, which are the chapter's
+   margin notes here (Chris, 2026-11-15) and run the page's full width. */
+article.article-grid > p,
+article.article-grid > :is(ul, ol) > li,
+article.article-grid > aside.myst-admonition p,
+article.article-grid > blockquote p,
+.myst-footnotes p,
+.myst-footnotes li {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* A figure marked :class: note-under shows its title above the image and its "Note:" just under it, in small type,
+   as the book's css/custom.css does (book #147 and #162; Chris, 2026-11-27 14:36:37 EST, for TractableBufferStock:
+   "Any OTHER content can be a paragraph beginning "Note:" under the figure, in a smaller font than the main text and
+   with the minimum possible distance between the figure and the subsequent note"). The theme, the release the book
+   pins, writes the title and the note as two figcaptions after the image; the note's is already small. The note starts
+   right below the image's box, and the white band at the bottom of each PNG is the gap: it must not start higher,
+   since in dark mode the image stays white and the note's light text drawn over the band would disappear (Chris,
+   2026-11-28, in the book). */
+figure.note-under {
+  display: flex;
+  flex-direction: column;
+}
+figure.note-under > figcaption.group {
+  order: -1;
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+figure.note-under > figcaption.text-sm {
+  margin-top: 0;
+}
