@@ -54,7 +54,7 @@ than the newborn generation in the previous period:
 We assume that total production by the (surviving) members of a generation grows by
 the factor $\WGroFac$ every period.  If total production is to grow
 despite a shrinking number of surviving members of the generation,
-production *per active capita* must grow by $\WGroFac/\erate$, as the handout's [growth of individual labor productivity](#eq:meanPreserve) provides.
+production *per active capita* must grow by $\WGroFac/\erate$, as the handout's [growth of individual labor productivity](#eq:TBS-meanPreserve) provides.
 
 Consider the economy in some period 0 in which the size of the newborn population
 and the wage rate have been normalized to $\PopnLvl_{0,0} = \Wage_{0} = 1$, and index each generation by its age $\age$, the number of periods since its birth. If the economy was created $\bar{\age}$ periods before period 0, so that its oldest generation has age $\bar{\age}$, the ratio of the total population to the population
@@ -70,7 +70,7 @@ Relative to the labor income of period 0's newborn cohort ($\PopnLvl_{0,0} \Wage
 the total labor income in period 0 of the generation born in period $-1$ is $\PopnGroFac^{-1}$; the sum of the incomes of all of the two-period-old individuals is $\PopnGroFac^{-2}$, and so on; total labor income for all generations in the economy in period 0 is
 
 ```{math}
-:label: eq:LabIncTot
+:label: eq:TBS-LabIncTot
 1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\bar{\age}} = \left(\frac{1-(\PopnGroFac^{-1})^{\bar{\age}+1}}{1-\PopnGroFac^{-1}}\right)
 ,
 ```
@@ -93,7 +93,7 @@ transfer received by newborns).  This is explicitly *not* an
 inheritance, as we have assumed that individuals have no bequest
 motive and newborns are unrelated to anyone in the existing
 population.  Our motivation is to make the model more tractable,
-rather than to represent an important feature of the real world; the model without a “stake” can only be solved by simulation, and {numref}`fig:SOENoStakescPath` shows how its aggregate consumption evolves when households start with no wealth.
+rather than to represent an important feature of the real world; the model without a “stake” can only be solved by simulation, and {numref}`fig:TBS-SOENoStakescPath` shows how its aggregate consumption evolves when households start with no wealth.
 
 (sec:TractableBufferStockMacro-StakeRepAgent)=
 ### A “Stake” That Yields a Representative Agent
@@ -152,7 +152,7 @@ where
 
 is the after-tax wage rate for the economy as a whole (and $\check{\bNrm}^{\hideSup}$ is the steady state target ratio of bank balances to after-tax wages).
 
-From {eq}`eq:LabIncTot`, the ratio of total aggregate labor income
+From {eq}`eq:TBS-LabIncTot`, the ratio of total aggregate labor income
 to the labor income of the newborn generation is
 
 ```{math}
@@ -211,7 +211,7 @@ If the economy has experienced multiple shocks, it will be necessary to retain a
 :::
 
 {numref}`fig:TractableBufferStockMacro-SOEStakescPath` illustrates the
-dynamics in this economy using an experiment identical to the handout's [final experiment](#sec:FinalExperiment) for the individual's problem: In period 0 there is a one-off
+dynamics in this economy using an experiment identical to the handout's [final experiment](#sec:TBS-FinalExperiment) for the individual's problem: In period 0 there is a one-off
 decline in the future discounting rate (assuming the economy was in
 steady state before period 0).  In that experiment, each individual
 consumer's consumption function shifted down, and consumption
@@ -282,11 +282,11 @@ its target level of wealth; but newborns always begin life with no assets.  Afte
 
 The foregoing discussion contains (in some cases implicitly) all the
 assumptions necessary to conduct a simulation of this economy.
-{numref}`fig:SOENoStakescPath` shows the path of $\CNrm_{t}$, aggregate consumption as a ratio to aggregate labor income, starting from period 0 for an economy under the benchmark parameterization of [A Tractable Model of Buffer Stock Saving](TractableBufferStock.md).  The only extra parameter required beyond the handout's is $\PopnGroFac$; we choose $\PopnGroFac=1.01$ corresponding
+{numref}`fig:TBS-SOENoStakescPath` shows the path of $\CNrm_{t}$, aggregate consumption as a ratio to aggregate labor income, starting from period 0 for an economy under the benchmark parameterization of [A Tractable Model of Buffer Stock Saving](TractableBufferStock.md).  The only extra parameter required beyond the handout's is $\PopnGroFac$; we choose $\PopnGroFac=1.01$ corresponding
 roughly to the postwar population growth rate in the United States.
 
 ```{figure} Figures/SOENoStakescPath.png
-:label: fig:SOENoStakescPath
+:label: fig:TBS-SOENoStakescPath
 :class: note-under
 
 Path of Aggregate $\CNrm$ in a Small Open Economy Without Stakes From Date 0

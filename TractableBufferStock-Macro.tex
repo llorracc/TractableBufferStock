@@ -63,7 +63,7 @@ than the newborn generation in the previous period:
 We assume that total production by the (surviving) members of a generation grows by
 the factor $\WGroFac$ every period.  If total production is to grow
 despite a shrinking number of surviving members of the generation, 
-production {\it per active capita} must grow by $\WGroFac/\erate$, as the handout's \hyperref[eq:meanPreserve]{growth of individual labor productivity} provides.
+production {\it per active capita} must grow by $\WGroFac/\erate$, as the handout's \hyperref[eq:TBS-meanPreserve]{growth of individual labor productivity} provides.
 
 Consider the economy in some period 0 in which the size of the newborn population
 and the wage rate have been normalized to $\PopnLvl_{0,0} = \Wage_{0} = 1$, and index each generation by its age $\age$, the number of periods since its birth. If the economy was created $\bar{\age}$ periods before period 0, so that its oldest generation has age $\bar{\age}$, the ratio of the total population to the population
@@ -76,7 +76,7 @@ whose limit as $\bar{\age} \rightarrow \infty$ is a finite number so long as $\e
 Relative to the labor income of period 0's newborn cohort ($\PopnLvl_{0,0} \Wage_{0} = 1$),
 the total labor income in period 0 of the generation born in period $-1$ is $\PopnGroFac^{-1}$; the sum of the incomes of all of the two-period-old individuals is $\PopnGroFac^{-2}$, and so on; total labor income for all generations in the economy in period 0 is
 \begin{equation}\begin{gathered}\begin{aligned}
-  1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\bar{\age}} & =  \left(\frac{1-(\PopnGroFac^{-1})^{\bar{\age}+1}}{1-\PopnGroFac^{-1}}\right) \label{eq:LabIncTot}
+  1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\bar{\age}} & =  \left(\frac{1-(\PopnGroFac^{-1})^{\bar{\age}+1}}{1-\PopnGroFac^{-1}}\right) \label{eq:TBS-LabIncTot}
 ,
 \end{aligned}\end{gathered}\end{equation}
 which is finite because $\PopnGroFac>1$.  
@@ -97,7 +97,7 @@ transfer received by newborns).  This is explicitly {\it not} an
 inheritance, as we have assumed that individuals have no bequest
 motive and newborns are unrelated to anyone in the existing
 population.  Our motivation is to make the model more tractable,
-rather than to represent an important feature of the real world; the model without a ``stake'' can only be solved by simulation, and Figure~\ref{fig:SOENoStakescPath} shows how its aggregate consumption evolves when households start with no wealth.
+rather than to represent an important feature of the real world; the model without a ``stake'' can only be solved by simulation, and Figure~\ref{fig:TBS-SOENoStakescPath} shows how its aggregate consumption evolves when households start with no wealth.
 
 \subsection{A \texorpdfstring{``Stake''}{\textquotedblleft Stake\textquotedblright} That Yields a Representative Agent}\label{sec:TractableBufferStockMacro-StakeRepAgent}
 
@@ -148,7 +148,7 @@ where
 \end{aligned}\end{gathered}\end{equation}
 is the after-tax wage rate for the economy as a whole (and $\check{\bNrm}^{\hideSup}$ is the steady state target ratio of bank balances to after-tax wages).
 
-From \eqref{eq:LabIncTot}, the ratio of total aggregate labor income 
+From \eqref{eq:TBS-LabIncTot}, the ratio of total aggregate labor income 
 to the labor income of the newborn generation is 
 \begin{equation}\begin{gathered}\begin{aligned}
   \left(\frac{1}{1-\PopnGroFac^{-1}}\right)
@@ -203,7 +203,7 @@ population-weighted dynamics.  This is not too hard to do, if we start with
 the assumption that the economy started at its balanced growth equilibrium before the shocks began to arrive.}
 
 Figure~\ref{fig:TractableBufferStockMacro-SOEStakescPath} illustrates the
-dynamics in this economy using an experiment identical to the handout's \hyperref[sec:FinalExperiment]{final experiment} for the individual's problem: In period 0 there is a one-off
+dynamics in this economy using an experiment identical to the handout's \hyperref[sec:TBS-FinalExperiment]{final experiment} for the individual's problem: In period 0 there is a one-off
 decline in the future discounting rate (assuming the economy was in
 steady state before period 0).  In that experiment, each individual
 consumer's consumption function shifted down, and consumption
@@ -262,13 +262,13 @@ its target level of wealth; but newborns always begin life with no assets.  Afte
 
 The foregoing discussion contains (in some cases implicitly) all the
 assumptions necessary to conduct a simulation of this economy.
-Figure~\ref{fig:SOENoStakescPath} shows the path of $\CNrm_{t}$, aggregate consumption as a ratio to aggregate labor income, starting from period 0 for an economy under the benchmark parameterization of \href{\HandoutPDF}{A Tractable Model of Buffer Stock Saving}.  The only extra parameter required beyond the handout's is $\PopnGroFac$; we choose $\PopnGroFac=1.01$ corresponding
+Figure~\ref{fig:TBS-SOENoStakescPath} shows the path of $\CNrm_{t}$, aggregate consumption as a ratio to aggregate labor income, starting from period 0 for an economy under the benchmark parameterization of \href{\HandoutPDF}{A Tractable Model of Buffer Stock Saving}.  The only extra parameter required beyond the handout's is $\PopnGroFac$; we choose $\PopnGroFac=1.01$ corresponding
 roughly to the postwar population growth rate in the United States.
 
 \begin{figure}
 \caption{Path of Aggregate $\CNrm$ in a Small Open Economy Without Stakes From Date 0}
 \includegraphics[width=6in]{\FigDir/SOENoStakescPath}
-\label{fig:SOENoStakescPath}
+\label{fig:TBS-SOENoStakescPath}
 \FigNote{Starting with no wealth, aggregate consumption rises quickly toward its steady-state ratio as households build their buffer stocks. \LiveVersion{TractableBufferStockMacro-FigureNotebook}}
 \end{figure}
 

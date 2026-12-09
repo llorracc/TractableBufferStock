@@ -18,11 +18,11 @@ math:
 
 This is the appendix to the handout [A Tractable Model of Buffer Stock Saving](TractableBufferStock.md), which [states its results](#sec:TractableBufferStock-AppendixResults) without proof.  The handout's [notebook](https://github.com/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb) solves the model numerically, by reverse shooting, and draws its figures; the equations it uses are derived here.
 
-(sec:CGroApprox)=
+(sec:TBS-CGroApprox)=
 ## Approximate Formula for Consumption Growth
 
 Using the second-order and then the first-order Taylor approximations from [`MathFacts`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/MathFacts/MathFactsList/), [`[TaylorTwo]`](https://www.econ2.jhu.edu/people/ccarroll/public/LectureNotes/MathFacts/MathFactsList#TaylorTwo) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon + (1/2)\zeta(\zeta-1) \epsilon^{2}$ and [`[TaylorOne]`](https://www.econ2.jhu.edu/people/ccarroll/public/LectureNotes/MathFacts/MathFactsList#TaylorOne) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon$, and the handout's prudence term $\prudEx = (\CRRA-1)/2$, the expression in braces
-in the handout's [normalized Euler equation](#eq:BeforePFStep) can be rewritten
+in the handout's [normalized Euler equation](#eq:TBS-BeforePFStep) can be rewritten
 
 ```{math}
 \begin{aligned}
@@ -34,9 +34,9 @@ in the handout's [normalized Euler equation](#eq:BeforePFStep) can be rewritten
 \end{aligned}
 ```
 
-which leads directly to the handout's [approximation to consumption growth](#eq:cedelapprox).
+which leads directly to the handout's [approximation to consumption growth](#eq:TBS-cedelapprox).
 
-(sec:mTargExists)=
+(sec:TBS-mTargExists)=
 ## A Target Exists If and Only If the $\GIChFix$ Holds
 
 Given the RIC, the employed consumer has a target $\mTrgNrm^{\EmpLbl}$ if and only if the $\GIChFix$ holds.  This is proved from [the two loci](#sec:TractableBufferStock-LociCross), and again through the two cases of the $\FHWChFix$, [where it fails](#sec:TractableBufferStock-TargetWhenFHWChFixFails) and [where it holds](#sec:TractableBufferStock-TargetWhenFHWChFixHolds); the case where it holds also gives the bound on $\DiscFac$.  [The subsection on the $\dcEqZero$ locus](#sec:TractableBufferStock-cLocusExists) shows that the locus exists under a weaker condition, the GIC-TBS, and that the consumption function exists, given the RIC, for $\CRRA > 1$, even when the GIC-TBS fails.
@@ -44,7 +44,7 @@ Given the RIC, the employed consumer has a target $\mTrgNrm^{\EmpLbl}$ if and on
 (sec:TractableBufferStock-LociCross)=
 ### The Loci Cross If and Only If the $\GIChFix$ Holds
 
-At a steady-state value of $\mNrmE$, both $\dcEqZero$ and $\dmEqZero$ hold (the handout's [$\dcEqZero$ locus](#eq:cDelEqZero) and [$\dmEqZero$ locus](#eq:mDelEqZero)); for convenience defining $\cLocusSlope \equiv \RNrmByG \MPC \straight$,
+At a steady-state value of $\mNrmE$, both $\dcEqZero$ and $\dmEqZero$ hold (the handout's [$\dcEqZero$ locus](#eq:TBS-cDelEqZero) and [$\dmEqZero$ locus](#eq:TBS-mDelEqZero)); for convenience defining $\cLocusSlope \equiv \RNrmByG \MPC \straight$,
 
 ```{math}
 {\cNrm}^{\EmpLbl} = \overbrace{\left(\frac{\cLocusSlope}{1+\cLocusSlope}\right) \mNrmE}^{\dcEqZero} = \overbrace{\left(\frac{\RNrmByG-1}{\RNrmByG}\right)\mNrmE + \RNrmByG^{-1}}^{\dmEqZero} .
@@ -57,14 +57,14 @@ The equivalence uses $1+\cLocusSlope > 0$, which holds because $\cLocusSlope > 0
 :::
 
 ```{math}
-:label: eq:cDelEq0SlopeCond
+:label: eq:TBS-cDelEq0SlopeCond
 \left(\frac{\cLocusSlope}{1+\cLocusSlope}\right) > \left(\frac{\RNrmByG-1}{\RNrmByG}\right)
 ```
 
 which is equivalent to
 
 ```{math}
-:label: eq:cDelEq0SlopeCondAlt
+:label: eq:TBS-cDelEq0SlopeCondAlt
 \overbrace{\RNrmByG \MPC \straight}^{= \cLocusSlope} > \RNrmByG-1
 ```
 
@@ -76,12 +76,12 @@ Since $\MPC = 1-\RPFac$ and $\RNrmByG\RPFac = \GPFachFix$, $\RNrmByG\MPC = \RNrm
 \cLocusSlope-(\RNrmByG-1) = \RNrmByG\MPC(\straight-1)+(1-\GPFachFix) .
 ```
 
-At $\GPFachFix=1$ both terms are zero: the two loci are parallel, and no target exists.  More generally, $\straight-1$ has the sign of $1-\GPFachFix$ (from the handout's [definition of $\straight$](#eq:straightDef)), and the RIC makes $\RNrmByG\MPC$ positive, so both terms have the sign of $1-\GPFachFix$; if the handout's [GIC-TBS](#eq:GICExistsSoln) fails, there is no $\dcEqZero$ locus, and the $\GIChFix$ fails too.  Given the RIC, then, {eq}`eq:cDelEq0SlopeCondAlt` holds, and a target exists, if and only if $\GPFachFix < 1$, the $\GIChFix$.
+At $\GPFachFix=1$ both terms are zero: the two loci are parallel, and no target exists.  More generally, $\straight-1$ has the sign of $1-\GPFachFix$ (from the handout's [definition of $\straight$](#eq:TBS-straightDef)), and the RIC makes $\RNrmByG\MPC$ positive, so both terms have the sign of $1-\GPFachFix$; if the handout's [GIC-TBS](#eq:TBS-GICExistsSoln) fails, there is no $\dcEqZero$ locus, and the $\GIChFix$ fails too.  Given the RIC, then, {eq}`eq:TBS-cDelEq0SlopeCondAlt` holds, and a target exists, if and only if $\GPFachFix < 1$, the $\GIChFix$.
 
 For any fixed $\urate$ and $\WGroFac$ and $\Rfree$ we can find some $\WGroShortfall$ for which $\WGroFac = \Rfree (1-\WGroShortfall \urate)$, and using this $\WGroShortfall$ it turns out to be useful to rewrite
 
 ```{math}
-:label: eq:RnormFromAlpha
+:label: eq:TBS-RnormFromAlpha
 \begin{aligned}
 \RNrmByG^{-1} & = \WGroFachFix/\Rfree = \frac{\WGroFac}{\Rfree(1-\urate)}
 \\ & = \frac{\Rfree(1-\WGroShortfall \urate)}{\Rfree(1-\urate)}
@@ -92,12 +92,12 @@ For any fixed $\urate$ and $\WGroFac$ and $\Rfree$ we can find some $\WGroShortf
 \end{aligned}
 ```
 
-Note for future use that {eq}`eq:RnormFromAlpha` implies that whenever $\WGroShortfall \leq 1$, the $\FHWChFix$ fails because $\RNrmByG^{-1} \geq 1 \Rightarrow \Rfree/\WGroFachFix = \RNrmByG \leq 1 \Rightarrow \Rfree \leq \WGroFachFix$.  (Human wealth $\hNrm$ itself is infinite if and only if $\WGroShortfall \leq 0$, that is, if $\WGroFac \geq \Rfree$.)
+Note for future use that {eq}`eq:TBS-RnormFromAlpha` implies that whenever $\WGroShortfall \leq 1$, the $\FHWChFix$ fails because $\RNrmByG^{-1} \geq 1 \Rightarrow \Rfree/\WGroFachFix = \RNrmByG \leq 1 \Rightarrow \Rfree \leq \WGroFachFix$.  (Human wealth $\hNrm$ itself is infinite if and only if $\WGroShortfall \leq 0$, that is, if $\WGroFac \geq \Rfree$.)
 
-Multiplying both sides of {eq}`eq:cDelEq0SlopeCondAlt` by $\RNrmByG^{-1}$ then substituting the expression for $\RNrmByG^{-1}$ from {eq}`eq:RnormFromAlpha` gives
+Multiplying both sides of {eq}`eq:TBS-cDelEq0SlopeCondAlt` by $\RNrmByG^{-1}$ then substituting the expression for $\RNrmByG^{-1}$ from {eq}`eq:TBS-RnormFromAlpha` gives
 
 ```{math}
-:label: eq:alphaReq
+:label: eq:TBS-alphaReq
 \begin{aligned}
 1- \RNrmByG^{-1} & < \MPC \straight
 \\ - (1-\WGroShortfall)\urate/(1-\urate) & < \MPC \straight
@@ -107,10 +107,10 @@ Multiplying both sides of {eq}`eq:cDelEq0SlopeCondAlt` by $\RNrmByG^{-1}$ then s
 (sec:TractableBufferStock-TargetWhenFHWChFixFails)=
 ### A Target Always Exists When the $\FHWChFix$ Fails
 
-Since $0 < \urate < 1$ and $\MPC>0$ (as guaranteed by the RIC), {eq}`eq:alphaReq` is satisfied whenever the $\FHWChFix$ fails ($\WGroShortfall \leq 1$) and $\straight > 0$.
+Since $0 < \urate < 1$ and $\MPC>0$ (as guaranteed by the RIC), {eq}`eq:TBS-alphaReq` is satisfied whenever the $\FHWChFix$ fails ($\WGroShortfall \leq 1$) and $\straight > 0$.
 We now show that under these conditions, $\straight>0$.
 
-$\straight$, from the handout's [definition of $\straight$](#eq:straightDef), is:
+$\straight$, from the handout's [definition of $\straight$](#eq:TBS-straightDef), is:
 
 ```{math}
 \straight = \left(1+\urate^{-1}(\GPFachFix^{-\CRRA}-1)\right)^{1/\CRRA}
@@ -129,7 +129,7 @@ Thus, when the $\FHWChFix$ fails (that is, if $\WGroShortfall \leq 1$), a target
 (sec:TractableBufferStock-TargetWhenFHWChFixHolds)=
 ### When the $\FHWChFix$ Holds, a Target Exists If and Only If $\DiscFac < \WGroFachFix^{\CRRA}/\Rfree$
 
-In the case where the $\FHWChFix$ holds ($\WGroShortfall > 1$), we need the right-hand side of {eq}`eq:alphaReq` not merely to be positive, but to exceed a specific positive number, $(\WGroShortfall-1)\urate/(1-\urate)$:
+In the case where the $\FHWChFix$ holds ($\WGroShortfall > 1$), we need the right-hand side of {eq}`eq:TBS-alphaReq` not merely to be positive, but to exceed a specific positive number, $(\WGroShortfall-1)\urate/(1-\urate)$:
 
 ```{math}
 \begin{aligned}
@@ -142,7 +142,7 @@ In the case where the $\FHWChFix$ holds ($\WGroShortfall > 1$), we need the righ
 or, subtracting 1 from both sides,
 
 ```{math}
-:label: eq:GPFacRawReqForTarget
+:label: eq:TBS-GPFacRawReqForTarget
 \begin{aligned}
 (\GPFachFix^{-\CRRA}-1)\urate^{-1} = \straight^{\CRRA}-1 & > \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1
 \\ (\GPFachFix^{-\CRRA}-1) & > \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right]
@@ -153,17 +153,17 @@ or, subtracting 1 from both sides,
 
 and the boundary will be the point at which the two sides of this expression are equal.
 
-An increase in impatience caused by an increase in the pure time preference rate $\discRte$ (equivalently, a reduction in $\DiscFac$) has the effect of reducing growth-patience (the left-hand side of {eq}`eq:GPFacRawReqForTarget`) and of increasing the right-hand side.  Since the condition holds when $\DiscFac$ is small enough, there is a threshold $\DiscFacMaxGICWhenFHWCTBSHolds$ at which its two sides are equal, and {eq}`eq:GPFacRawReqForTarget` is satisfied by every $\DiscFac$ below it:
+An increase in impatience caused by an increase in the pure time preference rate $\discRte$ (equivalently, a reduction in $\DiscFac$) has the effect of reducing growth-patience (the left-hand side of {eq}`eq:TBS-GPFacRawReqForTarget`) and of increasing the right-hand side.  Since the condition holds when $\DiscFac$ is small enough, there is a threshold $\DiscFacMaxGICWhenFHWCTBSHolds$ at which its two sides are equal, and {eq}`eq:TBS-GPFacRawReqForTarget` is satisfied by every $\DiscFac$ below it:
 
 ```{math}
-:label: eq:DiscountMaxGICWhenFHWCTBSHolds
+:label: eq:TBS-DiscountMaxGICWhenFHWCTBSHolds
 \DiscFac < \DiscFacMaxGICWhenFHWCTBSHolds
 .
 ```
 
-Since we have assumed the RIC (so that $\MPC > 0$), as $\urate \downarrow 0$, {eq}`eq:GPFacRawReqForTarget` asymptotes to the $\GIChFix$ for any given value of $\DiscFac$.  (As $\WGroShortfall \downarrow 1$, $\RNrmByG \rightarrow 1$ and $\GPFachFix \rightarrow \RPFac < 1$, so under the RIC the requirement holds automatically, as it does when $\WGroShortfall \leq 1$; the [bound on $\DiscFac$](#eq:DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied) approaches the RIC's, $\Rfree^{\CRRA-1}$.)
+Since we have assumed the RIC (so that $\MPC > 0$), as $\urate \downarrow 0$, {eq}`eq:TBS-GPFacRawReqForTarget` asymptotes to the $\GIChFix$ for any given value of $\DiscFac$.  (As $\WGroShortfall \downarrow 1$, $\RNrmByG \rightarrow 1$ and $\GPFachFix \rightarrow \RPFac < 1$, so under the RIC the requirement holds automatically, as it does when $\WGroShortfall \leq 1$; the [bound on $\DiscFac$](#eq:TBS-DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied) approaches the RIC's, $\Rfree^{\CRRA-1}$.)
 
-The apparently harder case is when $\WGroShortfall>1$ and $\urate > 0$.  But note that we will have found $\DiscFacMaxGICWhenFHWCTBSHolds$ if we can find the corresponding $\MPC$ at which the first term in the square brackets of [the requirement for a target](#eq:GPFacRawReqForTarget) reaches 1:
+The apparently harder case is when $\WGroShortfall>1$ and $\urate > 0$.  But note that we will have found $\DiscFacMaxGICWhenFHWCTBSHolds$ if we can find the corresponding $\MPC$ at which the first term in the square brackets of [the requirement for a target](#eq:TBS-GPFacRawReqForTarget) reaches 1:
 
 ```{math}
 \begin{aligned}
@@ -177,7 +177,7 @@ The apparently harder case is when $\WGroShortfall>1$ and $\urate > 0$.  But not
 and, substituting for $\RPFac$,
 
 ```{math}
-:label: eq:DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied
+:label: eq:TBS-DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied
 \begin{aligned}
 \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right] & = (\Rfree \DiscFac)^{1/\CRRA}/\Rfree
 \\ \Rfree^{\CRRA} \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right]^{\CRRA} & = (\Rfree \DiscFac)
@@ -185,17 +185,17 @@ and, substituting for $\RPFac$,
 .\end{aligned}
 ```
 
-At this value of $\DiscFac$ the bracketed term is 0, so the right-hand side of {eq}`eq:GPFacRawReqForTarget` is 1.  By {eq}`eq:RnormFromAlpha`, the expression $1-(\WGroShortfall-1)\urate/(1-\urate)$ in {eq}`eq:DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied` equals $\RNrmByG^{-1}$, so $\DiscFacMaxGICWhenFHWCTBSHolds = \Rfree^{\CRRA-1}\RNrmByG^{-\CRRA} = \WGroFachFix^{\CRRA}/\Rfree$, at which $\GPFachFix = 1$: the requirement's two sides are equal, and $\DiscFacMaxGICWhenFHWCTBSHolds=\DiscFacMaxGIChFix$.  So the $\GIChFix$ is the definitive boundary, as [the loci](#sec:TractableBufferStock-LociCross) showed directly: a finite target $\mNrmE$ exists so long as $\DiscFac < \DiscFacMaxGIChFix = \WGroFachFix^{\CRRA}/\Rfree$.
+At this value of $\DiscFac$ the bracketed term is 0, so the right-hand side of {eq}`eq:TBS-GPFacRawReqForTarget` is 1.  By {eq}`eq:TBS-RnormFromAlpha`, the expression $1-(\WGroShortfall-1)\urate/(1-\urate)$ in {eq}`eq:TBS-DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied` equals $\RNrmByG^{-1}$, so $\DiscFacMaxGICWhenFHWCTBSHolds = \Rfree^{\CRRA-1}\RNrmByG^{-\CRRA} = \WGroFachFix^{\CRRA}/\Rfree$, at which $\GPFachFix = 1$: the requirement's two sides are equal, and $\DiscFacMaxGICWhenFHWCTBSHolds=\DiscFacMaxGIChFix$.  So the $\GIChFix$ is the definitive boundary, as [the loci](#sec:TractableBufferStock-LociCross) showed directly: a finite target $\mNrmE$ exists so long as $\DiscFac < \DiscFacMaxGIChFix = \WGroFachFix^{\CRRA}/\Rfree$.
 
 (sec:TractableBufferStock-cLocusExists)=
 ### The $\dcEqZero$ Locus Exists Under the Weaker GIC-TBS
 
-We have shown that, given the RIC, the $\GIChFix$ is necessary and sufficient for a target $\mTrgNrm^{\EmpLbl}$ to exist.  A weaker condition, the handout's [GIC-TBS](#eq:GICExistsSoln), is necessary and sufficient for the $\dcEqZero$ locus to exist ($\straight > 0$) and slope upward.
+We have shown that, given the RIC, the $\GIChFix$ is necessary and sufficient for a target $\mTrgNrm^{\EmpLbl}$ to exist.  A weaker condition, the handout's [GIC-TBS](#eq:TBS-GICExistsSoln), is necessary and sufficient for the $\dcEqZero$ locus to exist ($\straight > 0$) and slope upward.
 
-This can be understood as follows.  Rewrite the requirement for existence of a target, {eq}`eq:cDelEq0SlopeCondAlt`, as
+This can be understood as follows.  Rewrite the requirement for existence of a target, {eq}`eq:TBS-cDelEq0SlopeCondAlt`, as
 
 ```{math}
-:label: eq:cDelEq0SlopeCondAltAlt
+:label: eq:TBS-cDelEq0SlopeCondAltAlt
 \RNrmByG \MPC \straight+1 > \RNrmByG
 ,
 ```
@@ -203,7 +203,7 @@ This can be understood as follows.  Rewrite the requirement for existence of a t
 or taking logs we have approximately
 
 ```{math}
-:label: eq:cDelEq0SlopeCondLog
+:label: eq:TBS-cDelEq0SlopeCondLog
 \MPC \straight > \rfree-\WGroRtehFix
 .
 ```
@@ -211,14 +211,14 @@ or taking logs we have approximately
 The left-hand side captures the slope of the $\dcEqZero$ locus, which is $\MPC$ modified by $\straight$, whose difference from 1 captures the degree of growth (im)patience.  The right-hand side captures the slope of the $\dmEqZero$ locus.  Recall that the inequality captures the fact that a target $\mTrgNrm^{\EmpLbl}$ exists if these two loci intersect, which happens if and only if the slope of $\dcEqZero$ exceeds that of $\dmEqZero$.
 
 :::{margin}
-“Captures” does not mean “is equal to.” The handout's [$\dcEqZero$ locus](#eq:cDelEqZero) gives the actual formula for the slope.
+“Captures” does not mean “is equal to.” The handout's [$\dcEqZero$ locus](#eq:TBS-cDelEqZero) gives the actual formula for the slope.
 :::
 
-If the consumer is “growth patience poised” (that is, $\GPFachFix = 1$), then $\straight = 1$ and the left-hand side of {eq}`eq:cDelEq0SlopeCondLog` is the $\MPC$ that characterizes the perfect foresight consumption function.  As the [subsection on when the loci cross](#sec:TractableBufferStock-LociCross) showed from the exact condition, the two loci are then parallel, and no target exists.
+If the consumer is “growth patience poised” (that is, $\GPFachFix = 1$), then $\straight = 1$ and the left-hand side of {eq}`eq:TBS-cDelEq0SlopeCondLog` is the $\MPC$ that characterizes the perfect foresight consumption function.  As the [subsection on when the loci cross](#sec:TractableBufferStock-LociCross) showed from the exact condition, the two loci are then parallel, and no target exists.
 
 As noted above, if the consumer is growth-impatient ($\GPFachFix < 1$) then $\straight > 1$ and the slope of $\dcEqZero$ is monotonically increased as the degree of growth-impatience increases (so that target $\TargetNrm{\mNrm}^{\EmpLbl}$ is diminished).
 
-But if the consumer is growth-patient ($\GPFachFix > 1$) then $\straight < 1$ and the slope of $\dcEqZero$ is diminished (which reflects the fact that the greater the degree of patience, the lower will consumption be for any given $\mNrmE$).  The lower bound is defined by the point at which the degree of growth patience becomes so strong that the slope of $\dcEqZero$ reaches zero (when $\straight=0$).  This restricts the degree of growth patience for which the $\dcEqZero$ locus exists, because $\straight > 0$ requires (rewriting the handout's [GIC-TBS](#eq:GICExistsSoln)):
+But if the consumer is growth-patient ($\GPFachFix > 1$) then $\straight < 1$ and the slope of $\dcEqZero$ is diminished (which reflects the fact that the greater the degree of patience, the lower will consumption be for any given $\mNrmE$).  The lower bound is defined by the point at which the degree of growth patience becomes so strong that the slope of $\dcEqZero$ reaches zero (when $\straight=0$).  This restricts the degree of growth patience for which the $\dcEqZero$ locus exists, because $\straight > 0$ requires (rewriting the handout's [GIC-TBS](#eq:TBS-GICExistsSoln)):
 
 :::{margin}
 Note that if the $\GIChFix$ fails so that $\straight < 1$, the slope of the $\dcEqZero$ locus is shallower than the slope of the perfect foresight consumption function. The fact that the $\dcEqZero$ and $\dmEqZero$ loci then never intersect reflects the fact that the consumer will accumulate $\mNrmE$ forever.
@@ -229,16 +229,16 @@ Note that if the $\GIChFix$ fails so that $\straight < 1$, the slope of the $\dc
 .
 ```
 
-Expanding on the handout's [discussion of why unemployment risk increases growth impatience](#sec:URiskGrowthImpatience), the numerator in the leftmost expression reflects the sense in which the unemployment risk acts in a manner similar to the effect of an extra degree of discounting (reflecting the fact that the relevant condition applies only so long as the consumer remains in employment, a condition whose probability is $(1-\urate)$), while the denominator reflects the mechanical effect in which the relevant measure of growth is boosted by the adjustment that preserves human wealth.  Writing the perfect foresight version of the growth patience factor as $\APFac_{\WGroFac}$ (which is just the limit as $\urate \downarrow 0$), we can see that the expression on the left-hand side is just $\APFac_{\WGroFac}(1-\urate)^{1+1/\CRRA}$ which is smaller than $\APFac_{\WGroFac}$ because $\urate>0$ and $1+\CRRA^{-1} > 0$.  So, the GIC-TBS holds whenever the plain-vanilla $\GICWGro$ holds, but not vice-versa; there are parametric configurations in which a perfect-foresight consumer with income growth rate $\WGroFac$ would not satisfy the relevant $\GICWGro$ (so, their wealth-to-income ratio would go to infinity), but the same consumer facing the same human wealth but with an unemployment risk $\urate$ would have an upward-sloping $\dcEqZero$ locus, and a finite target wealth-to-income ratio so long as the $\GIChFix$ holds, as it can even when the $\GICWGro$ fails, because $\WGroFachFix = \WGroFac/(1-\urate) > \WGroFac$.
+Expanding on the handout's [discussion of why unemployment risk increases growth impatience](#sec:TBS-URiskGrowthImpatience), the numerator in the leftmost expression reflects the sense in which the unemployment risk acts in a manner similar to the effect of an extra degree of discounting (reflecting the fact that the relevant condition applies only so long as the consumer remains in employment, a condition whose probability is $(1-\urate)$), while the denominator reflects the mechanical effect in which the relevant measure of growth is boosted by the adjustment that preserves human wealth.  Writing the perfect foresight version of the growth patience factor as $\APFac_{\WGroFac}$ (which is just the limit as $\urate \downarrow 0$), we can see that the expression on the left-hand side is just $\APFac_{\WGroFac}(1-\urate)^{1+1/\CRRA}$ which is smaller than $\APFac_{\WGroFac}$ because $\urate>0$ and $1+\CRRA^{-1} > 0$.  So, the GIC-TBS holds whenever the plain-vanilla $\GICWGro$ holds, but not vice-versa; there are parametric configurations in which a perfect-foresight consumer with income growth rate $\WGroFac$ would not satisfy the relevant $\GICWGro$ (so, their wealth-to-income ratio would go to infinity), but the same consumer facing the same human wealth but with an unemployment risk $\urate$ would have an upward-sloping $\dcEqZero$ locus, and a finite target wealth-to-income ratio so long as the $\GIChFix$ holds, as it can even when the $\GICWGro$ fails, because $\WGroFachFix = \WGroFac/(1-\urate) > \WGroFac$.
 
 Unlike the $\dcEqZero$ locus, the employed consumer's consumption function exists, given the RIC, for $\CRRA > 1$, whether or not the GIC-TBS holds.  Solve the problem for a finite horizon, at the end of which the consumer spends everything, and let the horizon lengthen.  Because utility is negative when $\CRRA > 1$, each period added to the horizon lowers value.  But at every horizon the employed consumer's value is at least that of an unemployed consumer with the same resources, since the employed consumer could always spend what the unemployed one would.  And as the horizon lengthens, the unemployed consumer's value falls toward $\uFunc(\MPC\mNrm)/\MPC$, its [value with no end to the horizon](#sec:TractableBufferStock-ValueFunction), which the RIC keeps finite.  So the employed consumer's value functions, falling and bounded below, converge; since they are concave, so do their slopes (the limit is differentiable, since it solves the Bellman equation with spending strictly between zero and resources), and with them, through the envelope condition, the consumption functions.  The limiting consumption function is neither zero nor infinite: it is at least $\MPC\mNrm$, what an unemployed consumer with the same resources spends, because the employed consumer's future income is never less than an unemployed consumer's, and at most $\mNrm$, because the consumer never borrows.  None of this uses the GIC-TBS.  {cite:t}`BufferStockTheory` proves the analogous result for $\CRRA > 1$, by a contraction mapping, in a model whose zero-income events are transitory; there the RIC can be weakened to a weak return impatience condition together with a finite value of autarky, because a consumer with no income today can expect income tomorrow.
 
 Under log utility ($\CRRA = 1$), where the RIC is $\DiscFac < 1$, the consumption function also exists whether or not the GIC-TBS holds, but utility there changes sign, so value need not fall as the horizon lengthens, and the argument goes through consumption instead.  Consumption falls with the first period added, since the consumer spends all of $\mNrm$ in the last period but less than $\mNrm$ in the one before it, and with each one after, since lower consumption next period, whether the consumer is then employed or unemployed, raises next period's marginal utility and so, through the Euler equation, lowers consumption now.  But it never falls below $\MPC\mNrm$, since the employed consumer, whose future income is never less than an unemployed consumer's, spends at least what an unemployed consumer with the same resources and horizon would, which is more than $\MPC\mNrm$.  So the consumption functions, falling and bounded below, converge; since each has a slope between zero and one, their limit is continuous and satisfies the Euler equation.  That limit solves the problem.  By the concavity of utility, the Euler equation and the budget constraint, the expected discounted utility of any feasible plan over periods $0$ through $t$ exceeds that of spending as the limit prescribes, and $\MPC\mNrm$ once unemployed, by at most $\DiscFac^{t}\Ex_{0}[\aNrm_{t}/\cNrm_{t}]$, the expected discounted value in period $t$ of marginal utility times the assets that spending leaves.  This transversality term vanishes as $t$ grows: spending is never less than $\MPC\mNrm$, so $\aNrm_{t}/\cNrm_{t}$ is at most $(1-\MPC)/\MPC = \DiscFac/(1-\DiscFac)$.  As when $\CRRA > 1$, the limit lies between $\MPC\mNrm$ and $\mNrm$, and nothing here uses the GIC-TBS, the $\GIChFix$, the $\FHWChFix$ or the $\FHWCWGro$: under log utility, $\DiscFac < 1$ is all it needs.  Elsewhere the handout assumes $\CRRA > 1$, apart from its special case of log utility, so the case $\CRRA < 1$ does not arise.
 
-(sec:mTargExact)=
+(sec:TBS-mTargExact)=
 ## The Exact Formula for Target $\mNrm$
 
-To simplify the expressions in the derivations below, we use $\cLocusSlope \equiv \RNrmByG \MPC \straight$ so that $\Rfree \MPC \straight = \cLocusSlope \WGroFachFix$ and we drop the $\EmpLbl$ superscripts, allowing the handout's [$\dcEqZero$ locus](#eq:cDelEqZero) to be rewritten as
+To simplify the expressions in the derivations below, we use $\cLocusSlope \equiv \RNrmByG \MPC \straight$ so that $\Rfree \MPC \straight = \cLocusSlope \WGroFachFix$ and we drop the $\EmpLbl$ superscripts, allowing the handout's [$\dcEqZero$ locus](#eq:TBS-cDelEqZero) to be rewritten as
 
 ```{math}
 \cNrm_{\tSS} = \left(\frac{\cLocusSlope }{1+\cLocusSlope}\right)\mNrm .
@@ -259,7 +259,7 @@ If a target value $\mTrgNrm$ exists it will be at the point of intersection betw
 so that
 
 ```{math}
-:label: eq:mTarget
+:label: eq:TBS-mTarget
 \begin{aligned}
 \mTrgNrm^{\hideSup} & = \left(\frac{1+\cLocusSlope}{1+\cLocusSlope-\RNrmByG}\right)
 \\ \mTrgNrm^{\hideSup} & = \left(\frac{1+\cLocusSlope+\RNrmByG-\RNrmByG}{1+\cLocusSlope-\RNrmByG}\right)
@@ -284,10 +284,10 @@ amount by which target $\mNrmE$ exceeds its minimum possible value shrinks to
 zero.
 
 :::{margin}
-“Likely” but not certain because of the fact that $\urate$ affects $\GPFachFix$ as well as appearing in the denominator of {eq}`eq:mTarget`; however, for plausible calibrations the effect of the denominator predominates.
+“Likely” but not certain because of the fact that $\urate$ affects $\GPFachFix$ as well as appearing in the denominator of {eq}`eq:TBS-mTarget`; however, for plausible calibrations the effect of the denominator predominates.
 :::
 
-We now show that the RIC and $\GIChFix$ ensure that the denominator of the fraction in {eq}`eq:mTarget` is positive:
+We now show that the RIC and $\GIChFix$ ensure that the denominator of the fraction in {eq}`eq:TBS-mTarget` is positive:
 
 ```{math}
 \begin{aligned}
@@ -302,7 +302,7 @@ We now show that the RIC and $\GIChFix$ ensure that the denominator of the fract
 
 The bound replaces $\urate$ by 1 only where it divides $\GPFachFix^{-\CRRA}-1$; since $\WGroFachFix$ and $\GPFachFix$ also depend on $\urate$, it says nothing about how the denominator changes with $\urate$.
 
-(sec:mTargApprox)=
+(sec:TBS-mTargApprox)=
 ## Approximate Formulas for Target $\mNrm$
 
 Now noting that
@@ -311,14 +311,14 @@ Now noting that
 \straight^{\CRRA}-1 = \left(\frac{\GPFachFix^{-\CRRA} - 1}{\urate}\right),
 ```
 
-under certain conditions we can obtain further insight into {eq}`eq:mTarget` using a judicious mix of first- and second-order Taylor expansions (along with $\MPC = -\RPRte$):
+under certain conditions we can obtain further insight into {eq}`eq:TBS-mTarget` using a judicious mix of first- and second-order Taylor expansions (along with $\MPC = -\RPRte$):
 
 :::{margin}
 See below for caveats.
 :::
 
 ```{math}
-:label: eq:zetaExp
+:label: eq:TBS-zetaExp
 \begin{aligned}
 \cLocusSlope\WGroFachFix & = \Rfree \MPC \left(1+(\straight^{\CRRA}-1)\right)^{1/\CRRA}
 \\ & \approx -\Rfree \RPRte \left(1+\CRRA^{-1}(\straight^{\CRRA}-1)+(\CRRA^{-1})(\CRRA^{-1}-1)((\straight^{\CRRA}-1)^{2}/2)\right)
@@ -329,7 +329,7 @@ See below for caveats.
 But
 
 ```{math}
-:label: eq:hatpi
+:label: eq:TBS-hatpi
 \begin{aligned}
 \straight^{\CRRA}-1 & \approx \left(\frac{(1+\GPRtehFix)^{-\CRRA}-1}{\urate}\right)
 \\ & \approx \left(\frac{1- \CRRA \GPRtehFix-1}{\urate}\right)
@@ -337,14 +337,14 @@ But
 \end{aligned}
 ```
 
-which is guaranteed to be positive by the $\GIChFix$, but which can take any value in the interval $(0,\infty)$.  Note, however, that the approximations above are valid only if $\straight$ is close to 1 (except under logarithmic utility, where the expansion in {eq}`eq:zetaExp` is exact), which requires that the degree of growth impatience be small relative to the size of the unemployment risk.  Thus, the formulas derived above (and used below) are reliable only in rather special circumstances, in particular when the consumer is only very slightly growth-impatient.  Under these circumstances, this approximation can be substituted into {eq}`eq:zetaExp` to obtain
+which is guaranteed to be positive by the $\GIChFix$, but which can take any value in the interval $(0,\infty)$.  Note, however, that the approximations above are valid only if $\straight$ is close to 1 (except under logarithmic utility, where the expansion in {eq}`eq:TBS-zetaExp` is exact), which requires that the degree of growth impatience be small relative to the size of the unemployment risk.  Thus, the formulas derived above (and used below) are reliable only in rather special circumstances, in particular when the consumer is only very slightly growth-impatient.  Under these circumstances, this approximation can be substituted into {eq}`eq:TBS-zetaExp` to obtain
 
 :::{margin}
-Other approximations are better for consumers who are highly impatient, relative to their unemployment risk; in this case a better approximation to {eq}`eq:zetaExp` is obtained by rewriting it as $\cLocusSlope\WGroFachFix = \Rfree \MPC (\straight^{\CRRA}-1)^{1/\CRRA} \left(1+(\straight^{\CRRA}-1)^{-1}\right)^{1/\CRRA}$ and approximating using $(1+(\straight^{\CRRA}-1)^{-1})^{1/\CRRA} \approx 1 + \CRRA^{-1}(\straight^{\CRRA}-1)^{-1}+\CRRA^{-1}(\CRRA^{-1}-1)(\straight^{\CRRA}-1)^{-2}/2$.
+Other approximations are better for consumers who are highly impatient, relative to their unemployment risk; in this case a better approximation to {eq}`eq:TBS-zetaExp` is obtained by rewriting it as $\cLocusSlope\WGroFachFix = \Rfree \MPC (\straight^{\CRRA}-1)^{1/\CRRA} \left(1+(\straight^{\CRRA}-1)^{-1}\right)^{1/\CRRA}$ and approximating using $(1+(\straight^{\CRRA}-1)^{-1})^{1/\CRRA} \approx 1 + \CRRA^{-1}(\straight^{\CRRA}-1)^{-1}+\CRRA^{-1}(\CRRA^{-1}-1)(\straight^{\CRRA}-1)^{-2}/2$.
 :::
 
 ```{math}
-:label: eq:zetaGammaApprox
+:label: eq:TBS-zetaGammaApprox
 \begin{aligned}
 \cLocusSlope\WGroFachFix & \approx -\Rfree \RPRte \left(1-(\GPRtehFix/\urate)(1+(1-\CRRA)(-\GPRtehFix/\urate)/2)\right)
 \\ & \approx \underbrace{-\Rfree \RPRte}_{>0} \left\{1\underbrace{-(\GPRtehFix/\urate)}_{>0}\left(1+\underbrace{(1-\CRRA)}_{<0}\underbrace{(-\GPRtehFix/\urate)}_{>0}/2\right)\right\}
@@ -359,10 +359,10 @@ over the logarithmic case,
 \prudEx = \left(\frac{\CRRA-1}{2}\right),
 ```
 
-{eq}`eq:mTarget` can be approximated by
+{eq}`eq:TBS-mTarget` can be approximated by
 
 ```{math}
-:label: eq:mTargetApprox
+:label: eq:TBS-mTargetApprox
 \begin{aligned}
 \mTrgNrm^{\hideSup} & \approx 1 + \left(\frac{1}{\WGroFachFix/\Rfree-\RPRte \left(1-(\GPRtehFix/\urate)(1-(-\GPRtehFix/\urate)\prudEx) \right)-1}\right)
 \\ & \approx 1 + \left(\frac{1}{(\WGroRtehFix-\rfree)+(-\RPRte) \left(1+(-\GPRtehFix/\urate)(1-(-\GPRtehFix/\urate)\prudEx)\right)}\right)
@@ -371,7 +371,7 @@ over the logarithmic case,
 
 where negative signs have been preserved in front of the $\RPRte$ and $\GPRtehFix$ terms as a reminder that
 the $\GIChFix$ and the RIC imply these terms are themselves negative (so that $-\RPRte$ and $-\GPRtehFix$ are positive).
-*Ceteris paribus*, an increase in relative risk aversion $\CRRA$ will increase $\prudEx$ and thereby decrease the denominator of {eq}`eq:mTargetApprox`.  This suggests that
+*Ceteris paribus*, an increase in relative risk aversion $\CRRA$ will increase $\prudEx$ and thereby decrease the denominator of {eq}`eq:TBS-mTargetApprox`.  This suggests that
 greater risk aversion will result in a larger target level of wealth.
 
 :::{margin}
@@ -380,7 +380,7 @@ greater risk aversion will result in a larger target level of wealth.
 
 The formula also provides insight about how the human wealth effect
 works in equilibrium.  All else equal, the human wealth effect is captured
-by the $(\WGroRtehFix-\rfree)$ term in the denominator of {eq}`eq:mTargetApprox`,
+by the $(\WGroRtehFix-\rfree)$ term in the denominator of {eq}`eq:TBS-mTargetApprox`,
 and it is obvious that a larger value of $\WGroRtehFix$ will result in a smaller
 target value for $\mNrm$.  But it is also clear that the size of the human wealth
 effect will depend on the magnitude of the patience and prudence contributions
@@ -389,7 +389,7 @@ effect.  This reduction in the human wealth effect is interesting because practi
 {cite:t}`summersCapTax` that the human wealth effect is implausibly large in the
 perfect foresight model.
 
-For {eq}`eq:mTargetApprox` to make sense, we need
+For {eq}`eq:TBS-mTargetApprox` to make sense, we need
 the denominator of the fraction to be a positive number;
 defining
 
@@ -400,7 +400,7 @@ defining
 this means that we need:
 
 ```{math}
-:label: eq:newDenom
+:label: eq:TBS-newDenom
 \begin{aligned}
 (\WGroRtehFix - \rfree) & > \RPRte - \RPRte\GPRteAdj/\urate
 \\ & \approx \left(\CRRA^{-1}(\rfree-\discRte)-\rfree\right)- \RPRte\GPRteAdj/\urate
@@ -414,16 +414,16 @@ this means that we need:
 But since the RIC guarantees $\RPRte<0$ and the $\GIChFix$ guarantees $\GPRtehFix<0$ (which, so long as $(-\GPRtehFix/\urate)\prudEx < 1$, in turn guarantees $\GPRteAdj < 0$), this condition must hold.
 
 :::{margin}
-In more detail: the second-order Taylor approximation in {eq}`eq:zetaExp` assumes that the second-order term is smaller in absolute value than the first-order one, $|\CRRA^{-1} (\straight^{\CRRA}-1) | > |(\CRRA^{-1})(\CRRA^{-1}-1)((\straight^{\CRRA}-1)^{2}/2)|$. For $\CRRA \geq 1$, substituting {eq}`eq:hatpi` turns this into $(-\GPRtehFix/\urate)\prudEx < 1$, which with the $\GIChFix$ gives $\GPRteAdj < 0$. The exact denominator, in {eq}`eq:mTarget`, is positive under the RIC and the $\GIChFix$ alone.
+In more detail: the second-order Taylor approximation in {eq}`eq:TBS-zetaExp` assumes that the second-order term is smaller in absolute value than the first-order one, $|\CRRA^{-1} (\straight^{\CRRA}-1) | > |(\CRRA^{-1})(\CRRA^{-1}-1)((\straight^{\CRRA}-1)^{2}/2)|$. For $\CRRA \geq 1$, substituting {eq}`eq:TBS-hatpi` turns this into $(-\GPRtehFix/\urate)\prudEx < 1$, which with the $\GIChFix$ gives $\GPRteAdj < 0$. The exact denominator, in {eq}`eq:TBS-mTarget`, is positive under the RIC and the $\GIChFix$ alone.
 :::
 
 The same set of derivations imply that we can
-replace the denominator in {eq}`eq:mTargetApprox` with the negative
-of the right-hand side of {eq}`eq:newDenom`, yielding a more compact expression
+replace the denominator in {eq}`eq:TBS-mTargetApprox` with the negative
+of the right-hand side of {eq}`eq:TBS-newDenom`, yielding a more compact expression
 for the target level of resources,
 
 ```{math}
-:label: eq:mTargetCompact
+:label: eq:TBS-mTargetCompact
 \begin{aligned}
 \mTrgNrm^{\hideSup} & \approx 1 + \left(\frac{1}{\RPRte(\GPRteAdj/\urate) - \GPRtehFix }\right)
 \\ & = 1 + \left(\frac{1/(-\GPRtehFix)}{1+(-\RPRte/\urate)(1-(-\GPRtehFix/\urate)\prudEx) }\right)
@@ -434,9 +434,9 @@ for the target level of resources,
 This formula makes plain the fact that an
 increase in return impatience, by increasing the denominator of the
 fraction in
-{eq}`eq:mTargetCompact`, will reduce the target level of assets.  An increase in growth impatience does the same so long as $2(-\GPRtehFix/\urate)\prudEx < 1+\urate/(-\RPRte)$, which always holds under logarithmic utility ($\prudEx=0$).
+{eq}`eq:TBS-mTargetCompact`, will reduce the target level of assets.  An increase in growth impatience does the same so long as $2(-\GPRtehFix/\urate)\prudEx < 1+\urate/(-\RPRte)$, which always holds under logarithmic utility ($\prudEx=0$).
 
-We are now in position to discuss {eq}`eq:mTargetApprox`, understanding that the
+We are now in position to discuss {eq}`eq:TBS-mTargetApprox`, understanding that the
 impatience conditions, with $(-\GPRtehFix/\urate)\prudEx < 1$, guarantee that its denominator is a positive number.
 
 Two specializations of the formula are particularly useful.  The first is
@@ -457,7 +457,7 @@ and the approximation becomes
 ```
 
 which neatly captures the effect of an increase in human wealth (via either increased $\WGroRtehFix$ or reduced $\rfree$), the effect of increased impatience $\discRte$,
-or the effect of a reduction in unemployment risk $\urate$ in reducing target wealth (holding $\WGroRtehFix$ fixed; see the condition after the handout's [target under logarithmic utility](#eq:mTargetLogCase)).
+or the effect of a reduction in unemployment risk $\urate$ in reducing target wealth (holding $\WGroRtehFix$ fixed; see the condition after the handout's [target under logarithmic utility](#eq:TBS-mTargetLogCase)).
 
 The other useful case to consider is where $\rfree = \discRte$ but $\CRRA>1$.  In this case, we have
 
@@ -484,16 +484,16 @@ wealth.
 It would be inappropriate to use the equation to consider the effect of an increase in $\rfree$ because the equation was derived under the assumption $\discRte=\rfree$ so $\rfree$ is not free to vary.
 :::
 
-How good are these approximations?  The table compares each with the exact target from {eq}`eq:mTarget`, evaluating the patience rates as the logs of the patience factors, with $\rfree = \Rfree-1$ and $\discRte = 1/\DiscFac-1$; parameters not listed are at the benchmark calibration.  The approximations are close under logarithmic utility, where the expansion in {eq}`eq:zetaExp` is exact, rough when $\discRte = \rfree$, and useless at the benchmark itself, where $(-\GPRtehFix/\urate)\prudEx \approx 3.8$ violates the condition $(-\GPRtehFix/\urate)\prudEx < 1$ on which {eq}`eq:mTargetCompact` rests.
+How good are these approximations?  The table compares each with the exact target from {eq}`eq:TBS-mTarget`, evaluating the patience rates as the logs of the patience factors, with $\rfree = \Rfree-1$ and $\discRte = 1/\DiscFac-1$; parameters not listed are at the benchmark calibration.  The approximations are close under logarithmic utility, where the expansion in {eq}`eq:TBS-zetaExp` is exact, rough when $\discRte = \rfree$, and useless at the benchmark itself, where $(-\GPRtehFix/\urate)\prudEx \approx 3.8$ violates the condition $(-\GPRtehFix/\urate)\prudEx < 1$ on which {eq}`eq:TBS-mTargetCompact` rests.
 
 | Calibration | $\straight$ | Exact $\mTrgNrm$ | Approximation | Approximate $\mTrgNrm$ |
 |---|---|---|---|---|
 | $\CRRA = 1$ | 15.7 | 1.71 | log utility | 1.64 |
 | $\CRRA = 1$, $\urate = 0.05$ | 3.48 | 3.95 | log utility | 3.75 |
 | $\CRRA = 2$, $\discRte = \rfree = 0.03$ | 1.74 | 39.0 | $\discRte = \rfree$ | 51.0 |
-| benchmark ($\CRRA = 2$, $\discRte = 0.10$) | 4.09 | 5.48 | {eq}`eq:mTargetCompact` | 0.22 |
+| benchmark ($\CRRA = 2$, $\discRte = 0.10$) | 4.09 | 5.48 | {eq}`eq:TBS-mTargetCompact` | 0.22 |
 
-(sec:NumericalSolution)=
+(sec:TBS-NumericalSolution)=
 ## The Mathematics of the Numerical Solution
 
 The handout's notebook solves the model by *reverse shooting*: it starts at the target and runs the model's dynamics backward.  This section derives the equations it uses.
@@ -502,14 +502,14 @@ The handout's notebook solves the model by *reverse shooting*: it starts at the 
 ### The Reverse-Shooting Equations
 
 To solve the model by the method of *reverse shooting*, we need ${\cNrm}^{\EmpLbl}_{t}$ as a function
-of ${\cNrm}^{\EmpLbl}_{t+1}$.  Starting with the handout's [normalized Euler equation](#eq:BeforePFStep):
+of ${\cNrm}^{\EmpLbl}_{t+1}$.  Starting with the handout's [normalized Euler equation](#eq:TBS-BeforePFStep):
 
 :::{margin}
 See {cite:t}`judd:book` for a presentation of shooting methods of solution for numerical difference and differential equations.
 :::
 
 ```{math}
-:label: eq:cReverse
+:label: eq:TBS-cReverse
 \begin{aligned}
 \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right) & = \WGroFachFix^{-1} (\Rfree\DiscFac)^{1/\CRRA} \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\cNrmU_{t+1}}\right)^{\CRRA}-1\right]\right\}^{1/\CRRA}
 \\ {\cNrm}^{\EmpLbl}_{t} & = \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\WGroFachFix^{-1} (\Rfree\DiscFac)^{1/\CRRA} \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\MPC (\mNrmE_{t+1}-1)}\right)^{\CRRA}-1\right]\right\}^{1/\CRRA} } \right)
@@ -517,10 +517,10 @@ See {cite:t}`judd:book` for a presentation of shooting methods of solution for n
 \end{aligned}
 ```
 
-Inverting the handout's [normalized budget constraint](#eq:metp1), the reverse shooting equation for $\mNrmE_{t}$ is
+Inverting the handout's [normalized budget constraint](#eq:TBS-metp1), the reverse shooting equation for $\mNrmE_{t}$ is
 
 ```{math}
-:label: eq:mReverse
+:label: eq:TBS-mReverse
 \mNrmE_{t} = \RNrmByG^{-1} (\mNrmE_{t+1}-1)+{\cNrm}^{\EmpLbl}_{t} .
 ```
 
@@ -530,7 +530,7 @@ Inverting the handout's [normalized budget constraint](#eq:metp1), the reverse s
 Reverse shooting is more accurate when it tracks the marginal propensity to consume as well as consumption.  The MPC's recursion comes from differentiating the consumption Euler equation with respect to $\mNrm_{t}$:
 
 ```{math}
-:label: eq:dEuler
+:label: eq:TBS-dEuler
 \begin{aligned}
 \uP(\cFunc^{\EmpLbl}(\mNrm_{t})) & = \overbrace{\RNrmByG \DiscFac \WGroFachFix^{1-\CRRA}}^{\DiscFacAlt} \Ex_{t}[\uP(\cFunc^{\bullet}(\mNrm_{t+1}))]
 \\ \uFunc^{\prime\prime}(\cFunc^{\EmpLbl}(\mNrm_{t}))\MPCFunc^{\EmpLbl}(\mNrm_{t}) & = \DiscFacAlt \RNrmByG (1-\MPCFunc^{\EmpLbl}(\mNrm_{t}))\Ex_{t}[\uFunc^{\prime\prime}(\cFunc^{\bullet}(\mNrm_{t+1}))\MPCFunc^{\bullet}(\mNrm_{t+1})]
@@ -540,7 +540,7 @@ Reverse shooting is more accurate when it tracks the marginal propensity to cons
 so that defining, e.g., $\MPCE_{t} = \MPCFunc^{\EmpLbl}(\mNrm_{t})$ we have
 
 ```{math}
-:label: eq:naturalMPC
+:label: eq:TBS-naturalMPC
 \begin{aligned}
 \MPCE_{t} & = (1-\MPCE_{t}) \underbrace{\DiscFacAlt \RNrmByG (1/\uPP({\cNrm}^{\EmpLbl}_{t}))\Ex_{t}\left[\uPP(\cNrm^{\bullet}_{t+1})\MPC^{\bullet}_{t+1}\right]}_{\equiv \natural_{t+1}}
 \\ (1+\natural_{t+1})\MPCE_{t} & = \natural_{t+1}
@@ -549,7 +549,7 @@ so that defining, e.g., $\MPCE_{t} = \MPCFunc^{\EmpLbl}(\mNrm_{t})$ we have
 \end{aligned}
 ```
 
-At the target level of $\mNrmE$, write $\cTrgNrm^{\UnempLbl} \equiv \MPC\RNrmByG(\mTrgNrm^{\hideSup}-\cTrgNrm^{\EmpLbl})$ for what a consumer at the target would consume next period after becoming unemployed, so that $\cTrgNrm^{\EmpLbl}/\cTrgNrm^{\UnempLbl} = \straight$ by the handout's [ratio of employed to unemployed consumption](#eq:cRatEtfmcRatUtp1).  Then
+At the target level of $\mNrmE$, write $\cTrgNrm^{\UnempLbl} \equiv \MPC\RNrmByG(\mTrgNrm^{\hideSup}-\cTrgNrm^{\EmpLbl})$ for what a consumer at the target would consume next period after becoming unemployed, so that $\cTrgNrm^{\EmpLbl}/\cTrgNrm^{\UnempLbl} = \straight$ by the handout's [ratio of employed to unemployed consumption](#eq:TBS-cRatEtfmcRatUtp1).  Then
 
 ```{math}
 \overbrace{(1/\uPP(\cTrgNrm^{\EmpLbl}))\Ex_{t}\left[\uPP(\cNrm^{\bullet})\MPC^{\bullet}\right]}^{\natural / \RNrmByG \DiscFacAlt} = \erate \overbrace{(\uPP(\cTrgNrm^{\EmpLbl})/\uPP(\cTrgNrm^{\EmpLbl}))}^{=1}\MPCE+\urate (\uPP(\cTrgNrm^{\UnempLbl})/\uPP(\cTrgNrm^{\EmpLbl}))\MPC
@@ -561,20 +561,20 @@ so that
 \natural = \DiscFacAlt \RNrmByG (\erate \MPCE + \urate (\cTrgNrm^{\UnempLbl}/\cTrgNrm^{\EmpLbl})^{-\CRRA-1} \MPC)
 ```
 
-yielding from {eq}`eq:naturalMPC` a quadratic equation in $\MPCE$:
+yielding from {eq}`eq:TBS-naturalMPC` a quadratic equation in $\MPCE$:
 
 ```{math}
-:label: eq:quadraticForTargetMPC
+:label: eq:TBS-quadraticForTargetMPC
 \left(1+\DiscFacAlt \RNrmByG (\erate \MPCE + \urate (\cTrgNrm^{\UnempLbl}/\cTrgNrm^{\EmpLbl})^{-\CRRA-1} \MPC) \right)\MPCE = \DiscFacAlt \RNrmByG (\erate \MPCE + \urate (\cTrgNrm^{\UnempLbl}/\cTrgNrm^{\EmpLbl})^{-\CRRA-1} \MPC)
 ```
 
 which has exactly one solution for $\MPCE$ in the interval $(0,1)$, which is the MPC at target wealth; its other solution is negative.
 
 :::{margin}
-The handout's figures come from its notebook, which computes this solution by [its closed form](#eq:MPCatTarget) and then constructs the consumption function by reverse shooting. Its results have been checked against those of HARK's `TractableConsumerType`, which solves the model by the same method.
+The handout's figures come from its notebook, which computes this solution by [its closed form](#eq:TBS-MPCatTarget) and then constructs the consumption function by reverse shooting. Its results have been checked against those of HARK's `TractableConsumerType`, which solves the model by the same method.
 :::
 
-To see this, and to solve the equation, write $\natural = \natural^{\EmpLbl}\MPCE+\natural^{\UnempLbl}$, where $\natural^{\EmpLbl} \equiv \DiscFacAlt\RNrmByG\erate$ and $\natural^{\UnempLbl} \equiv \DiscFacAlt\RNrmByG\urate\straight^{\CRRA+1}\MPC$ are both positive.  Then {eq}`eq:quadraticForTargetMPC` is
+To see this, and to solve the equation, write $\natural = \natural^{\EmpLbl}\MPCE+\natural^{\UnempLbl}$, where $\natural^{\EmpLbl} \equiv \DiscFacAlt\RNrmByG\erate$ and $\natural^{\UnempLbl} \equiv \DiscFacAlt\RNrmByG\urate\straight^{\CRRA+1}\MPC$ are both positive.  Then {eq}`eq:TBS-quadraticForTargetMPC` is
 
 ```{math}
 \natural^{\EmpLbl}(\MPCE)^{2}+(1+\natural^{\UnempLbl}-\natural^{\EmpLbl})\MPCE-\natural^{\UnempLbl} = 0 ,
@@ -583,7 +583,7 @@ To see this, and to solve the equation, write $\natural = \natural^{\EmpLbl}\MPC
 whose left-hand side is $-\natural^{\UnempLbl} < 0$ at $\MPCE = 0$ and $1$ at $\MPCE = 1$, and whose two solutions have the negative product $-\natural^{\UnempLbl}/\natural^{\EmpLbl}$.  The solution in $(0,1)$ is
 
 ```{math}
-:label: eq:MPCatTarget
+:label: eq:TBS-MPCatTarget
 \MPCE = \left(\frac{\natural^{\EmpLbl}-1-\natural^{\UnempLbl}+\sqrt{(1+\natural^{\UnempLbl}-\natural^{\EmpLbl})^{2}+4\natural^{\EmpLbl}\natural^{\UnempLbl}}}{2\natural^{\EmpLbl}}\right) .
 ```
 
@@ -598,10 +598,10 @@ The limiting MPC as consumption approaches zero, $\bar{\MPC}^{\EmpLbl},$ will al
 \end{aligned}
 ```
 
-so that from {eq}`eq:naturalMPC` we have
+so that from {eq}`eq:TBS-naturalMPC` we have
 
 ```{math}
-:label: eq:MPCat0
+:label: eq:TBS-MPCat0
 \bar{\MPC}^{\EmpLbl} \equiv \lim_{\mNrm_{t} \rightarrow 0} \MPCFunc^{\EmpLbl}(\mNrm_{t}) = \left(\frac{
 \DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl}))^{-\CRRA-1}\MPC
 }{1+
@@ -609,7 +609,7 @@ so that from {eq}`eq:naturalMPC` we have
 }\right)
 ```
 
-which implicitly defines $\bar{\MPC}^{\EmpLbl}$.  It can also be solved explicitly: {eq}`eq:MPCat0` says that $\bar{\MPC}^{\EmpLbl}/(1-\bar{\MPC}^{\EmpLbl}) = \DiscFacAlt \RNrmByG \urate \MPC (\MPC \RNrmByG (1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl})^{-\CRRA-1}$, whose solution is $\bar{\MPC}^{\EmpLbl}/(1-\bar{\MPC}^{\EmpLbl}) = \MPC \RNrmByG (\DiscFacAlt \urate)^{-1/\CRRA}$.  Since $\DiscFacAlt = \Rfree \DiscFac \WGroFachFix^{-\CRRA}$ and $(\Rfree\DiscFac)^{1/\CRRA}/\Rfree = \RPFac$, this gives
+which implicitly defines $\bar{\MPC}^{\EmpLbl}$.  It can also be solved explicitly: {eq}`eq:TBS-MPCat0` says that $\bar{\MPC}^{\EmpLbl}/(1-\bar{\MPC}^{\EmpLbl}) = \DiscFacAlt \RNrmByG \urate \MPC (\MPC \RNrmByG (1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl})^{-\CRRA-1}$, whose solution is $\bar{\MPC}^{\EmpLbl}/(1-\bar{\MPC}^{\EmpLbl}) = \MPC \RNrmByG (\DiscFacAlt \urate)^{-1/\CRRA}$.  Since $\DiscFacAlt = \Rfree \DiscFac \WGroFachFix^{-\CRRA}$ and $(\Rfree\DiscFac)^{1/\CRRA}/\Rfree = \RPFac$, this gives
 
 ```{math}
 \bar{\MPC}^{\EmpLbl} = \left(\frac{\MPC}{\MPC+\RPFac\urate^{1/\CRRA}}\right) ,
@@ -620,10 +620,10 @@ which approaches 1 as $\urate \downarrow 0$ and, since $\RPFac = 1-\MPC$, approa
 (sec:TractableBufferStock-MPCDerivatives)=
 ### The MPC's Derivatives at the Target
 
-The curvature (second derivative) of the consumption function is obtained by a procedure analogous to the one used to obtain the MPC: differentiate the differentiated Euler equation {eq}`eq:dEuler` again.  Noting that $\MPC^{\UnempLbl\prime}=0$ we can obtain:
+The curvature (second derivative) of the consumption function is obtained by a procedure analogous to the one used to obtain the MPC: differentiate the differentiated Euler equation {eq}`eq:TBS-dEuler` again.  Noting that $\MPC^{\UnempLbl\prime}=0$ we can obtain:
 
 ```{math}
-:label: eq:kappaPExpr
+:label: eq:TBS-kappaPExpr
 \begin{aligned}
 (\MPC^{\EmpLbl}_{t})^{2} \uPPP(\cNrm^{\EmpLbl}_{t}) +\MPC_{t}^{\EmpLbl\prime}\uPP(\cNrm^{\EmpLbl}_{t}) & = \DiscFacAlt \RNrmByG \Big\{(-\MPC_{t}^{\EmpLbl\prime}) \Ex_{t}[\uPP(\cNrm^{\bullet}_{t+1})\MPC^{\bullet}_{t+1}]
 \\ & \quad + \RNrmByG (1-\MPC^{\EmpLbl}_{t})^{2}\left(\Ex_{t}[(\MPC_{t+1}^{\bullet})^{2}\uPPP(\cNrm^{\bullet}_{t+1})]+\erate \uPP(\cNrm^{\EmpLbl}_{t+1})\MPC_{t+1}^{\EmpLbl\prime}\right)\Big\}
@@ -633,22 +633,22 @@ The curvature (second derivative) of the consumption function is obtained by a p
 so that
 
 ```{math}
-:label: eq:kappaPReverse
+:label: eq:TBS-kappaPReverse
 \MPC^{\EmpLbl\prime}_{t} = \left(\frac{\DiscFacAlt \RNrmByG^{2} (1-\MPC^{\EmpLbl}_{t})^{2} \left( \Ex_{t}[(\MPC_{t+1}^{\bullet})^{2}\uPPP(\cNrm^{\bullet}_{t+1})] +\erate \uPP(\cNrm^{\EmpLbl}_{t+1}) \MPC^{\EmpLbl \prime}_{t+1}\right)-(\MPC^{\EmpLbl}_{t})^{2} \uPPP(\cNrm^{\EmpLbl}_{t})}{\uPP(\cNrm^{\EmpLbl}_{t})+\DiscFacAlt \RNrmByG \Ex_{t}[\uPP(\cNrm^{\bullet}_{t+1})\MPC^{\bullet}_{t+1}] }\right)
 ```
 
 which can be further simplified at the target because $\MPCFunc^{\EmpLbl \prime}_{t}(\mTrgNrm^{\hideSup}) = \MPCFunc^{\EmpLbl \prime}_{t+1}(\mTrgNrm^{\hideSup}) = \MPC^{\EmpLbl \prime}$ so that
 
 ```{math}
-:label: eq:MPCPrimeSS
+:label: eq:TBS-MPCPrimeSS
 \MPC^{\EmpLbl\prime} = \left(\frac{\DiscFacAlt \RNrmByG^{2} (1-\MPCE)^{2}\Ex_{t}[(\MPC^{\bullet})^{2} \uPPP(\cNrm^{\bullet})] -(\MPCE)^{2} \uPPP(\cTrgNrm^{\EmpLbl})}{\uPP(\cTrgNrm^{\EmpLbl}) + \DiscFacAlt \RNrmByG \Ex_{t}[\uPP(\cNrm^{\bullet})\MPC^{\bullet}]- \DiscFacAlt \RNrmByG^{2} (1-\MPCE)^{2}\erate \uPP(\cTrgNrm^{\EmpLbl})}\right)
 .
 ```
 
-Differentiating {eq}`eq:kappaPExpr` once more, and using $\MPC^{\EmpLbl\prime\prime}_{t}=\MPC^{\EmpLbl\prime\prime}_{t+1}=\MPC^{\EmpLbl\prime\prime}$ at the target, gives an equation linear in $\MPC^{\EmpLbl\prime\prime}$:
+Differentiating {eq}`eq:TBS-kappaPExpr` once more, and using $\MPC^{\EmpLbl\prime\prime}_{t}=\MPC^{\EmpLbl\prime\prime}_{t+1}=\MPC^{\EmpLbl\prime\prime}$ at the target, gives an equation linear in $\MPC^{\EmpLbl\prime\prime}$:
 
 ```{math}
-:label: eq:MPCPrimePrimeSS
+:label: eq:TBS-MPCPrimePrimeSS
 \begin{aligned}
 & \MPC^{\EmpLbl\prime\prime}\left(\uPP(\cTrgNrm^{\EmpLbl})+\DiscFacAlt \RNrmByG \Ex_{t}[\uPP(\cNrm^{\bullet})\MPC^{\bullet}]-\DiscFacAlt \RNrmByG^{3} (1-\MPCE)^{3}\erate \uPP(\cTrgNrm^{\EmpLbl})\right)
 \\ & \quad = \DiscFacAlt \RNrmByG^{3} (1-\MPCE)^{3}\left(\Ex_{t}[(\MPC^{\bullet})^{3}\uFunc^{\prime\prime\prime\prime}(\cNrm^{\bullet})]+3\erate\MPCE\MPC^{\EmpLbl\prime}\uPPP(\cTrgNrm^{\EmpLbl})\right)
@@ -660,20 +660,20 @@ Differentiating {eq}`eq:kappaPExpr` once more, and using $\MPC^{\EmpLbl\prime\pr
 where $\Ex_{t}[(\MPC^{\bullet})^{3}\uFunc^{\prime\prime\prime\prime}(\cNrm^{\bullet})] = \erate(\MPCE)^{3}\uFunc^{\prime\prime\prime\prime}(\cTrgNrm^{\EmpLbl})+\urate\MPC^{3}\uFunc^{\prime\prime\prime\prime}(\cTrgNrm^{\UnempLbl})$; in principle, any number of derivatives can be constructed in this manner.
 
 :::{margin}
-Once the lower derivatives are known, each further derivative at the target enters the equation from one more differentiation linearly, so, like {eq}`eq:MPCPrimeSS`, it has an explicit formula and needs no numerical search. The handout's notebook computes $\MPC^{\EmpLbl\prime}$ and $\MPC^{\EmpLbl\prime\prime}$ from {eq}`eq:MPCPrimeSS` and {eq}`eq:MPCPrimePrimeSS`.
+Once the lower derivatives are known, each further derivative at the target enters the equation from one more differentiation linearly, so, like {eq}`eq:TBS-MPCPrimeSS`, it has an explicit formula and needs no numerical search. The handout's notebook computes $\MPC^{\EmpLbl\prime}$ and $\MPC^{\EmpLbl\prime\prime}$ from {eq}`eq:TBS-MPCPrimeSS` and {eq}`eq:TBS-MPCPrimePrimeSS`.
 :::
 
 With the steady-state $\MPCE$, $\MPC^{\EmpLbl\prime}$ and $\MPC^{\EmpLbl\prime\prime}$, the consumption function a step $\blacktriangle$ from the target is, to third order,
 
 ```{math}
-:label: eq:revshootmstart
+:label: eq:TBS-revshootmstart
 \begin{aligned}
 \mNrmE_{\Alt{t}} & = \mTrgNrm^{\hideSup} + \blacktriangle
 \\ \tilde{\cFunc}(\blacktriangle) & = \cTrgNrm^{\EmpLbl} + \blacktriangle \MPCE+ (\blacktriangle^{2}/2) \MPC^{\EmpLbl\prime}+ (\blacktriangle^{3}/6) \MPC^{\EmpLbl\prime\prime}
 \end{aligned}
 ```
 
-From such a point on each side of the target, the handout's notebook runs {eq}`eq:cReverse` and {eq}`eq:mReverse`, with {eq}`eq:naturalMPC` for the MPC, backward to trace the consumption function.
+From such a point on each side of the target, the handout's notebook runs {eq}`eq:TBS-cReverse` and {eq}`eq:TBS-mReverse`, with {eq}`eq:TBS-naturalMPC` for the MPC, backward to trace the consumption function.
 
 (sec:TractableBufferStock-ValueFunction)=
 ### The Value Function
@@ -730,7 +730,7 @@ with the first iteration point generated by numerical integration from
 \vNrm^{\EmpLbl}_{\Alt{t}} = \vTrgNrm^{\EmpLbl}+\int_{0}^{\blacktriangle} \uP(\tilde{\cFunc}(\bullet)) d\bullet
 ```
 
-(sec:PGroGEQRfree)=
+(sec:TBS-PGroGEQRfree)=
 ## The Consumption Function as Wealth Grows Large
 
 The handout asserts that, as wealth grows, the employed consumer's consumption function approaches the perfect foresight function $\bar{\cFunc}(\mNrm) = \MPC(\mNrm-1+\hNrm)$:
@@ -739,7 +739,7 @@ The handout asserts that, as wealth grows, the employed consumer's consumption f
 \lim_{\mNrm \uparrow \infty} \bar{\cFunc}(\mNrm) - \cFunc(\mNrm) = 0 .
 ```
 
-This holds whenever human wealth is finite, that is, under the $\FHWCWGro$ ($\WGroFac < \Rfree$); the stronger $\FHWChFix$ is not needed.  To see why, write $\cFunc(\mNrm) = \MPC(\mNrm+x)$.  For large $\mNrm$, the handout's [normalized Euler equation](#eq:BeforePFStep) and [normalized budget constraint](#eq:metp1) give, to first order in $1/\mNrm$,
+This holds whenever human wealth is finite, that is, under the $\FHWCWGro$ ($\WGroFac < \Rfree$); the stronger $\FHWChFix$ is not needed.  To see why, write $\cFunc(\mNrm) = \MPC(\mNrm+x)$.  For large $\mNrm$, the handout's [normalized Euler equation](#eq:TBS-BeforePFStep) and [normalized budget constraint](#eq:TBS-metp1) give, to first order in $1/\mNrm$,
 
 ```{math}
 x_{t} = (\WGroFac/\Rfree)(1+x_{t+1}) ,

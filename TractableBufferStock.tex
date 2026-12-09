@@ -45,7 +45,7 @@ Two assumptions make the model tractable. Unemployment is permanent, so an unemp
 
 We show that a consumer who is sufficiently impatient has a target ratio of wealth to income, at which impatience, pulling wealth down, is balanced by prudence, which grows stronger as wealth falls; and that the consumption function is concave. The model then shows why estimates of the consumption Euler equation can mislead and, for \href{\MacroPDF}{a small open economy}, how a transfer to each newborn generation (a ``stake'') lets a representative agent describe the behavior of many households. The \href{\AppendixPDF}{appendix} derives the results and describes how the model is solved numerically.
 
-HARK solves the model as its \texttt{\href{https://github.com/econ-ark/HARK/blob/main/examples/TractableBufferStockModel/TractableConsumerType.ipynb}{TractableConsumerType}}.\marginFootnote{This handout's figures are drawn by its \href{https://github.com/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb}{figure notebook}, which solves the model itself; its results have been checked against HARK's.  Run it in your browser, with nothing to install, in \href{https://intertemporal-choice.github.io/lite/notebooks/index.html?path=TractableBufferStock.ipynb}{JupyterLite}, or open it in \href{https://colab.research.google.com/github/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb}{Colab} or \href{https://mybinder.org/v2/gh/llorracc/TractableBufferStock/main?labpath=TractableBufferStock.ipynb}{Binder}.  Its last section has sliders: change the parameters and watch the phase diagram and the target respond.\footnoteLabel{TractableBufferStock-FigureNotebook}}
+HARK solves the model as its \texttt{\href{https://github.com/econ-ark/HARK/blob/main/examples/TractableBufferStockModel/TractableConsumerType.ipynb}{TractableConsumerType}}.\marginFootnote{This handout's figures are drawn by its \href{https://github.com/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb}{figure notebook}, which solves the model itself; its results have been checked against HARK's.  Run it in your browser, with nothing to install, in \href{https://intertemporal-choice.github.io/lite/notebooks/index.html?path=TractableBufferStock.ipynb}{JupyterLite}, or open it in \href{https://colab.research.google.com/github/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb}{Colab} or \href{https://mybinder.org/v2/gh/llorracc/TractableBufferStock/main?labpath=TractableBufferStock.ipynb}{Binder}.  Its last section has sliders: change the parameters and watch the phase diagram and the target respond.\footnoteLabel{TBS-FigureNotebook}}
 
 \section{The Microeconomic Consumer's Problem}
 The aggregate wage $\Wage_{t}$ grows by a constant factor $\WGroFac$ every period, reflecting exogenous labor productivity improvements:
@@ -57,12 +57,12 @@ The consumer lives in a small open economy, so there is a constant interest fact
 \begin{equation}\begin{gathered}\begin{aligned}
     \aLvl_{t} & =  \mLvl_{t}-\cLvl_{t}
 \\  \bLvl_{t+1} & =  \Rfree \aLvl_{t}
-\\  \mLvl_{t+1} & =  \bLvl_{t+1}+\labor_{t+1}\Wage_{t+1}\tranShkAll_{t+1}  \label{eq:DBC}
+\\  \mLvl_{t+1} & =  \bLvl_{t+1}+\labor_{t+1}\Wage_{t+1}\tranShkAll_{t+1}  \label{eq:TBS-DBC}
 \end{aligned}\end{gathered}\end{equation}
 where $\labor$ measures the consumer's labor productivity (``endowment'') and $\tranShkAll$ is a dummy variable indicating the consumer's employment state: Everyone is either employed (state ``e''), in which case $\tranShkAll = 1$, or unemployed (state ``u''), in which case $\tranShkAll=0$, so that for unemployed individuals labor income is zero.\marginFootnote{We could allow for unemployment insurance by modifying the values of $\tranShkAll$ associated with the two states.  The key conclusions would not change.}
 
 \pagebreak 
-\subsection{The Unemployed Consumer's Problem} \label{subsec:Fred}
+\subsection{The Unemployed Consumer's Problem} \label{sec:TBS-Fred}
 
 Once a person becomes unemployed, that person can never become
 employed again (i.e.\ if $\tranShkAll_{t}=0$ then $\tranShkAll_{t+1}=0$).
@@ -77,7 +77,7 @@ future felicity geometrically by $\DiscFac$ per period.
 The solution to the unemployed consumer's optimization problem
 is\marginFootnote{See \handoutC{PerfForesightCRRA} for a derivation, noting that human wealth is zero for the unemployed consumer.} 
 \begin{equation}\begin{gathered}\begin{aligned}
-        \cLvl^{\UnempLbl}_{t} & =  \underbrace{\left(1-\overbrace{\Rfree ^{-1}(\Rfree{\DiscFac})^{1/\CRRA}}^{\equiv \RPFac}\right)}_{\equiv \MPC} \bLvl_{t} \label{eq:cpfinfhorunemp} %\label{eq:cdel} \label{eq:kappaDef} \label{eq:PatR}
+        \cLvl^{\UnempLbl}_{t} & =  \underbrace{\left(1-\overbrace{\Rfree ^{-1}(\Rfree{\DiscFac})^{1/\CRRA}}^{\equiv \RPFac}\right)}_{\equiv \MPC} \bLvl_{t} \label{eq:TBS-cpfinfhorunemp} %\label{eq:cdel} \label{eq:kappaDef} \label{eq:PatR}
 ,
 \end{aligned}\end{gathered}\end{equation}
 where the $\UnempLbl$ superscript signifies the consumer's (un)employment
@@ -89,7 +89,7 @@ what \cite{BufferStockTheory} calls the ``return patience factor.''\marginFootno
 
 \indent We now impose the ``return impatience condition'' (RIC),
 \begin{equation}\begin{gathered}\begin{aligned}
-  \underbrace{\left(\frac{(\Rfree \DiscFac)^{1/\CRRA}}{\Rfree}\right)}_{= \RPFac} < 1 \label{eq:RIC}
+  \underbrace{\left(\frac{(\Rfree \DiscFac)^{1/\CRRA}}{\Rfree}\right)}_{= \RPFac} < 1 \label{eq:TBS-RIC}
 \end{aligned}\end{gathered}\end{equation}
 which deserves its name because it is the condition that guarantees that $\MPC
 > 0$: the consumer must not be {\it so} patient that, given the interest rate, a boost to
@@ -104,41 +104,41 @@ a factor greater than the factor $\Rfree$ by which it is being
 discounted.}  
 
 For many purposes (not least, the calibration of the model), it turns out to be useful to alternatively express
-impatience conditions like \eqref{eq:RIC} in terms of the upper bound of the range of time preference
-factors $\bar{\DiscFac}$ that satisfy the condition; solving \eqref{eq:RIC} for $\DiscFac$, we designate this 
+impatience conditions like \eqref{eq:TBS-RIC} in terms of the upper bound of the range of time preference
+factors $\bar{\DiscFac}$ that satisfy the condition; solving \eqref{eq:TBS-RIC} for $\DiscFac$, we designate this 
 object 
 \begin{equation}\begin{gathered}\begin{aligned}
   \DiscFacMaxRIC & =  \Rfree^{\CRRA-1}
 \end{aligned}\end{gathered}\end{equation}
 and write the alternative version of the constraint as 
 \begin{equation}\begin{gathered}\begin{aligned}
-  \DiscFac & <  \DiscFacMaxRIC \label{eq:DiscountMaxRIC}.
+  \DiscFac & <  \DiscFacMaxRIC \label{eq:TBS-DiscountMaxRIC}.
 \end{aligned}\end{gathered}\end{equation}
 
 $\RPFac$ is the ``return patience factor'' because it defines the patience factor $\APFac$
 relative to the return factor $\Rfree$; correspondingly, we define the ``return
 patience rate'' as lower-case
 \begin{equation}\begin{gathered}\begin{aligned}
-   \RPRte & \equiv   \log \RPFac \label{eq:patr}
+   \RPRte & \equiv   \log \RPFac \label{eq:TBS-patr}
 \\ & \approx \RPFac - 1 
 \\ & =  -\MPC
 \end{aligned}\end{gathered}\end{equation}
-and we say that a consumer is ``return impatient'' if the RIC \eqref{eq:RIC} holds (equivalent conditions are $\RPRte < 0$ and $\MPC > 0$).\marginFootnote{Throughout, we will casually treat logs of factors like $\RPFac$ as equivalent to the level minus 1; that is, we will treat expressions like those in \eqref{eq:patr} as interchangeable, which is an appropriate approximation so long as the factor is ``close'' to 1.}
+and we say that a consumer is ``return impatient'' if the RIC \eqref{eq:TBS-RIC} holds (equivalent conditions are $\RPRte < 0$ and $\MPC > 0$).\marginFootnote{Throughout, we will casually treat logs of factors like $\RPFac$ as equivalent to the level minus 1; that is, we will treat expressions like those in \eqref{eq:TBS-patr} as interchangeable, which is an appropriate approximation so long as the factor is ``close'' to 1.}
 
 \subsection{The Employed Consumer's Problem}
 
-\subsubsection{Unemployment Risk as a Mean Preserving Spread in Human Wealth} \label{subsubsec:uMPS}
+\subsubsection{Unemployment Risk as a Mean Preserving Spread in Human Wealth} \label{sec:TBS-uMPS}
 If a person who is employed in period $t$ ($\tranShkAll_{t}=1$) is still employed next
 period ($\tranShkAll_{t+1}=1$), market resources will be
 \begin{equation}
-\mLvl^{\EmpLbl}_{t+1} = (\mLvl^{\EmpLbl}_{t}-\cLvl^{\EmpLbl}_{t})\Rfree+\Wage_{t+1}\labor_{t+1}. \label{eq:MLevtp1}
+\mLvl^{\EmpLbl}_{t+1} = (\mLvl^{\EmpLbl}_{t}-\cLvl^{\EmpLbl}_{t})\Rfree+\Wage_{t+1}\labor_{t+1}. \label{eq:TBS-MLevtp1}
 \end{equation}
 
 
 But employed consumers face a constant risk $\urate$ of becoming unemployed.  
 It will be convenient to define $\erate\equiv 1-\urate$ as the probability that a consumer does {\it not} become unemployed.  Whether the consumer is employed or not, their labor productivity $\labor$ is well-defined:\marginFootnote{``Labor productivity'' is purely hypothetical for a consumer who is unemployed; but defining it even for unemployed consumers simplifies notation and some later analysis.}  For convenience, $\labor$ is assumed to grow by a factor $\erate^{-1}$ every period,
 \begin{equation}
-\labor_{t+1} =    \labor_{t}/\erate \label{eq:meanPreserve},
+\labor_{t+1} =    \labor_{t}/\erate \label{eq:TBS-meanPreserve},
 \end{equation}
 which means that for a consumer who remains employed, labor income will grow by factor
 \begin{equation}\begin{gathered}\begin{aligned}
@@ -151,7 +151,7 @@ employed consumers is the same $\WGroFac$ as in the perfect foresight case:
 \\ \left(\frac{\Ex_{t}[\Wage_{t+1}\labor_{t+1}\tranShkAll_{t+1}]}{\Wage_{t} \labor_{t}}\right) &  =  \WGroFac
 ,
 \end{aligned}\end{gathered}\end{equation}
-which is  the reason for \eqref{eq:meanPreserve}'s assumption about the growth of
+which is  the reason for \eqref{eq:TBS-meanPreserve}'s assumption about the growth of
 individual labor productivity: An increase in $\urate$ is a pure increase in uncertainty with no
 effect on the present discounted value of expected labor income (``human wealth'');\marginFootnote{In a model with more realistic shocks -- like a lognormal distribution of permanent shocks -- a mean-preserving increase in uncertainty might constitute, say, a spread in the distribution of permanent shocks.} an increase in $\urate$ therefore constitutes a ``mean-preserving spread'' in human wealth.
 
@@ -162,14 +162,14 @@ be applied here too (take the first order condition with respect to $\cLvl$, use
 the \handoutC{Envelope} theorem); the only difference is the need to keep the expectations operator
 in place.  Using $\bullet$ as a placeholder for ``e'' or ``u,'' the
 usual steps lead to the standard consumption Euler equation:
-\begin{equation}\begin{gathered}\begin{aligned}\label{eq:ctp1Oct}
+\begin{equation}\begin{gathered}\begin{aligned}\label{eq:TBS-ctp1Oct}
         \uFunc^{\prime}(\cLvl^{\EmpLbl}_{t}) & =  \Rfree\DiscFac \Ex_{t}\left[\uFunc^{\prime}(\cLvl^{\bullet}_{t+1}) \right]
 \\  1         & =  \Rfree\DiscFac \Ex_{t}\left[\left(\frac{\cLvl^{\bullet}_{t+1}}{\cLvl^{\EmpLbl}_{t}}\right)^{-\CRRA} \right]
 .
 \end{aligned}\end{gathered}\end{equation}
 
 Defining nonbold variables as the bold equivalent divided by the level of permanent labor income for an employed consumer, e.g.\ ${\cNrm}^{\EmpLbl}_{t}=\cLvl^{\EmpLbl}_{t}/(\Wage_{t}\labor_{t})$, we can rewrite the consumption Euler equation as
-\begin{equation}\label{eq:Explicit}\begin{split}
+\begin{equation}\label{eq:TBS-Explicit}\begin{split}
   1         & =  \Rfree\DiscFac \Ex_{t}\left[\left(\frac{{\cNrm}^{\bullet}_{t+1} \Wage_{t+1}\labor_{t+1}}{{\cNrm}^{\EmpLbl}_{t} \Wage_{t}\labor_{t}}\right)^{-\CRRA} \right]  
 \\          & =  \Rfree\DiscFac \Ex_{t}\left[\left(\frac{{\cNrm}^{\bullet}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\WGroFachFix\right)^{-\CRRA} \right]
 \\          & =  \WGroFachFix^{-\CRRA}\Rfree\DiscFac \Ex_{t}\left[\left(\frac{{\cNrm}^{\bullet}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{-\CRRA} \right] 
@@ -179,12 +179,12 @@ Defining nonbold variables as the bold equivalent divided by the level of perman
 \subsubsection{Analysis and Intuition of Consumption Growth}
 It will be useful now to define a ``growth patience factor'' (terminology justified below):
 \begin{equation}\begin{gathered}\begin{aligned}
-  \GPFachFix & =  \left(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\WGroFachFix}\right), \label{eq:GPFacRaw}
+  \GPFachFix & =  \left(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\WGroFachFix}\right), \label{eq:TBS-GPFacRaw}
 \end{aligned}\end{gathered}\end{equation}
-which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect foresight version of the model with permanent income growth factor $\WGroFachFix$ (again see \handoutC{PerfForesightCRRA}).  Using this, \eqref{eq:Explicit} can be written as
+which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect foresight version of the model with permanent income growth factor $\WGroFachFix$ (again see \handoutC{PerfForesightCRRA}).  Using this, \eqref{eq:TBS-Explicit} can be written as
 \begin{equation}\begin{gathered}\begin{aligned}
         1  & = \GPFachFix^{\CRRA} \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{-\CRRA} \left\{(1-\urate)+\urate\left[\left(\frac{\cNrmU_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)\left(\frac{{\cNrm}^{\EmpLbl}_{t}}{{\cNrm}^{\EmpLbl}_{t+1}}\right)\right]^{-\CRRA}\right\} 
-\\       & = \GPFachFix^{\CRRA} \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{-\CRRA} \left\{1+\urate\left[\left(\frac{\cNrmU_{t+1}}{{\cNrm}^{\EmpLbl}_{t+1}}\right)^{-\CRRA}-1\right]\right\}  \label{eq:BeforePFStep}
+\\       & = \GPFachFix^{\CRRA} \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{-\CRRA} \left\{1+\urate\left[\left(\frac{\cNrmU_{t+1}}{{\cNrm}^{\EmpLbl}_{t+1}}\right)^{-\CRRA}-1\right]\right\}  \label{eq:TBS-BeforePFStep}
 \\       \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{\CRRA} & = \GPFachFix^{\CRRA} \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\cNrmU_{t+1}}\right)^{\CRRA}-1\right]\right\} 
 \\       \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right) & = {\GPFachFix} \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\cNrmU_{t+1}}\right)^{\CRRA}-1\right]\right\}^{1/\CRRA}.  
 \end{aligned}\end{gathered}\end{equation}
@@ -194,9 +194,9 @@ which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect fores
 
 \opt{MarginNotes}{\marginpar{\tiny Obviously ${\cNrm}^{\EmpLbl}_{t+1} > \cNrmU_{t+1}$ so $\cGap {\cNrm}^{\EmpLbl}_{t+1} > 0$.}}
 
-(This is where the perfect foresight assumption is important; without it \eqref{eq:BeforePFStep} would be
+(This is where the perfect foresight assumption is important; without it \eqref{eq:TBS-BeforePFStep} would be
 \begin{equation}\begin{gathered}\begin{aligned}
- 1       & =  \GPFachFix^{\CRRA} \Ex_{t}\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{-\CRRA} \left\{1+\urate\left[\left(\frac{\cNrmU_{t+1}}{{\cNrm}^{\EmpLbl}_{t+1}}\right)^{-\CRRA}-1\right]\right\}\right] \label{eq:BeforePFStepWithEx}
+ 1       & =  \GPFachFix^{\CRRA} \Ex_{t}\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right)^{-\CRRA} \left\{1+\urate\left[\left(\frac{\cNrmU_{t+1}}{{\cNrm}^{\EmpLbl}_{t+1}}\right)^{-\CRRA}-1\right]\right\}\right] \label{eq:TBS-BeforePFStepWithEx}
 \end{aligned}\end{gathered}\end{equation}
 and we would be unable to proceed.)
 
@@ -205,26 +205,26 @@ Now define $\cGap _{t+1} \equiv \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}-\cNrmU_{t+1}
   \prudEx & =  \left(\frac{\CRRA-1}{2}\right).
 \end{aligned}\end{gathered}\end{equation}
 
-The \hyperref[sec:CGroApprox]{appendix on approximate consumption growth} shows that, with some approximations, we can rewrite \eqref{eq:BeforePFStep} as
+The \hyperref[sec:TBS-CGroApprox]{appendix on approximate consumption growth} shows that, with some approximations, we can rewrite \eqref{eq:TBS-BeforePFStep} as
 \begin{equation}\begin{gathered}\begin{aligned}
          \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right) & \approx  \left(1+ \urate (1+\prudEx\cGap _{t+1})\cGap _{t+1}\right) {\GPFachFix}
-         \label{eq:cedelapprox}
+         \label{eq:TBS-cedelapprox}
 \end{aligned}\end{gathered}\end{equation}
 which can be simplified in the logarithmic utility case (where $\prudEx = 0$) to
 \begin{equation}\begin{gathered}\begin{aligned}
-         \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right) & \approx  \left(1+ \urate \cGap _{t+1}\right) {\GPFachFix} \label{eq:cedelapproxLog}. 
+         \left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{{\cNrm}^{\EmpLbl}_{t}}\right) & \approx  \left(1+ \urate \cGap _{t+1}\right) {\GPFachFix} \label{eq:TBS-cedelapproxLog}. 
 \end{aligned}\end{gathered}\end{equation}
 
 Now since consumption if employed ${\cNrm}^{\EmpLbl}_{t+1}$ is surely greater than consumption if unemployed $\cNrmU_{t+1}$, $\cGap _{t+1}$ is certainly a positive number.  But since ${\GPFachFix}$ is the value that ${\cNrm}^{\EmpLbl}_{t+1}/{\cNrm}^{\EmpLbl}_{t}$ would exhibit in a perfect foresight model, this equation tells us that uncertainty boosts the growth of consumption for a consumer who stays employed; in the logarithmic case, that growth is augmented by an amount proportional to the probability of becoming unemployed $\urate$ multiplied by the size of the ``consumption risk'' (the amount by which consumption would fall if unemployment occurs).
 
-We noted above that for any given $\mNrmE_{t}$, an increase in uncertainty constitutes a mean-preserving spread in human wealth; thus the ``human wealth effect'' of an increase in $\urate$ would be zero for a consumer without a precautionary motive.  In this small-open-economy model a change in $\urate$ also has no effect on the interest rate $\rfree$, and so none of the conventional determinants of consumption in the perfect foresight model (the income, substitution, and human wealth effects) is affected by a change in uncertainty.  Not all of the increase in the growth of ${\cNrm}^{\EmpLbl}$ in \eqref{eq:cedelapprox} or \eqref{eq:cedelapproxLog} is precautionary, though.  ${\cNrm}^{\EmpLbl}_{t+1}$ is consumption in the event that the consumer stays employed, which exceeds expected consumption even for a consumer with no precautionary motive: with quadratic utility and $\Rfree\DiscFac=1$, consumption is a martingale, $\cLvl^{\EmpLbl}_{t} = \Ex_{t}[\cLvl^{\bullet}_{t+1}]$, so $\cLvl^{\EmpLbl}_{t+1}/\cLvl^{\EmpLbl}_{t} = 1/(1-\urate\cGap_{t+1}/(1+\cGap_{t+1})) \approx 1+\urate\cGap_{t+1}$.  The precautionary motive shows up in {\it expected} consumption growth.  Since $\cLvl^{\UnempLbl}_{t+1} = \cLvl^{\EmpLbl}_{t+1}/(1+\cGap_{t+1})$, multiplying \eqref{eq:cedelapprox} by $\WGroFachFix$ and dropping terms of order $\urate^{2}$ or $\cGap^{3}$ gives
+We noted above that for any given $\mNrmE_{t}$, an increase in uncertainty constitutes a mean-preserving spread in human wealth; thus the ``human wealth effect'' of an increase in $\urate$ would be zero for a consumer without a precautionary motive.  In this small-open-economy model a change in $\urate$ also has no effect on the interest rate $\rfree$, and so none of the conventional determinants of consumption in the perfect foresight model (the income, substitution, and human wealth effects) is affected by a change in uncertainty.  Not all of the increase in the growth of ${\cNrm}^{\EmpLbl}$ in \eqref{eq:TBS-cedelapprox} or \eqref{eq:TBS-cedelapproxLog} is precautionary, though.  ${\cNrm}^{\EmpLbl}_{t+1}$ is consumption in the event that the consumer stays employed, which exceeds expected consumption even for a consumer with no precautionary motive: with quadratic utility and $\Rfree\DiscFac=1$, consumption is a martingale, $\cLvl^{\EmpLbl}_{t} = \Ex_{t}[\cLvl^{\bullet}_{t+1}]$, so $\cLvl^{\EmpLbl}_{t+1}/\cLvl^{\EmpLbl}_{t} = 1/(1-\urate\cGap_{t+1}/(1+\cGap_{t+1})) \approx 1+\urate\cGap_{t+1}$.  The precautionary motive shows up in {\it expected} consumption growth.  Since $\cLvl^{\UnempLbl}_{t+1} = \cLvl^{\EmpLbl}_{t+1}/(1+\cGap_{t+1})$, multiplying \eqref{eq:TBS-cedelapprox} by $\WGroFachFix$ and dropping terms of order $\urate^{2}$ or $\cGap^{3}$ gives
 \begin{equation}\begin{gathered}\begin{aligned}
 \Ex_{t}[\cLvl^{\bullet}_{t+1}]/\cLvl^{\EmpLbl}_{t} & = \left(\cLvl^{\EmpLbl}_{t+1}/\cLvl^{\EmpLbl}_{t}\right)\left(1-\urate\cGap_{t+1}/(1+\cGap_{t+1})\right)
 \\ & \approx \APFac\left(1+\urate(1+\prudEx)\cGap_{t+1}^{2}\right) = \APFac\left(1+(\urate/2)(\CRRA+1)\cGap_{t+1}^{2}\right) .
 \end{aligned}\end{gathered}\end{equation}
 Expected consumption grows faster than in the perfect foresight model by an amount proportional to $\CRRA+1$, the coefficient of relative prudence of CRRA utility, and to $\urate\cGap_{t+1}^{2}$, approximately the variance of the proportional change in consumption.  Furthermore, because a profile with faster expected consumption {\it growth} can only exhibit the {\it same expected present discounted value} if that faster growth {\it starts} from a lower initial consumption {\it level}, we know that for any given initial value of $\mNrmE$, the introduction of a risk of becoming unemployed $\urate$ induces a (precautionary) decline in consumption (and corresponding increase in saving).
 
-Furthermore, under the (compelling) assumption that $\CRRA > 1$, \eqref{eq:cedelapprox} implies that a consumer with
+Furthermore, under the (compelling) assumption that $\CRRA > 1$, \eqref{eq:TBS-cedelapprox} implies that a consumer with
 a higher degree of prudence (larger $\CRRA$ and therefore larger $\prudEx$) will
 anticipate a greater increment to consumption growth as a consequence of the introduction of uncertainty.  This reflects the greater precautionary
 saving motive induced by a higher degree of prudence.
@@ -232,7 +232,7 @@ saving motive induced by a higher degree of prudence.
 \opt{MarginNotes}{\marginpar{\tiny They should have seen phase diagrams in Maccini's course.  Remind them what it is.}}
 
 
-\subsubsection{Finding the Target}
+\subsubsection{Finding the Target}\label{sec:TBS-FindingTarget}
 
 The target level of $\mNrm^{\EmpLbl}$ (if one exists) will be the point of intersection between the $\dcEqZero$ and $\dmEqZero$ loci.  Here and below, a variable without a time subscript denotes its value on a locus along which it does not change from one period to the next; the target itself is marked with a hat, as in $\mTrgNrm^{\EmpLbl}$.  \opt{MarginNotes}{\marginpar{\tiny Note the dropping of the $t+1$ subscripts because we're talking about a steady-state.}}
 
@@ -240,26 +240,26 @@ The $\dcEqZero$ locus can be characterized by substituting ${\cNrm}^{\EmpLbl}_{t
 \begin{equation}\begin{gathered}\begin{aligned}
          1 & = \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\cNrm_{t+1}^{\UnempLbl}}\right)^{\CRRA}-1\right]\right\} \GPFachFix^{\CRRA}
 \\ \GPFachFix^{-\CRRA} & =  (1-\urate)+\urate\left(\frac{{\cNrm}^{\EmpLbl}_{\tSS}}{\cNrm_{t+1}^{\UnempLbl} }\right)^{\CRRA}
-\\ \underbrace{\left(\frac{\GPFachFix^{-\CRRA}-1+\urate}{\urate}\right)^{1/\CRRA}}_{\equiv \straight} & =   \left(\frac{{\cNrm}^{\EmpLbl}_{\tSS}}{\cNrmU_{t+1}}\right) \label{eq:straightDef}
+\\ \underbrace{\left(\frac{\GPFachFix^{-\CRRA}-1+\urate}{\urate}\right)^{1/\CRRA}}_{\equiv \straight} & =   \left(\frac{{\cNrm}^{\EmpLbl}_{\tSS}}{\cNrmU_{t+1}}\right) \label{eq:TBS-straightDef}
   \\ \underbrace{\left(1+\urate^{-1}(\GPFachFix^{-\CRRA}-1)\right)^{1/\CRRA}}_{=\straight} & =   \left(\frac{{\cNrm}^{\EmpLbl}_{\tSS}}{\cNrmU_{t+1}}\right)
 \end{aligned}\end{gathered}\end{equation}
 which boils down to 
 \begin{equation}\begin{gathered}\begin{aligned}
-     {\cNrm}^{\EmpLbl}_{\tSS} & = \cNrm^{\UnempLbl}_{t+1} \straight \label{eq:cRatEtfmcRatUtp1}.
+     {\cNrm}^{\EmpLbl}_{\tSS} & = \cNrm^{\UnempLbl}_{t+1} \straight \label{eq:TBS-cRatEtfmcRatUtp1}.
 \end{aligned}\end{gathered}\end{equation}
 
 
-The importance of the linearity of the consumption function of the unemployed consumer now becomes evident:  It means that the right-hand side of \eqref{eq:cRatEtfmcRatUtp1} is linear in $\cNrm^{\EmpLbl}_{t}$:
+The importance of the linearity of the consumption function of the unemployed consumer now becomes evident:  It means that the right-hand side of \eqref{eq:TBS-cRatEtfmcRatUtp1} is linear in $\cNrm^{\EmpLbl}_{t}$:
 \begin{equation}\begin{gathered}\begin{aligned}
-  \cNrm^{\EmpLbl}_{t} & =  \overbrace{(\mNrm^{\EmpLbl}_{t}-{\cNrm}^{\EmpLbl}_{t})\RNrmByG \MPC}^{\cNrm^{\UnempLbl}_{t+1}} \straight \label{eq:PSTerm}.
+  \cNrm^{\EmpLbl}_{t} & =  \overbrace{(\mNrm^{\EmpLbl}_{t}-{\cNrm}^{\EmpLbl}_{t})\RNrmByG \MPC}^{\cNrm^{\UnempLbl}_{t+1}} \straight \label{eq:TBS-PSTerm}.
 \end{aligned}\end{gathered}\end{equation}
 
 
-We know that $\mNrmE_{t}-{\cNrm}^{\EmpLbl}_{t} > 0$ because a consumer in these circumstances (facing possible perpetual unemployment) will never borrow (see \hyperref[fig:cFunc]{consumption function}).  Since the RIC imposes $\MPC>0$, \eqref{eq:PSTerm} tells us that steady-state consumption (if it exists)\marginFootnote{Under some parameter values, the model has solutions under which the consumer always spends less than the amount that would leave $\mNrmE$ constant, and so accumulates forever.} is a positive finite number so long as $\straight > 0$. That holds if and only if the numerator on the left-hand side of \eqref{eq:straightDef} is a positive finite number, which requires
+We know that $\mNrmE_{t}-{\cNrm}^{\EmpLbl}_{t} > 0$ because a consumer in these circumstances (facing possible perpetual unemployment) will never borrow (see \hyperref[fig:TBS-cFunc]{consumption function}).  Since the RIC imposes $\MPC>0$, \eqref{eq:TBS-PSTerm} tells us that steady-state consumption (if it exists)\marginFootnote{Under some parameter values, the model has solutions under which the consumer always spends less than the amount that would leave $\mNrmE$ constant, and so accumulates forever.} is a positive finite number so long as $\straight > 0$. That holds if and only if the numerator on the left-hand side of \eqref{eq:TBS-straightDef} is a positive finite number, which requires
 \begin{equation}\begin{gathered}\begin{aligned}
         \WGroFachFix^{\CRRA}(\Rfree\DiscFac)^{-1}-(1-\urate) & >  0  \\
        \WGroFachFix^{\CRRA} & >  (\Rfree \DiscFac (1-\urate))
-\\     1 & >  \left(\frac{(\Rfree \DiscFac (1-\urate))^{1/\CRRA}}{\WGroFachFix}\right) = \GPFachFix (1-\urate)^{1/\CRRA} \label{eq:GICExistsSoln}
+\\     1 & >  \left(\frac{(\Rfree \DiscFac (1-\urate))^{1/\CRRA}}{\WGroFachFix}\right) = \GPFachFix (1-\urate)^{1/\CRRA} \label{eq:TBS-GICExistsSoln}
 .\end{aligned}\end{gathered}\end{equation}
 
 \hypertarget{GIFMax}{}\hypertarget{DiscountMaxGICTBS}{}
@@ -269,16 +269,16 @@ We know that $\mNrmE_{t}-{\cNrm}^{\EmpLbl}_{t} > 0$ because a consumer in these 
 
 As with the RIC, it may be useful to rewrite this as defining an upper bound to the time preference factors that satisfy it: 
 \begin{equation}\begin{gathered}\begin{aligned}
-\DiscFac < \DiscFacMaxGICTBS & =  \left(\frac{\WGroFachFix^{\CRRA}}{\Rfree(1-\urate)}\right) \label{eq:DiscountMaxGICTBS}
+\DiscFac < \DiscFacMaxGICTBS & =  \left(\frac{\WGroFachFix^{\CRRA}}{\Rfree(1-\urate)}\right) \label{eq:TBS-DiscountMaxGICTBS}
 .
 \end{aligned}\end{gathered}\end{equation}
 
-In the limit as $\urate$ approaches zero, \eqref{eq:GICExistsSoln} reduces to a requirement that the growth patience factor is less than one,
+In the limit as $\urate$ approaches zero, \eqref{eq:TBS-GICExistsSoln} reduces to a requirement that the growth patience factor is less than one,
 \begin{equation}\begin{gathered}\begin{aligned}
-  \GPFachFix & <  1 \label{eq:GICPGro}
+  \GPFachFix & <  1 \label{eq:TBS-GICPGro}
 ,\end{aligned}\end{gathered}\end{equation}
-which, as in \handoutC{PerfForesightCRRA},  we call a ``growth impatience condition'' (GIC) by analogy to the ``return impatience condition'' \eqref{eq:RIC} imposed earlier.  \handoutC{PerfForesightCRRA} shows that the limit of \eqref{eq:GICExistsSoln} as $\urate \downarrow 0$, $\WGroFac > \APFac$, ensures that a consumer facing no uncertainty is sufficiently impatient that their wealth-to-permanent-income ratio will fall over time.  
-We label the weaker condition \eqref{eq:GICExistsSoln} the ``GIC-TBS'' (the version of the GIC required for the $\dcEqZero$ locus to exist and slope upward in the Tractable Buffer Stock model).  It will always hold if the plain-vanilla $\GICWGro$~holds because $\urate \geq 0$.  A target level of wealth requires more: the $\GIChFix$, $\GPFachFix < 1$, which is stronger than the GIC-TBS but weaker than the $\GICWGro$, because $\WGroFachFix \geq \WGroFac$.  Thus, a consumer who, in the absence of uncertainty, would satisfy both the RIC and the $\GICWGro$, will have a positive finite target level of wealth when uncertainty is introduced.\marginFootnote{See the \hyperref[sec:mTargExists]{appendix on conditions for a target} for a proof that, given the RIC, the $\GIChFix$~condition is both necessary and sufficient for the existence of a target level of wealth.}
+which, as in \handoutC{PerfForesightCRRA},  we call a ``growth impatience condition'' (GIC) by analogy to the ``return impatience condition'' \eqref{eq:TBS-RIC} imposed earlier.  \handoutC{PerfForesightCRRA} shows that the limit of \eqref{eq:TBS-GICExistsSoln} as $\urate \downarrow 0$, $\WGroFac > \APFac$, ensures that a consumer facing no uncertainty is sufficiently impatient that their wealth-to-permanent-income ratio will fall over time.  
+We label the weaker condition \eqref{eq:TBS-GICExistsSoln} the ``GIC-TBS'' (the version of the GIC required for the $\dcEqZero$ locus to exist and slope upward in the Tractable Buffer Stock model).  It will always hold if the plain-vanilla $\GICWGro$~holds because $\urate \geq 0$.  A target level of wealth requires more: the $\GIChFix$, $\GPFachFix < 1$, which is stronger than the GIC-TBS but weaker than the $\GICWGro$, because $\WGroFachFix \geq \WGroFac$.  Thus, a consumer who, in the absence of uncertainty, would satisfy both the RIC and the $\GICWGro$, will have a positive finite target level of wealth when uncertainty is introduced.\marginFootnote{See the \hyperref[sec:TBS-mTargExists]{appendix on conditions for a target} for a proof that, given the RIC, the $\GIChFix$~condition is both necessary and sufficient for the existence of a target level of wealth.}
 
 When it is useful to distinguish the version of the GIC that applies in the model with income growth of $\WGroFac$ from the corresponding condition when growth is $\WGroFachFix$ we will label the two conditions $\GIChFix$~and $\GICWGro$, and the corresponding bounds on $\DiscFac$ are
 \begin{equation}\begin{gathered}\begin{aligned}
@@ -292,21 +292,21 @@ Using $\WGroRtehFix \equiv \log \WGroFachFix$, we similarly define the correspon
 \begin{equation}\begin{gathered}\begin{aligned}
   \GPRtehFix & \equiv  \log \GPFachFix \approx \CRRA^{-1}(\rfree-\discRte) - \WGroRtehFix
 \end{aligned}\end{gathered}\end{equation}
-so that the growth impatience condition \eqref{eq:GICExistsSoln} (the GIC-TBS) can also be written (approximately) as
+so that the growth impatience condition \eqref{eq:TBS-GICExistsSoln} (the GIC-TBS) can also be written (approximately) as
 \begin{equation}\begin{gathered}\begin{aligned}
-  \GPRtehFix - \CRRA^{-1}\urate & <  0   \label{eq:GICrateUsingpGro}
+  \GPRtehFix - \CRRA^{-1}\urate & <  0   \label{eq:TBS-GICrateUsingpGro}
 \end{aligned}\end{gathered}\end{equation}
 or, since $\WGroRtehFix \approx \WGroRte+\urate$, 
 \begin{equation}\begin{gathered}\begin{aligned}
- \CRRA^{-1}(\rfree-\discRte-\urate)-(\WGroRte+\urate) & <  0 \label{eq:GICrateUsingwGro}
+ \CRRA^{-1}(\rfree-\discRte-\urate)-(\WGroRte+\urate) & <  0 \label{eq:TBS-GICrateUsingwGro}
 .
 \end{aligned}\end{gathered}\end{equation}
 
-\subsubsection{Why Increased Unemployment Risk Increases Effective Growth Impatience}\label{sec:URiskGrowthImpatience}
+\subsubsection{Why Increased Unemployment Risk Increases Effective Growth Impatience}\label{sec:TBS-URiskGrowthImpatience}
 
-Equation \eqref{eq:GICrateUsingwGro} becomes easier to satisfy (in the sense of requiring  a lower $\discRte$) as $\urate$ increases, since in both places where $\urate$ appears on the left-hand side it is with a negative coefficient.
+Equation \eqref{eq:TBS-GICrateUsingwGro} becomes easier to satisfy (in the sense of requiring  a lower $\discRte$) as $\urate$ increases, since in both places where $\urate$ appears on the left-hand side it is with a negative coefficient.
 
-The reason the two appearances of $\urate$ have not been combined in \eqref{eq:GICrateUsingwGro} is that the separate 
+The reason the two appearances of $\urate$ have not been combined in \eqref{eq:TBS-GICrateUsingwGro} is that the separate 
 terms reflect two logically distinct effects.  The first appearance, where $\urate$ is premultiplied by $-\CRRA^{-1}$, 
 can be interpreted as capturing the sense in which an increase in $\urate$ is like an increase in the discounting of the future (the
 coefficient on $\urate$ is the same as that on $\discRte$).  This downweighting of the future occurs precisely because that future
@@ -315,7 +315,7 @@ when a positive probability of death is introduced in consumption problems, cf.~
 
 The second, separate, reason $\urate$ strengthens growth impatience (that is, weakens the GIC: the GIC-TBS holds in more circumstances than the $\GICWGro$) is that we adjust labor productivity growth so that $\WGroRtehFix\approx\WGroRte+\urate$ in 
 order to maintain constant human wealth for different values of
-$\urate$ (eq.\ \eqref{eq:meanPreserve}).  For higher
+$\urate$ (eq.\ \eqref{eq:TBS-meanPreserve}).  For higher
 $\urate$, permanent income growth is greater {\it conditional on
   remaining employed}; the continuously-employed consumer is effectively
 more ``impatient'' in the relevant sense of desiring consumption growth
@@ -334,19 +334,19 @@ condition.
 
 \subsubsection{The Target Level of $\mNrmE$}
 
-The \hyperref[sec:mTargExists]{appendix on conditions for a target} demonstrates that, given the RIC, the $\GIChFix$~is necessary and sufficient for the existence of a target value of market resources $\mTrgNrm^{\EmpLbl}$; the weaker GIC-TBS guarantees only that the $\dcEqZero$ locus exists and slopes upward, while for $\CRRA > 1$, the consumption function exists whether or not the GIC-TBS holds.   The \hyperref[sec:mTargExact]{appendix on the exact target formula} solves for an explicit formula for that target.
+The \hyperref[sec:TBS-mTargExists]{appendix on conditions for a target} demonstrates that, given the RIC, the $\GIChFix$~is necessary and sufficient for the existence of a target value of market resources $\mTrgNrm^{\EmpLbl}$; the weaker GIC-TBS guarantees only that the $\dcEqZero$ locus exists and slopes upward, while for $\CRRA > 1$, the consumption function exists whether or not the GIC-TBS holds.   The \hyperref[sec:TBS-mTargExact]{appendix on the exact target formula} solves for an explicit formula for that target.
 
 Briefly, this is accomplished as follows.  We can obtain the $\dcEqZero$ locus by substituting
-${\cNrm}^{\EmpLbl}_{\prdt+1}={\cNrm}^{\EmpLbl}_{\prdt}={\cNrm}^{\EmpLbl}$ into equation \eqref{eq:PSTerm}:
+${\cNrm}^{\EmpLbl}_{\prdt+1}={\cNrm}^{\EmpLbl}_{\prdt}={\cNrm}^{\EmpLbl}$ into equation \eqref{eq:TBS-PSTerm}:
 \begin{equation}\begin{gathered}\begin{aligned}
   {\cNrm}^{\EmpLbl}_{\tSS} & =  \mNrmE_{\tSS} \RNrmByG\MPC\straight - {\cNrm}^{\EmpLbl}_{\tSS} \RNrmByG\MPC\straight
 \\  {\cNrm}^{\EmpLbl}_{\tSS} & =  \left(\frac{\RNrmByG\MPC\straight}{1+\RNrmByG\MPC\straight}\right)\mNrmE.
-  \label{eq:cDelEqZero} %\label{eq:DceEq0}
+  \label{eq:TBS-cDelEqZero} %\label{eq:DceEq0}
 \end{aligned}\end{gathered}\end{equation}
 
-Now we need to use a normalized version of the dynamic budget constraint (equation \eqref{eq:MLevtp1}),
+Now we need to use a normalized version of the dynamic budget constraint (equation \eqref{eq:TBS-MLevtp1}),
 \begin{equation}\begin{gathered}\begin{aligned}
-        \mNrmE_{t+1} & =  (\mNrmE_{t}-{\cNrm}^{\EmpLbl}_{t})\RNrmByG+1 \label{eq:metp1}
+        \mNrmE_{t+1} & =  (\mNrmE_{t}-{\cNrm}^{\EmpLbl}_{t})\RNrmByG+1 \label{eq:TBS-metp1}
 \end{aligned}\end{gathered}\end{equation}
 to derive the $\mNrmE_{t+1}=\mNrmE_{t}=\mNrmE_{\tSS}$ locus (also referred
 to as the $\dmEqZero$ locus): \opt{MarginNotes}{\marginpar{\tiny Lack of time subscript indicates constancy.}}
@@ -354,11 +354,11 @@ to as the $\dmEqZero$ locus): \opt{MarginNotes}{\marginpar{\tiny Lack of time su
 %        \mNrmE & =  (\mNrmE-{\cNrm}^{e})\RNrmByG+1
       \RNrmByG^{-1}(\mNrmE_{\tSS}-1) & =  \mNrmE_{\tSS}-{\cNrm}^{\EmpLbl}_{\tSS}
 \\      {\cNrm}^{\EmpLbl}_{\tSS} & =  \mNrmE_{\tSS}-\RNrmByG^{-1}(\mNrmE_{\tSS}-1)
-\\       & =  (1-\RNrmByG^{-1})\mNrmE_{\tSS}+\RNrmByG^{-1}. \label{eq:mDelEqZero}
+\\       & =  (1-\RNrmByG^{-1})\mNrmE_{\tSS}+\RNrmByG^{-1}. \label{eq:TBS-mDelEqZero}
 \end{aligned}\end{gathered}\end{equation}
 
 The steady-state levels of $\mNrmE$ and ${\cNrm}^{\EmpLbl}$ are the values of these two variables at which both
-\eqref{eq:mDelEqZero} and \eqref{eq:cDelEqZero} hold.  This is
+\eqref{eq:TBS-mDelEqZero} and \eqref{eq:TBS-cDelEqZero} hold.  This is
 just a set of two linear equations and two unknowns, and with a bit of 
 algebra can be solved explicitly.
 
@@ -370,13 +370,13 @@ Interestingly, the limit of the buffer stock model as $\urate \downarrow 0$ is {
 
 It turns out that in the buffer stock model, we can relax the requirement that human wealth is finite.  
 
-The \hyperref[eq:GICExistsSoln]{GIC-TBS}, which is necessary for the existence of a steady-state level of consumption, reduces to the $\GIChFix$ in the case being considered here, the limit as $\urate \downarrow 0$.  The interesting question is therefore what happens when the $\FHWCWGro$~does not hold (that is $\WGroFac > \Rfree$).  
+The \hyperref[eq:TBS-GICExistsSoln]{GIC-TBS}, which is necessary for the existence of a steady-state level of consumption, reduces to the $\GIChFix$ in the case being considered here, the limit as $\urate \downarrow 0$.  The interesting question is therefore what happens when the $\FHWCWGro$~does not hold (that is $\WGroFac > \Rfree$).  
 
 Given that the $\GICWGro$~holds, if the $\FHWCWGro$~does not hold the RIC may or may not hold:  $\WGroFac > \Rfree$ implies that $\APFac/\Rfree > \APFac/\WGroFac$ but $1 > \APFac/\WGroFac$ could be consistent with $\APFac/\Rfree$ being greater or less than one.  But recall that our assumption is that the unemployed consumer is assumed to behave according to the perfect foresight model with human wealth equal to zero.  We must therefore impose the RIC in order to obtain a nondegenerate solution.
 
 For any finite horizon, human wealth is finite, and there is a positive probability that income will be zero over the remainder of the horizon.  This puts a strict bound on the extent to which consumers are willing to rely for current consumption upon future income that is unbounded in expectation (as the horizon extends) but potentially bounded in practice.  In effect, the precautionary motive introduces a self-imposed borrowing constraint that prevents the (arbitrarily large) amount of future income from being something the consumer is willing to borrow against.
 
-The consequence is that, given the RIC, the limiting model (as $\urate \downarrow 0$) exhibits, for $\CRRA > 1$, a solution with a unique finite target $\mNrmE$ so long as the $\GIChFix$ holds, {\it even if human wealth is infinite}; in this case the $\dmEqZero$ locus is downward sloping (because $\Rfree < \WGroFachFix$ means $\RNrmByG < 1$, so its slope $1-\RNrmByG^{-1}$ in \hyperref[eq:mDelEqZero]{the locus's equation} is negative) while the $\dcEqZero$ locus is upward sloping (as guaranteed by the \hyperref[eq:GICExistsSoln]{GIC-TBS}, which the $\GIChFix$ implies).  Thus, a target $\mNrmE$ will exist.  (The $\GIChFix$ holds automatically here: $\RNrmByG < 1$ and the RIC give $\GPFachFix = \RNrmByG\RPFac < \RPFac < 1$.)
+The consequence is that, given the RIC, the limiting model (as $\urate \downarrow 0$) exhibits, for $\CRRA > 1$, a solution with a unique finite target $\mNrmE$ so long as the $\GIChFix$ holds, {\it even if human wealth is infinite}; in this case the $\dmEqZero$ locus is downward sloping (because $\Rfree < \WGroFachFix$ means $\RNrmByG < 1$, so its slope $1-\RNrmByG^{-1}$ in \hyperref[eq:TBS-mDelEqZero]{the locus's equation} is negative) while the $\dcEqZero$ locus is upward sloping (as guaranteed by the \hyperref[eq:TBS-GICExistsSoln]{GIC-TBS}, which the $\GIChFix$ implies).  Thus, a target $\mNrmE$ will exist.  (The $\GIChFix$ holds automatically here: $\RNrmByG < 1$ and the RIC give $\GPFachFix = \RNrmByG\RPFac < \RPFac < 1$.)
 
 The conditions used in this handout, and what each guarantees, are summarized below.  They nest: the $\GICWGro$ implies the $\GIChFix$, which implies the GIC-TBS.
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
@@ -395,9 +395,9 @@ GIC-TBS & $\GPFachFix(1-\urate)^{1/\CRRA} < 1$ & $\DiscFac < \WGroFachFix^{\CRRA
 \subsubsection{Approximations to the Target}
 
 In the special case of logarithmic utility ($\CRRA = 1$), the
-\hyperref[sec:mTargApprox]{approximation appendix} shows that (under some strong assumptions) an approximation to target market resources will be given by
+\hyperref[sec:TBS-mTargApprox]{approximation appendix} shows that (under some strong assumptions) an approximation to target market resources will be given by
 \begin{equation}\begin{gathered}\begin{aligned}
- \mTrgNrm^{\EmpLbl} & \approx  1 + \left(\frac{1}{(\WGroRtehFix-\rfree)+\discRte(1+(\WGroRtehFix+\discRte-\rfree)/\urate)}\right) \label{eq:mTargetLogCase}
+ \mTrgNrm^{\EmpLbl} & \approx  1 + \left(\frac{1}{(\WGroRtehFix-\rfree)+\discRte(1+(\WGroRtehFix+\discRte-\rfree)/\urate)}\right) \label{eq:TBS-mTargetLogCase}
 \end{aligned}\end{gathered}\end{equation}
 and that the RIC and the $\GIChFix$ guarantee that the denominator of the fraction is a positive number.
 
@@ -409,13 +409,13 @@ level of wealth.  The human wealth effect of interest rates is  correspondingly 
 by the $-\rfree$ term.  An increase in the future discounting rate, $\discRte$, will also
 increase the size of the denominator and therefore reduce target wealth.  Finally,
 holding $\WGroRtehFix$ fixed, a reduction in unemployment risk will boost $(\WGroRtehFix+\discRte-\rfree)/\urate$ and therefore reduce target
-wealth.\marginFootnote{Under $\log$ utility ($\CRRA=1$), $(\WGroRtehFix+\discRte-\rfree) > 0$ is (approximately) the $\GIChFix$, $\WGroRtehFix > \CRRA^{-1}(\rfree-\discRte)$; the weaker GIC-TBS \eqref{eq:GICrateUsingwGro} does not guarantee it.}  Under the model's design, though, $\WGroRtehFix \approx \WGroRte+\urate$ moves with $\urate$ to keep human wealth fixed; substituting it, the derivative of the denominator with respect to $\urate$ is $1-\discRte(\WGroRte+\discRte-\rfree)/\urate^{2}$, so a reduction in unemployment risk reduces target wealth only if $\discRte(\WGroRte+\discRte-\rfree) > \urate^{2}$, as it does at the benchmark values of these parameters.
+wealth.\marginFootnote{Under $\log$ utility ($\CRRA=1$), $(\WGroRtehFix+\discRte-\rfree) > 0$ is (approximately) the $\GIChFix$, $\WGroRtehFix > \CRRA^{-1}(\rfree-\discRte)$; the weaker GIC-TBS \eqref{eq:TBS-GICrateUsingwGro} does not guarantee it.}  Under the model's design, though, $\WGroRtehFix \approx \WGroRte+\urate$ moves with $\urate$ to keep human wealth fixed; substituting it, the derivative of the denominator with respect to $\urate$ is $1-\discRte(\WGroRte+\discRte-\rfree)/\urate^{2}$, so a reduction in unemployment risk reduces target wealth only if $\discRte(\WGroRte+\discRte-\rfree) > \urate^{2}$, as it does at the benchmark values of these parameters.
 
-The assumption of log utility is restrictive, and probably does not capture sufficient aversion to consumption fluctuations.  Fortunately, another special case helps to illuminate the effect of higher levels of prudence.  The \hyperref[sec:mTargApprox]{approximation appendix} shows that, in the special case where $\discRte=\rfree$, the target level of wealth will be approximable by
+The assumption of log utility is restrictive, and probably does not capture sufficient aversion to consumption fluctuations.  Fortunately, another special case helps to illuminate the effect of higher levels of prudence.  The \hyperref[sec:TBS-mTargApprox]{approximation appendix} shows that, in the special case where $\discRte=\rfree$, the target level of wealth will be approximable by
 \begin{equation}\begin{gathered}\begin{aligned}
- \mTrgNrm^{\EmpLbl} & \approx  1 + \left(\frac{1}{(\WGroRtehFix-\rfree)+\discRte(1+(\WGroRtehFix/\urate)(1-(\WGroRtehFix/\urate)\prudEx))}\right) \label{eq:mTargetrEqdelta}
+ \mTrgNrm^{\EmpLbl} & \approx  1 + \left(\frac{1}{(\WGroRtehFix-\rfree)+\discRte(1+(\WGroRtehFix/\urate)(1-(\WGroRtehFix/\urate)\prudEx))}\right) \label{eq:TBS-mTargetrEqdelta}
 \end{aligned}\end{gathered}\end{equation}
-which is like \eqref{eq:mTargetLogCase} (with $\discRte-\rfree=0$) but with the addition of the final term involving $\prudEx$ which measures the amount by which prudence exceeds the logarithmic benchmark.  An increase in $\prudEx$ reduces the denominator of \eqref{eq:mTargetrEqdelta} and thereby boosts the target level of wealth: Exactly what would be expected from an increase in the intensity of the precautionary motive.
+which is like \eqref{eq:TBS-mTargetLogCase} (with $\discRte-\rfree=0$) but with the addition of the final term involving $\prudEx$ which measures the amount by which prudence exceeds the logarithmic benchmark.  An increase in $\prudEx$ reduces the denominator of \eqref{eq:TBS-mTargetrEqdelta} and thereby boosts the target level of wealth: Exactly what would be expected from an increase in the intensity of the precautionary motive.
 
 Note that the different effects {\it interact} with each other, in the sense that the strength of, say, the human wealth effect will vary depending on the values of the other parameters.  The ways in which these interactions make intuitive sense will repay deep reflection.  (Hint: how much a consumer cares about the future governs the power that future events have in determining the target; use the formula to think about why.)
 
@@ -423,26 +423,26 @@ Note that the different effects {\it interact} with each other, in the sense tha
 
 The figures use a benchmark calibration chosen to show the model's features clearly rather than for realism: $\urate = 0.005$, $\discRte = 0.10$ (so $\DiscFac = 1/1.10$), $\Rfree = 1.03$, $\WGroFac = 1$ and $\CRRA = 2$ (and, for the small open economy, $\PopnGroFac = 1.01$).  It implies $\RPFac \approx 0.939$, so $\MPC \approx 0.061$; $\GPFachFix \approx 0.963$, so the $\GIChFix$ holds; and a target $\mTrgNrm^{\EmpLbl} \approx 5.48$, with $\cTrgNrm^{\EmpLbl} \approx 1.11$.
 
-Figure~\ref{fig:PhaseDiag} presents the phase diagram.\marginFootnote{\textbf{The saddle path.}  The stable arm is also called the saddle path.  The target is a saddle point: exactly one path leads to it, and every other path eventually moves away.  The \href{https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/\#fig-ramseysaddleplot}{Ramsey--Cass--Koopmans model} has one too, and Wikipedia's \href{https://en.wikipedia.org/wiki/Ramsey\%E2\%80\%93Cass\%E2\%80\%93Koopmans_model\#Graphical_analysis_in_phase_space}{article on that model} explains the idea with its phase diagram.}
+Figure~\ref{fig:TBS-PhaseDiag} presents the phase diagram.\marginFootnote{\textbf{The saddle path.}  The stable arm is also called the saddle path.  The target is a saddle point: exactly one path leads to it, and every other path eventually moves away.  The \href{https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/\#fig-ramseysaddleplot}{Ramsey--Cass--Koopmans model} has one too, and Wikipedia's \href{https://en.wikipedia.org/wiki/Ramsey\%E2\%80\%93Cass\%E2\%80\%93Koopmans_model\#Graphical_analysis_in_phase_space}{article on that model} explains the idea with its phase diagram.}
 \begin{figure}
-\caption{Phase Diagram}\label{fig:PhaseDiag}
+\caption{Phase Diagram}\label{fig:TBS-PhaseDiag}
 \includegraphics[width=6in]{\FigDir/TractableBufferStockPhaseDiag}
-\FigNote{The $\dcEqZero$ and $\dmEqZero$ loci cross at the target; the stable arm through it is the consumption function, and the arrows show the direction of motion in each region. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\FigNote{The $\dcEqZero$ and $\dmEqZero$ loci cross at the target; the stable arm through it is the consumption function, and the arrows show the direction of motion in each region. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
-The $\Delta \mNrmE_{\tSS} = 0$ locus, given in \eqref{eq:mDelEqZero}, indicates, for a given level of $\mNrmE_{\tSS}$, how much consumption ${\cNrm}^{\EmpLbl}_{\tSS}$ would be exactly the right amount to leave $\mNrmE$ unchanged.  Call this the ``permanently sustainable consumption locus,'' or for short ``sustainable consumption.''\marginFootnote{Some authors refer to $\Delta \mNrmE_{\tSS} = 0$ as giving the level of ``permanent income,'' but this definition differs from \cite{friedmanATheory}'s and is problematic because it could be confused with ``permanent labor income'' $\Wage_{t} \labor_{t}$.}  For any given $\mNrmE$, consuming an amount less than the ``sustainable'' level will cause wealth to rise (and conversely for points above $\Delta \mNrmE =0$).  This provides the logic for the horizontal arrows of motion in the diagram: Above the sustainable consumption locus they point left, and below they point right.
+The $\Delta \mNrmE_{\tSS} = 0$ locus, given in \eqref{eq:TBS-mDelEqZero}, indicates, for a given level of $\mNrmE_{\tSS}$, how much consumption ${\cNrm}^{\EmpLbl}_{\tSS}$ would be exactly the right amount to leave $\mNrmE$ unchanged.  Call this the ``permanently sustainable consumption locus,'' or for short ``sustainable consumption.''\marginFootnote{Some authors refer to $\Delta \mNrmE_{\tSS} = 0$ as giving the level of ``permanent income,'' but this definition differs from \cite{friedmanATheory}'s and is problematic because it could be confused with ``permanent labor income'' $\Wage_{t} \labor_{t}$.}  For any given $\mNrmE$, consuming an amount less than the ``sustainable'' level will cause wealth to rise (and conversely for points above $\Delta \mNrmE =0$).  This provides the logic for the horizontal arrows of motion in the diagram: Above the sustainable consumption locus they point left, and below they point right.
 
 \opt{MarginNotes}{\marginpar{\tiny READ THIS PARAGRAPH CAREFULLY BEFORE LECTURE.  Recall that $\Delta {\cNrm}^{\EmpLbl}$ condition is derived from Euler equation (preferences); can't use budget constraint logic here (that's in the $\Delta \mNrmE$ locus).}}
 
-The intuition for the $\Delta {\cNrm}^{\EmpLbl}_{\tSS}=0$ locus (which comes from \eqref{eq:cDelEqZero}) is a bit subtler, because it reflects preferences: it comes from the Euler equation, not from the budget constraint, which gives the $\Delta \mNrmE = 0$ locus.  Take a point on the $\Delta {\cNrm}^{\EmpLbl}_{\tSS}=0$ locus, and consider how things would change if $\mNrmE$ were a bit higher at the same $\cNrmE$.  Recall that the growth rate of consumption consistent with the Euler equation \eqref{eq:ctp1Oct} depends on the amount by which consumption will fall if the bad state is realized, $\cGap_{t+1} = \cNrmE_{t+1}/\cNrmU_{t+1}-1$.  But $\cNrmU_{t+1} = \MPC \RNrmByG (\mNrmE_{t} - \cNrmE_{t})$ so at the same $\cNrmE_{t}$ but a greater $\mNrmE_{t}$, $\cNrmU_{t+1}$ will be larger.  If $\cNrmE_{t+1}$ were to remain unchanged, then with the larger $\cNrmU_{t+1}$ the ratio $\cGap_{t+1} = \cNrmE_{t+1}/\cNrmU_{t+1}-1$ would be smaller.
+The intuition for the $\Delta {\cNrm}^{\EmpLbl}_{\tSS}=0$ locus (which comes from \eqref{eq:TBS-cDelEqZero}) is a bit subtler, because it reflects preferences: it comes from the Euler equation, not from the budget constraint, which gives the $\Delta \mNrmE = 0$ locus.  Take a point on the $\Delta {\cNrm}^{\EmpLbl}_{\tSS}=0$ locus, and consider how things would change if $\mNrmE$ were a bit higher at the same $\cNrmE$.  Recall that the growth rate of consumption consistent with the Euler equation \eqref{eq:TBS-ctp1Oct} depends on the amount by which consumption will fall if the bad state is realized, $\cGap_{t+1} = \cNrmE_{t+1}/\cNrmU_{t+1}-1$.  But $\cNrmU_{t+1} = \MPC \RNrmByG (\mNrmE_{t} - \cNrmE_{t})$ so at the same $\cNrmE_{t}$ but a greater $\mNrmE_{t}$, $\cNrmU_{t+1}$ will be larger.  If $\cNrmE_{t+1}$ were to remain unchanged, then with the larger $\cNrmU_{t+1}$ the ratio $\cGap_{t+1} = \cNrmE_{t+1}/\cNrmU_{t+1}-1$ would be smaller.
 
 
-The consequences of this are easiest to see in the logarithmic case whose consumption growth equation is derived in \eqref{eq:cedelapproxLog}, which tells us that ${\cNrm}^{\EmpLbl}_{t+1} \approx {\cNrm}^{\EmpLbl}_{t}\left(1+ \urate \cGap _{t+1}\right) {\GPFachFix}$, which directly 
+The consequences of this are easiest to see in the logarithmic case whose consumption growth equation is derived in \eqref{eq:TBS-cedelapproxLog}, which tells us that ${\cNrm}^{\EmpLbl}_{t+1} \approx {\cNrm}^{\EmpLbl}_{t}\left(1+ \urate \cGap _{t+1}\right) {\GPFachFix}$, which directly 
 implies that the lower $\cGap_{t+1}$ will yield a lower $\cNrmE_{t+1}$.  That is, for any point to the right of the $\Delta \cNrmE_{t+1}=0$ locus, the growth rate of consumption will be lower than at the corresponding point on the locus.  Since on the locus, growth
 was zero, this means that to the right of the locus, $\cNrmE$ is declining (hence the down arrow in the phase diagram).  Reciprocally, for any point to the left of $\Delta \cNrmE_{t+1}=0$, the Euler equation implies that consumption will rise.
 
 \subsubsection{The Consumption Function}
-Figure~\ref{fig:cFunc} shows the optimal consumption function $\cFunc(\mNrm)$ for an
+Figure~\ref{fig:TBS-cFunc} shows the optimal consumption function $\cFunc(\mNrm)$ for an
 employed consumer (dropping the $\EmpLbl$ superscript to reduce clutter).  This
 is actually just the stable arm in the phase diagram.  (Think about
 why).  Also plotted are the 45 degree line along which $\cNrm = \mNrm$
@@ -455,12 +455,12 @@ where
 \begin{equation}\begin{gathered}\begin{aligned}
   \hNrm & =  \left(\frac{1}{1-\WGroFac/\Rfree}\right)
 \end{aligned}\end{gathered}\end{equation}
-is the level of (normalized) human wealth.  $\bar{\cFunc}(\mNrm)$ is the solution to a perfect foresight problem in which income grows by the factor $\WGroFac$; it is depicted in order to introduce a final fact: As wealth approaches infinity, the solution to the problem with uncertain labor income approaches arbitrarily close to the perfect foresight solution, as the \hyperref[sec:PGroGEQRfree]{appendix on the consumption function as wealth grows large} shows.\marginFootnote{This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree$), because the perfect foresight consumption function is not defined if $\WGroFac \geq \Rfree$.  Informally, the proof is as follows.  Define $\underline{\cFunc}(\mNrm) \equiv \MPC\mNrm=\cFunc^{\UnempLbl}(\mNrm)$ as the consumption function for the unemployed consumer who will receive no future labor income.  Then $\underline{\cFunc}(\mNrm) < \cFunc(\mNrm) \leq \bar{\cFunc}(\mNrm)$, and so $1 < \cFunc(\mNrm)/\underline{\cFunc}(\mNrm)<\bar{\cFunc}(\mNrm)/\underline{\cFunc}(\mNrm)$. In the limit as $\mNrm \uparrow \infty$, however, human wealth accounts for an arbitrarily small proportion $\MPC \hNrm/\MPC (\hNrm+\mNrm-1)$ of consumption, so $\lim_{\mNrm \uparrow \infty} \cFunc^{\EmpLbl}(\mNrm)/\cFunc^{\UnempLbl}(\mNrm) = 1$ so the precautionary motive captured by $\cGap$ vanishes.}
+is the level of (normalized) human wealth.  $\bar{\cFunc}(\mNrm)$ is the solution to a perfect foresight problem in which income grows by the factor $\WGroFac$; it is depicted in order to introduce a final fact: As wealth approaches infinity, the solution to the problem with uncertain labor income approaches arbitrarily close to the perfect foresight solution, as the \hyperref[sec:TBS-PGroGEQRfree]{appendix on the consumption function as wealth grows large} shows.\marginFootnote{This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree$), because the perfect foresight consumption function is not defined if $\WGroFac \geq \Rfree$.  Informally, the proof is as follows.  Define $\underline{\cFunc}(\mNrm) \equiv \MPC\mNrm=\cFunc^{\UnempLbl}(\mNrm)$ as the consumption function for the unemployed consumer who will receive no future labor income.  Then $\underline{\cFunc}(\mNrm) < \cFunc(\mNrm) \leq \bar{\cFunc}(\mNrm)$, and so $1 < \cFunc(\mNrm)/\underline{\cFunc}(\mNrm)<\bar{\cFunc}(\mNrm)/\underline{\cFunc}(\mNrm)$. In the limit as $\mNrm \uparrow \infty$, however, human wealth accounts for an arbitrarily small proportion $\MPC \hNrm/\MPC (\hNrm+\mNrm-1)$ of consumption, so $\lim_{\mNrm \uparrow \infty} \cFunc^{\EmpLbl}(\mNrm)/\cFunc^{\UnempLbl}(\mNrm) = 1$ so the precautionary motive captured by $\cGap$ vanishes.}
 
 \begin{figure}
-\caption{The Consumption Function}\label{fig:cFunc}
+\caption{The Consumption Function}\label{fig:TBS-cFunc}
 \includegraphics[width=6in]{\FigDir/TractableBufferStockcFunc}
-\FigNote{The consumption function lies below the 45 degree line and below the perfect foresight consumption function $\bar{\cFunc}$, which it approaches as $\mNrmE$ grows. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\FigNote{The consumption function lies below the 45 degree line and below the perfect foresight consumption function $\bar{\cFunc}$, which it approaches as $\mNrmE$ grows. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 Note that $\cFunc(\mNrm)$ is {\it concave}.\marginFootnote{\cite{carroll&kimball:concavity} prove that the consumption
@@ -485,34 +485,34 @@ of the CRRA utility function used here but of the general class of continuously 
 functions that satisfy the usual {\it Inada condition} $\uFunc^{\prime}(0) = \infty$.}
 
 \subsubsection{Consumption Growth for a Consumer Who Stays Employed Is Downward Sloping in $\mNrmE$}
-Figure~\ref{fig:GrowthA} (``the growth diagram'') illustrates some of the same points in a different
+Figure~\ref{fig:TBS-GrowthA} (``the growth diagram'') illustrates some of the same points in a different
 way.  It depicts the growth rate of consumption as a function of $\mNrmE_{t}$.
 Since $\urate \geq 0$, the $\GICWGro$
 implies:
 \begin{equation}\begin{gathered}\begin{aligned}
   \WGroRtehFix & >  \CRRA^{-1}(\rfree-\discRte) ,
 \end{aligned}\end{gathered}\end{equation}
-a condition that can be visually verified for our benchmark calibration in Figure~\ref{fig:GrowthA}.  Now multiply both sides of \eqref{eq:BeforePFStep} by $\WGroFachFix$, obtaining
+a condition that can be visually verified for our benchmark calibration in Figure~\ref{fig:TBS-GrowthA}.  Now multiply both sides of \eqref{eq:TBS-BeforePFStep} by $\WGroFachFix$, obtaining
 \begin{equation}\begin{gathered}\begin{aligned}
-        \left(\frac{\cLvl^{\EmpLbl}_{t+1}}{\cLvl^{\EmpLbl}_{t}}\right) & =  (\Rfree\DiscFac)^{1/\CRRA} \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\cNrmU_{t+1}}\right)^{\CRRA}-1\right]\right\}^{1/\CRRA} \label{eq:cLevGro}
+        \left(\frac{\cLvl^{\EmpLbl}_{t+1}}{\cLvl^{\EmpLbl}_{t}}\right) & =  (\Rfree\DiscFac)^{1/\CRRA} \left\{1+\urate\left[\left(\frac{{\cNrm}^{\EmpLbl}_{t+1}}{\cNrmU_{t+1}}\right)^{\CRRA}-1\right]\right\}^{1/\CRRA} \label{eq:TBS-cLevGro}
 \\       \Delta \log \cLvl^{\EmpLbl}_{t+1} & \approx  \CRRA^{-1}(\rfree-\discRte) +  \urate \cGap _{t+1}, %\label{eq:cLevGroLogUtil}
 \end{aligned}\end{gathered}\end{equation}
 where the last line uses the same (dubious) approximations used to obtain
-\eqref{eq:cedelapprox}.\marginFootnote{We have also assumed that $(\cGap _{t+1})^{2}$ is ``small.''}
+\eqref{eq:TBS-cedelapprox}.\marginFootnote{We have also assumed that $(\cGap _{t+1})^{2}$ is ``small.''}
 
 Thus consumption growth is equal to what it would be in the absence of
 uncertainty, plus a precautionary term.  Furthermore, 
 the precautionary contribution will become arbitrarily large as $\mNrm_{t}
 \downarrow 0$ because $\cNrmU_{t+1} = \mNrmU_{t+1}\MPC  =
 (\mNrm_{t}-\cFunc(\mNrm_{t}))\RNrmByG\MPC$ approaches zero as $\mNrm_{t} \downarrow 0$.  Sure
-enough, Figure~\ref{fig:GrowthA} shows that as $\mNrmE_{t}$
+enough, Figure~\ref{fig:TBS-GrowthA} shows that as $\mNrmE_{t}$
 gets low, the growth of consumption for a consumer who stays employed gets very large.
 
 
 \begin{figure}
-\caption{Income and Consumption Growth}\label{fig:GrowthA}
+\caption{Income and Consumption Growth}\label{fig:TBS-GrowthA}
 \includegraphics[width=6in]{\FigDir/TractableBufferStockGrowthA}
-\FigNote{The growth of consumption for a consumer who stays employed falls as $\mNrmE$ rises and equals income growth $\WGroRtehFix$ at the target; its excess over the perfect foresight rate is the precautionary increment. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\FigNote{The growth of consumption for a consumer who stays employed falls as $\mNrmE$ rises and equals income growth $\WGroRtehFix$ at the target; its excess over the perfect foresight rate is the precautionary increment. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 
@@ -540,7 +540,7 @@ target wealth-to-income ratio.
 \subsubsection{Comparative Statics}
 
 Now consider the results of increasing the interest rate to
-$\grave{\rfree}>\rfree$, depicted in Figure~\ref{fig:GrowthB}.  Obviously the perfect foresight consumption
+$\grave{\rfree}>\rfree$, depicted in Figure~\ref{fig:TBS-GrowthB}.  Obviously the perfect foresight consumption
 growth locus will shift up, to $\CRRA^{-1}(\grave{\rfree}-\discRte)$,
 inducing a corresponding increase in the consumption growth
 locus for a consumer who stays employed.  But we have not changed the expected growth rate of income.
@@ -552,11 +552,11 @@ of wealth, as would be expected on intuitive grounds: in the benchmark calibrati
 \begin{figure}
 \caption{Effect of An Increase In $\rfree$}
 \includegraphics[width=6in]{\FigDir/TractableBufferStockGrowthB}
-\label{fig:GrowthB}
-\FigNote{A higher interest rate raises the perfect foresight growth rate and shifts the consumption growth curve up, so the target rises. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-GrowthB}
+\FigNote{A higher interest rate raises the perfect foresight growth rate and shifts the consumption growth curve up, so the target rises. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
-The next exercise, shown in Figure~\ref{fig:cGroIncreaseMhoPlot}, is an increase in the risk of unemployment $\urate$.
+The next exercise, shown in Figure~\ref{fig:TBS-cGroIncreaseMhoPlot}, is an increase in the risk of unemployment $\urate$.
 The principal effect we are interested in is the upward shift in the
 consumption growth locus (for a consumer who stays employed) to $\Delta \grave{\cLvl}_{t+1}$.  If the
 household starts at the original target level of resources
@@ -566,7 +566,7 @@ arrow originating at $\{\mTrgNrm,\WGroRtehFix\}$.
 In the absence of other consequences of the rise in $\urate$, the
 effect on the target level of $\mNrm$ would be unambiguously positive.
 However, recall our adjustment to the growth rate conditional upon
-employment, \eqref{eq:meanPreserve}; this induces the shift in the
+employment, \eqref{eq:TBS-meanPreserve}; this induces the shift in the
 income growth locus to $\grave{\WGroRtehFix}$ which has an offsetting effect
 on the target $\mNrm$ ratio.  Under our benchmark parameter values,
 the target value of $\mNrm$ is higher than before the increase in risk
@@ -588,48 +588,48 @@ saving \citep{kimball:smallandlarge}.
 \begin{figure}
 \caption{Effect of an Increase in $\urate$}
 \includegraphics[width=6in]{\FigDir/cGroIncreaseMhoPlot}
-\label{fig:cGroIncreaseMhoPlot}
-\FigNote{Higher unemployment risk shifts the consumption growth curve up and raises income growth $\WGroRtehFix$ for consumers who stay employed; at the benchmark calibration the target rises. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-cGroIncreaseMhoPlot}
+\FigNote{Higher unemployment risk shifts the consumption growth curve up and raises income growth $\WGroRtehFix$ for consumers who stay employed; at the benchmark calibration the target rises. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 \subsubsection{Death to the Log-Linearized Consumption Euler Equation!}
 
-Figure~\ref{fig:GrowthA} and Figure~\ref{fig:GrowthB} show that, so long as
+Figure~\ref{fig:TBS-GrowthA} and Figure~\ref{fig:TBS-GrowthB} show that, so long as
 consumers are impatient, the steady state growth rate of consumption
 will be equal to the steady-state growth rate of income,
 \begin{equation}\begin{gathered}\begin{aligned}
-        \Delta \log \cLvl^{\EmpLbl}_{t+1} & =  \WGroRtehFix. \label{eq:ceqg}
+        \Delta \log \cLvl^{\EmpLbl}_{t+1} & =  \WGroRtehFix. \label{eq:TBS-ceqg}
 \end{aligned}\end{gathered}\end{equation}
 
-Yet the approximate Euler equation for consumption growth, \eqref{eq:cLevGro}, does 
+Yet the approximate Euler equation for consumption growth, \eqref{eq:TBS-cLevGro}, does 
 not contain any term explicitly involving income growth; in the logarithmic utility
 case, for example, the expression is
 \begin{equation}\begin{gathered}\begin{aligned}
-         \Delta \log \cLvl^{\EmpLbl}_{t+1} & \approx  \CRRA^{-1}(\rfree-\discRte) +  \urate \cGap _{t+1}. \label{eq:cdelapprox2}
+         \Delta \log \cLvl^{\EmpLbl}_{t+1} & \approx  \CRRA^{-1}(\rfree-\discRte) +  \urate \cGap _{t+1}. \label{eq:TBS-cdelapprox2}
 \end{aligned}\end{gathered}\end{equation}
 
 How can we reconcile these two expressions for consumption growth?
 Only by realizing that the size of the precautionary term $\urate
 \cGap_{t+1}$ is {\it endogenous}: It depends on $\WGroRtehFix$.  Indeed, we
-can solve \eqref{eq:ceqg} and \eqref{eq:cdelapprox2} to determine that
+can solve \eqref{eq:TBS-ceqg} and \eqref{eq:TBS-cdelapprox2} to determine that
 in steady-state we must have \opt{MarginNotes}{\marginpar{\tiny Point
-    out the SS $\urate \cGap$ on \ref{fig:GrowthB}.}}
+    out the SS $\urate \cGap$ on \ref{fig:TBS-GrowthB}.}}
 \begin{equation}\begin{gathered}\begin{aligned}
-        \urate \TargetNrm{\cGap} & \approx  \WGroRtehFix - \CRRA^{-1}(\rfree-\discRte). \label{eq:prectermSS}
+        \urate \TargetNrm{\cGap} & \approx  \WGroRtehFix - \CRRA^{-1}(\rfree-\discRte). \label{eq:TBS-prectermSS}
 \end{aligned}\end{gathered}\end{equation}
 
 We can use this equation to understand the relationship between
 parameters and steady-state levels of wealth, by noting that
 $\cGap_{t+1}(\mNrmE_{t})$ is a downward-sloping function of
-$\mNrmE_{t}$ (see Figure~\ref{fig:GrowthA} again).  This is because at
+$\mNrmE_{t}$ (see Figure~\ref{fig:TBS-GrowthA} again).  This is because at
 low levels of current wealth, much of the spending of employed
 consumers is financed by their current income.  If they lose that
 income, they will have no choice but to cut consumption drastically; this is
 reflected in a large value of $\cGap_{t+1}$.
 
 For example, an increase in the growth rate of income implies that the
-right-hand side of equation \eqref{eq:prectermSS} increases.  The new target level of
-$\mTrgNrm^{\hideSup}$ must be lower, because lower wealth induces greater consumption risk and a corresponding increase in the left-hand side of \eqref{eq:prectermSS}.  This is how the human wealth effect works in this framework:
+right-hand side of equation \eqref{eq:TBS-prectermSS} increases.  The new target level of
+$\mTrgNrm^{\hideSup}$ must be lower, because lower wealth induces greater consumption risk and a corresponding increase in the left-hand side of \eqref{eq:TBS-prectermSS}.  This is how the human wealth effect works in this framework:
 Consumers who anticipate faster income growth will hold less market wealth.
 
 The fact that consumption growth equals income growth in the
@@ -664,26 +664,26 @@ return an unbiased estimate of $\CRRA^{-1}$.  For much more on this
 problem, see \cite{carroll:death}.  For empirical evidence
 that the problem is important in macroeconomic practice, see \cite{ParkerPrestonPrecaution}.
 
-\subsubsection{A Final Experiment}\label{sec:FinalExperiment}
+\subsubsection{A Final Experiment}\label{sec:TBS-FinalExperiment}
 We now consider a final experiment: A decrease in the time preference
 rate.  To reduce clutter, we drop the $\Delta \cNrmE_{t+1}=0$ locus from the 
-phase diagram from Figure~\ref{fig:PhaseDiag}, and everywhere drop the $\EmpLbl$ superscripts.
+phase diagram from Figure~\ref{fig:TBS-PhaseDiag}, and everywhere drop the $\EmpLbl$ superscripts.
 
-Figure~\ref{fig:DecreaseTheta} depicts the effect on the 
+Figure~\ref{fig:TBS-DecreaseTheta} depicts the effect on the 
 employed consumer's spending by
 showing each successive point in time as a dot.  
 Starting at time 0 from the steady-state level of consumption, the
 decrease in the future discounting rate (an increase in patience) causes
 an instantaneous drop in the level of consumption.  Starting from this diminished 
 base, consumption growth is subsequently faster than before the drop in $\discRte$.\marginFootnote{We could also analyze the effects on growth, but the
-  results would be essentially the same as in Figure~\ref{fig:GrowthB},
+  results would be essentially the same as in Figure~\ref{fig:TBS-GrowthB},
   which analyzes the effect of an increase in the interest rate.}
 
 \begin{figure}
 \caption{Effect of Lower $\discRte$ On Consumption Function}
 \includegraphics[width=6in]{\FigDir/PhaseDiagramDecreaseThetaPlot}
-\label{fig:DecreaseTheta}
-\FigNote{The new consumption function lies below the original; from the original target, consumption drops, and the consumer then moves along the new function to the higher new target. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-DecreaseTheta}
+\FigNote{The new consumption function lies below the original; from the original target, consumption drops, and the consumer then moves along the new function to the higher new target. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 Eventually consumption approaches its new, higher equilibrium ratio
@@ -700,7 +700,7 @@ reduce the precautionary term by an amount that exactly offsets the
 fact that the $-\CRRA^{-1}\discRte$ term in the Euler equation is now
 smaller in absolute value.
 
-Figure~\ref{fig:cPathAfterThetaDrop}, Figure~\ref{fig:mPathAfterThetaDrop} and Figure~\ref{fig:MPCPathAfterThetaDrop} depict the time paths of consumption, market wealth,
+Figure~\ref{fig:TBS-cPathAfterThetaDrop}, Figure~\ref{fig:TBS-mPathAfterThetaDrop} and Figure~\ref{fig:TBS-MPCPathAfterThetaDrop} depict the time paths of consumption, market wealth,
 and the marginal propensity to consume $\MPCFunc(\mNrm)$ following the
 decline in $\discRte$.  These are implicit in the phase diagram
 analysis, but the dots in these three diagrams are spread out evenly
@@ -710,15 +710,15 @@ adjusts toward the steady state.
 \begin{figure}
 \caption{Path of ${\cNrm}^{\EmpLbl}$ Before and After $\discRte$ Decline}
 \includegraphics[width=6in]{\FigDir/cPathAfterThetaDrop}
-\label{fig:cPathAfterThetaDrop}
-\FigNote{Consumption drops when $\discRte$ falls, then rises to a higher steady-state ratio. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-cPathAfterThetaDrop}
+\FigNote{Consumption drops when $\discRte$ falls, then rises to a higher steady-state ratio. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 \begin{figure}
 \caption{Path of $\mNrmE$ Before and After $\discRte$ Decline}
 \includegraphics[width=6in]{\FigDir/mPathAfterThetaDrop}
-\label{fig:mPathAfterThetaDrop}
-\FigNote{Market resources rise gradually to the higher new target. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-mPathAfterThetaDrop}
+\FigNote{Market resources rise gradually to the higher new target. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 
@@ -726,19 +726,19 @@ adjusts toward the steady state.
 \caption{Marginal Propensity to Consume $\MPCFunc(\mNrm_{t})$ Before and After $\discRte$ Decline}
 \medskip
 \includegraphics[width=6in]{\FigDir/MPCPathAfterThetaDrop}
-\label{fig:MPCPathAfterThetaDrop}
-\FigNote{The MPC drops when $\discRte$ falls and keeps falling as wealth accumulates, staying above the perfect foresight MPC $\MPC$. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-MPCPathAfterThetaDrop}
+\FigNote{The MPC drops when $\discRte$ falls and keeps falling as wealth accumulates, staying above the perfect foresight MPC $\MPC$. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 \section{A Macroeconomic Interpretation}
 
-Loosely following~\cite{cjSOE}, the model can be read as a small open economy of overlapping generations, in which newly unemployed households leave the country and each generation is larger than the one before by the factor $\PopnGroFac$.  If a wage tax finances a ``stake'' that gives each newborn the target ratio of bank balances, every employed household in the steady state is at the same ratios, so a representative employed consumer describes the economy.  After a rise in patience, aggregate consumption then responds much as the individual's does (Figure~\ref{fig:SOEStakescPathAfterThetaDropPlot}), apart from a small effect of the higher tax that finances the larger stakes.  Without stakes, aggregate consumption has to be simulated.  \href{\MacroPDF}{A Macroeconomic Interpretation of the Tractable Buffer Stock Model} works out both cases.
+Loosely following~\cite{cjSOE}, the model can be read as a small open economy of overlapping generations, in which newly unemployed households leave the country and each generation is larger than the one before by the factor $\PopnGroFac$.  If a wage tax finances a ``stake'' that gives each newborn the target ratio of bank balances, every employed household in the steady state is at the same ratios, so a representative employed consumer describes the economy.  After a rise in patience, aggregate consumption then responds much as the individual's does (Figure~\ref{fig:TBS-SOEStakescPathAfterThetaDropPlot}), apart from a small effect of the higher tax that finances the larger stakes.  Without stakes, aggregate consumption has to be simulated.  \href{\MacroPDF}{A Macroeconomic Interpretation of the Tractable Buffer Stock Model} works out both cases.
 
 \begin{figure}
 \caption{Aggregate $\CNrm$ in a Small Open Economy Before and After $\discRte$ Decline}
 \includegraphics[width=6in]{\FigDir/SOEStakescPathAfterThetaDropPlot}
-\label{fig:SOEStakescPathAfterThetaDropPlot}
-\FigNote{With stakes, aggregate consumption behaves like an individual's: it drops, then rises to a higher ratio. \LiveVersion{TractableBufferStock-FigureNotebook}}
+\label{fig:TBS-SOEStakescPathAfterThetaDropPlot}
+\FigNote{With stakes, aggregate consumption behaves like an individual's: it drops, then rises to a higher ratio. \LiveVersion{TBS-FigureNotebook}}
 \end{figure}
 
 
@@ -747,15 +747,15 @@ Loosely following~\cite{cjSOE}, the model can be read as a small open economy of
 
 The \href{\AppendixPDF}{appendix} derives nine further results, which are stated here without their derivations.  The \href{https://github.com/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb}{notebook} uses those on the MPC to solve the model.
 \begin{itemize}
-\item \emph{\hyperref[sec:CGroApprox]{Approximate consumption growth}.}  Taylor approximations turn the employed consumer's Euler equation into ${\cNrm}^{\EmpLbl}_{t+1}/{\cNrm}^{\EmpLbl}_{t} \approx \GPFachFix\left(1+\urate(1+\prudEx\cGap_{t+1})\cGap_{t+1}\right)$, the approximation this handout uses, where $\prudEx = (\CRRA-1)/2$.
-\item \emph{\hyperref[sec:mTargExists]{A target exists if and only if the $\GIChFix$ holds}.}  Given the RIC, the employed consumer has a target $\mTrgNrm^{\EmpLbl}$ if and only if $\GPFachFix < 1$, that is, $\DiscFac < \WGroFachFix^{\CRRA}/\Rfree$.  When the $\FHWChFix$ fails ($\WGroFachFix \geq \Rfree$), the RIC implies the $\GIChFix$, so a target always exists.
+\item \emph{\hyperref[sec:TBS-CGroApprox]{Approximate consumption growth}.}  Taylor approximations turn the employed consumer's Euler equation into ${\cNrm}^{\EmpLbl}_{t+1}/{\cNrm}^{\EmpLbl}_{t} \approx \GPFachFix\left(1+\urate(1+\prudEx\cGap_{t+1})\cGap_{t+1}\right)$, the approximation this handout uses, where $\prudEx = (\CRRA-1)/2$.
+\item \emph{\hyperref[sec:TBS-mTargExists]{A target exists if and only if the $\GIChFix$ holds}.}  Given the RIC, the employed consumer has a target $\mTrgNrm^{\EmpLbl}$ if and only if $\GPFachFix < 1$, that is, $\DiscFac < \WGroFachFix^{\CRRA}/\Rfree$.  When the $\FHWChFix$ fails ($\WGroFachFix \geq \Rfree$), the RIC implies the $\GIChFix$, so a target always exists.
 \item \emph{\hyperref[sec:TractableBufferStock-cLocusExists]{The $\dcEqZero$ locus exists under a weaker condition}.}  Given the RIC, the $\dcEqZero$ locus exists, and slopes upward, if and only if the GIC-TBS, $\GPFachFix(1-\urate)^{1/\CRRA} < 1$, holds, while for $\CRRA > 1$, the employed consumer's consumption function exists whether or not the GIC-TBS holds.  The GIC-TBS can hold even when the perfect foresight $\GICWGro$ fails.  When the GIC-TBS holds but the $\GIChFix$ fails, there is no target, and the ratio of wealth to income grows forever.
-\item \emph{\hyperref[sec:mTargExact]{The exact target}.}  The target is $\mTrgNrm^{\EmpLbl} = 1 + \Rfree/(\WGroFachFix+\Rfree\MPC\straight-\Rfree)$, whose denominator the RIC and the $\GIChFix$ make positive.  As the unemployment risk vanishes, the target approaches 1 if the perfect foresight $\GICWGro$ holds, and a finite value above 1 if $\APFac_{\WGroFac} = 1$.
-\item \emph{\hyperref[sec:mTargApprox]{Approximate formulas for the target}.}  Taylor approximations give simple formulas for the target, such as $\mTrgNrm^{\EmpLbl} \approx 1 + 1/\left((\WGroRtehFix-\rfree)+\discRte(1+(\WGroRtehFix+\discRte-\rfree)/\urate)\right)$ under logarithmic utility.  Under logarithmic utility they are close; otherwise they are reliable only when the consumer is barely growth-impatient relative to the unemployment risk: rough when $\discRte=\rfree$, and useless at the benchmark calibration.
+\item \emph{\hyperref[sec:TBS-mTargExact]{The exact target}.}  The target is $\mTrgNrm^{\EmpLbl} = 1 + \Rfree/(\WGroFachFix+\Rfree\MPC\straight-\Rfree)$, whose denominator the RIC and the $\GIChFix$ make positive.  As the unemployment risk vanishes, the target approaches 1 if the perfect foresight $\GICWGro$ holds, and a finite value above 1 if $\APFac_{\WGroFac} = 1$.
+\item \emph{\hyperref[sec:TBS-mTargApprox]{Approximate formulas for the target}.}  Taylor approximations give simple formulas for the target, such as $\mTrgNrm^{\EmpLbl} \approx 1 + 1/\left((\WGroRtehFix-\rfree)+\discRte(1+(\WGroRtehFix+\discRte-\rfree)/\urate)\right)$ under logarithmic utility.  Under logarithmic utility they are close; otherwise they are reliable only when the consumer is barely growth-impatient relative to the unemployment risk: rough when $\discRte=\rfree$, and useless at the benchmark calibration.
 \item \emph{\hyperref[sec:TractableBufferStock-MPC]{The MPC at the target and as $\mNrm$ approaches zero}.}  The MPC at the target is the root in (0, 1) of a quadratic, which has a closed form.  As $\mNrm$ approaches zero, the MPC approaches $\MPC/(\MPC+\RPFac\urate^{1/\CRRA})$, which lies between the perfect foresight $\MPC$ and 1.
 \item \emph{\hyperref[sec:TractableBufferStock-MPCDerivatives]{The MPC's derivatives at the target}.}  Each derivative of the MPC at the target has an explicit formula in terms of the lower ones.  With the \hyperref[sec:TractableBufferStock-ReverseShooting]{reverse-shooting equations}, these let the notebook trace the consumption function out from the target.
 \item \emph{\hyperref[sec:TractableBufferStock-ValueFunction]{The value function}.}  For $\CRRA \neq 1$, the unemployed consumer's value is current utility times $1/\MPC$, as in the perfect foresight model.  The employed consumer's value at the target has a closed form, finite when $\DiscFac\WGroFachFix^{1-\CRRA}(1-\urate) < 1$, which the RIC and the $\GIChFix$ imply when $\CRRA \geq 1$.
-\item \emph{\hyperref[sec:PGroGEQRfree]{The consumption function as wealth grows large}.}  When human wealth is finite ($\WGroFac < \Rfree$), the consumption function approaches the perfect foresight function $\MPC(\mNrm-1+\hNrm)$ as $\mNrm$ grows, even when the $\FHWChFix$ fails.  When $\WGroFac \geq \Rfree$, it approaches $\MPC\mNrm$ only in ratio.
+\item \emph{\hyperref[sec:TBS-PGroGEQRfree]{The consumption function as wealth grows large}.}  When human wealth is finite ($\WGroFac < \Rfree$), the consumption function approaches the perfect foresight function $\MPC(\mNrm-1+\hNrm)$ as $\mNrm$ grows, even when the $\FHWChFix$ fails.  When $\WGroFac \geq \Rfree$, it approaches $\MPC\mNrm$ only in ratio.
 \end{itemize}
 
 \pagebreak
