@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Check the handout's web pages: that every link and image in docs/ resolves, and that Pages serves the
-committed PDFs.
+"""Check the handout's web site: that every link and image on it resolves, and that Pages serves what was published.
 
     ./check-web.py                 all three checks
     ./check-web.py --no-external   skip the links to other sites
     ./check-web.py --no-live       skip what Pages serves
 
-- Local: every link and image on the pages in docs/ that names a file must name one that exists in docs/, and a
-  #fragment must match an id on the page it points to.
+- Local: the site as ./publish-pages.py stages it in _build/pages (run that first; with --no-commit it only builds).
+  Every link and image on its pages that names a file must name one there, and a #fragment must match an id on the
+  page it points to; an address under /TractableBufferStock/, or under https://llorracc.github.io/TractableBufferStock/,
+  names a file of the site. Each of the old site's
+  addresses (the pages in docs/) must have a page there, which forwards it.
 - External: every link to another site must answer with a status below 400. A site that answers 401, 403 or 429
   is refusing scripts, so its links are listed as unchecked rather than broken.
-- Live: each of the PDFs in docs/ must be served by Pages byte for byte as committed at HEAD.
+- Live: Pages must serve the three PDFs byte for byte as committed at HEAD, and the site's pages (the three
+  documents', the forwarding pages and the 404 page) byte for byte as origin/gh-pages holds them.
 
 Exits 0 when nothing it checked is broken. Needs only Python 3.
 """
@@ -27,8 +30,11 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+STAGE = os.path.join(ROOT, '_build', 'pages')
 DOCS = os.path.join(ROOT, 'docs')
-SITE = 'https://llorracc.github.io/TractableBufferStock/'
+BASE = '/TractableBufferStock'
+SITE = 'https://llorracc.github.io' + BASE + '/'
+PDFS = ('TractableBufferStock.pdf', 'TractableBufferStock-Appendix.pdf', 'TractableBufferStock-Macro.pdf')
 AGENT = 'Mozilla/5.0 (compatible; link-check)'
 REFUSES = {401, 403, 429}
 LINKS = {'a': 'href', 'area': 'href', 'link': 'href', 'img': 'src', 'script': 'src', 'iframe': 'src',
@@ -68,7 +74,7 @@ def fetch_once(url, size):
         with urllib.request.urlopen(request, timeout=30) as r:
             return r.status, r.read() if size is None else r.read(size), ''
     except urllib.error.HTTPError as e:
-        return e.code, b'', ''
+        return e.code, e.read() if size is None else e.read(size), ''
     except Exception as e:  # noqa: BLE001 -- any failure to answer is reported, not raised
         return None, b'', '%s: %s' % (type(e).__name__, str(e)[:100])
 
@@ -89,30 +95,48 @@ def git(*args):
     return subprocess.run(('git',) + args, cwd=ROOT, capture_output=True, check=True).stdout
 
 
+def target_of(name, path):
+    """The file in the stage that a link's path names on page `name`, or None when it is outside the site."""
+    if path.startswith('/'):
+        if path != BASE and not path.startswith(BASE + '/'):
+            return None
+        target = os.path.join(STAGE, path[len(BASE):].lstrip('/'))
+    else:
+        target = os.path.join(os.path.dirname(os.path.join(STAGE, name)), path or os.path.basename(name))
+    target = os.path.normpath(target)
+    if target != STAGE and not target.startswith(STAGE + os.sep):
+        return None
+    if os.path.isdir(target):
+        return os.path.join(target, 'index.html')
+    if not os.path.exists(target) and os.path.isfile(target + '.html'):
+        return target + '.html'
+    return target
+
+
 def check_local(pages):
-    """Every link and image that names a file in docs/: (how many, the broken ones, the links to other sites)."""
+    """Every link and image that names a file of the site: (how many, the broken ones, the links to other sites)."""
     count, broken, external = 0, [], {}
     for name, page in sorted(pages.items()):
         for ref in page.refs:
             u = urllib.parse.urlsplit(ref)
+            if (ref + '/').startswith(SITE):  # an address of this site, such as a forwarding page's canonical link
+                u = u._replace(scheme='', netloc='')
             if u.scheme in ('http', 'https'):
                 external.setdefault(urllib.parse.urldefrag(ref)[0], set()).add(name)
                 continue
             if u.scheme or u.netloc:  # mailto:, data:, javascript:, or a protocol-relative address
                 continue
             count += 1
-            target = os.path.normpath(os.path.join(DOCS, urllib.parse.unquote(u.path) or name))
-            if not target.startswith(DOCS + os.sep):
-                broken.append((name, ref, 'points outside docs/'))
+            target = target_of(name, urllib.parse.unquote(u.path))
+            if target is None:
+                broken.append((name, ref, 'points outside the site'))
                 continue
-            if os.path.isdir(target):
-                target = os.path.join(target, 'index.html')
             if not os.path.isfile(target):
                 broken.append((name, ref, 'no such file'))
                 continue
             fragment = urllib.parse.unquote(u.fragment)
             if fragment and target.endswith('.html'):
-                key = os.path.relpath(target, DOCS)
+                key = os.path.relpath(target, STAGE)
                 if key not in pages:
                     pages[key] = parse(target)
                 if fragment not in pages[key].ids:
@@ -137,28 +161,31 @@ def check_external(external):
 
 
 def check_live():
-    """(the PDFs Pages serves as committed at HEAD, the ones it doesn't, with why)."""
+    """(HEAD, gh-pages, what Pages serves as published, what it doesn't, with why). The PDFs are compared with HEAD's,
+    the pages with origin/gh-pages's, after fetching it."""
     head = git('rev-parse', 'HEAD').decode().strip()
-    try:
-        pushed = git('rev-parse', '--verify', '--quiet', 'origin/main').decode().strip()
-    except subprocess.CalledProcessError:
-        pushed = ''
-    same, differ = [], []
-    for path in git('ls-files', ':(glob)docs/*.pdf').decode().split():
-        committed = hashlib.sha256(git('show', 'HEAD:' + path)).hexdigest()
-        url = SITE + urllib.parse.quote(path[len('docs/'):]) + '?commit=' + head[:12]
-        status, body, error = fetch(url)
-        name = os.path.basename(path)
-        if status != 200:
-            differ.append((name, 'Pages answered %s %s' % (status, error)))
-        elif hashlib.sha256(body).hexdigest() == committed:
-            same.append(name)
-        elif pushed and pushed != head and \
-                hashlib.sha256(git('show', pushed + ':' + path)).hexdigest() == hashlib.sha256(body).hexdigest():
-            differ.append((name, 'Pages serves origin/main (%s); HEAD (%s) is not pushed' % (pushed[:7], head[:7])))
-        else:
-            differ.append((name, 'Pages serves something else; a Pages build may still be running'))
-    return head, same, differ
+    git('fetch', '-q', 'origin', 'gh-pages')
+    published = git('rev-parse', 'origin/gh-pages').decode().strip()
+    files = git('ls-tree', '-r', '--name-only', published).decode().split('\n')
+    pages = [f for f in files if f.endswith('.html') and f != '404.html'
+             and ('/' not in f or f.count('/') == 1 and f.endswith('/index.html'))]
+    wanted = [(pdf, head, pdf) for pdf in PDFS] + [(p, published, p) for p in pages]
+    wanted.append(('check-web-finds-no-page-here.html', published, '404.html'))
+
+    def one(item):
+        address, commit, path = item
+        status, body, error = fetch(SITE + urllib.parse.quote(address) + '?commit=' + commit[:12])
+        expected = 404 if path == '404.html' else 200
+        if status != expected:
+            return address, 'Pages answered %s %s' % (status, error)
+        if hashlib.sha256(body).hexdigest() != hashlib.sha256(git('show', commit + ':' + path)).hexdigest():
+            return address, 'Pages serves something else than %s; a Pages build may still be running' % commit[:7]
+        return address, ''
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(one, wanted))
+    same = [a for a, why in results if not why]
+    differ = [(a, why) for a, why in results if why]
+    return head, published, same, differ
 
 
 def main():
@@ -168,13 +195,26 @@ def main():
     opts = ap.parse_args()
     failed = False
 
-    pages = {f: parse(os.path.join(DOCS, f)) for f in os.listdir(DOCS) if f.endswith('.html')}
+    if not os.path.isfile(os.path.join(STAGE, 'index.html')):
+        print('Local: no site in _build/pages; run ./publish-pages.py --no-commit first.')
+        return 1
+    pages = {}
+    for d, _, files in os.walk(STAGE):
+        for f in files:
+            if f.endswith('.html'):
+                path = os.path.join(d, f)
+                pages[os.path.relpath(path, STAGE)] = parse(path)
     count, broken, external = check_local(pages)
-    print('Local: %d pages, %d links and images to files in docs/, %s.'
-          % (len([p for p in pages if '/' not in p]), count, '%d broken' % len(broken) if broken else 'none broken'))
+    print('Local: %d pages, %d links and images to files of the site, %s.'
+          % (len(pages), count, '%d broken' % len(broken) if broken else 'none broken'))
     for name, ref, why in broken:
         print('  BROKEN %s -> %s: %s' % (name, ref, why))
     failed |= bool(broken)
+    old = sorted(f for f in os.listdir(DOCS) if f.endswith('.html'))
+    unforwarded = [f for f in old if not os.path.isfile(os.path.join(STAGE, f))]
+    print('Old addresses: %d of the old site\'s %d pages have a page at their address%s.'
+          % (len(old) - len(unforwarded), len(old), '' if not unforwarded else '; NOT ' + ', '.join(unforwarded)))
+    failed |= bool(unforwarded)
 
     if not opts.no_external:
         bad, unchecked = check_external(external)
@@ -187,9 +227,9 @@ def main():
         failed |= bool(bad)
 
     if not opts.no_live:
-        head, same, differ = check_live()
-        if same:
-            print('Live: Pages serves %s as committed at HEAD (%s).' % (', '.join(same), head[:7]))
+        head, published, same, differ = check_live()
+        print('Live: Pages serves %d of %d files as published: the PDFs as committed at HEAD (%s), the pages as '
+              'gh-pages holds them (%s).' % (len(same), len(same) + len(differ), head[:7], published[:7]))
         for name, why in differ:
             print('  DIFFERS %s: %s' % (name, why))
         failed |= bool(differ)
