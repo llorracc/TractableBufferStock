@@ -24,6 +24,9 @@ Interpretation" summarizes. In the book, it is a Supplemental Note, on the site 
   [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=TractableBufferStock.ipynb),
   or open it in [Colab](https://colab.research.google.com/github/llorracc/TractableBufferStock/blob/main/TractableBufferStock.ipynb)
   or [Binder](https://mybinder.org/v2/gh/llorracc/TractableBufferStock/main?labpath=TractableBufferStock.ipynb).
+- **The default, reference version of the model's code** is that notebook, in this repository's copy. It solves the
+  model itself, draws all eleven figures, and computes the targets that the handout quotes. To cite it, name this
+  repository and the commit you used: for example, `llorracc/TractableBufferStock` at `c0f541f`.
 
 ## Building and checking
 
