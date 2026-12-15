@@ -53,11 +53,11 @@ The consumer lives in a small open economy, so there is a constant interest fact
 \end{aligned}
 ```
 
-where $\labor$ measures the consumer's labor productivity (“endowment”) and $\tranShkAll$ is a dummy variable indicating the consumer's employment state: Everyone is either employed (state “e”), in which case $\tranShkAll = 1$, or unemployed (state “u”), in which case $\tranShkAll=0$, so that for unemployed individuals labor income is zero.
-
 :::{margin}
 We could allow for unemployment insurance by modifying the values of $\tranShkAll$ associated with the two states. The key conclusions would not change. {cite:t}`BufferStockTheory` works out a related case in its appendix [Positive Minimum Income](https://llorracc.github.io/BufferStockTheory/#sec-apndxpositiveminimumincome): unemployment there is transitory, not permanent, and pays a positive income, so the consumer can borrow, up to the present value of the income that is certain.
 :::
+
+where $\labor$ measures the consumer's labor productivity (“endowment”) and $\tranShkAll$ is a dummy variable indicating the consumer's employment state: Everyone is either employed (state “e”), in which case $\tranShkAll = 1$, or unemployed (state “u”), in which case $\tranShkAll=0$, so that for unemployed individuals labor income is zero.
 
 (sec:TBS-Fred)=
 ### The Unemployed Consumer's Problem
