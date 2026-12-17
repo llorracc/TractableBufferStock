@@ -114,7 +114,7 @@ For a perfect foresight consumer, [`PerfForesightCRRA`](https://www.econ2.jhu.ed
 
 For many purposes (not least, the calibration of the model), it turns out to be useful to alternatively express
 impatience conditions like {eq}`eq:TBS-RIC` in terms of the upper bound of the range of time preference
-factors $\bar{\DiscFac}$ that satisfy the condition; solving {eq}`eq:TBS-RIC` for $\DiscFac$, we designate this
+factors $\Max{\DiscFac}$ that satisfy the condition; solving {eq}`eq:TBS-RIC` for $\DiscFac$, we designate this
 object
 
 ```{math}
@@ -503,7 +503,7 @@ The conditions used in this handout, and what each guarantees, are summarized be
 | Condition | Inequality | Bound on $\DiscFac$ | In rates (approximately) | Guarantees |
 |---|---|---|---|---|
 | RIC | $\RPFac < 1$ | $\DiscFac < \Rfree^{\CRRA-1}$ | $\CRRA^{-1}(\rfree-\discRte) < \rfree$ | $\MPC > 0$: the unemployed consumer's problem has a solution |
-| $\FHWCWGro$ | $\WGroFac < \Rfree$ | | $\WGroRte < \rfree$ | human wealth $\hNrm$ is finite, so the perfect foresight $\bar{\cFunc}$ exists |
+| $\FHWCWGro$ | $\WGroFac < \Rfree$ | | $\WGroRte < \rfree$ | human wealth $\hNrm$ is finite, so the perfect foresight $\cFuncAbove$ exists |
 | $\FHWChFix$ | $\WGroFachFix < \Rfree$ | | $\WGroRtehFix < \rfree$ | the $\dmEqZero$ locus slopes upward |
 | $\GICWGro$ | $\APFac < \WGroFac$ | $\DiscFac < \WGroFac^{\CRRA}/\Rfree$ | $\CRRA^{-1}(\rfree-\discRte) < \WGroRte$ | a perfect foresight consumer's wealth ratio falls |
 | $\GIChFix$ | $\GPFachFix < 1$ | $\DiscFac < \WGroFachFix^{\CRRA}/\Rfree$ | $\CRRA^{-1}(\rfree-\discRte) < \WGroRtehFix$ | with the RIC, a target $\mTrgNrm^{\EmpLbl}$ exists (necessary and sufficient) |
@@ -586,7 +586,7 @@ why).  Also plotted are the 45 degree line along which $\cNrm = \mNrm$
 as well as the function
 
 ```{math}
-\bar{\cFunc}(\mNrm) = (\mNrm-1+\hNrm)\MPC
+\cFuncAbove(\mNrm) = (\mNrm-1+\hNrm)\MPC
 ```
 
 where
@@ -595,10 +595,10 @@ where
 \hNrm = \left(\frac{1}{1-\WGroFac/\Rfree}\right)
 ```
 
-is the level of (normalized) human wealth.  $\bar{\cFunc}(\mNrm)$ is the solution to a perfect foresight problem in which income grows by the factor $\WGroFac$; it is depicted in order to introduce a final fact: As wealth approaches infinity, the solution to the problem with uncertain labor income approaches arbitrarily close to the perfect foresight solution, as the [appendix on the consumption function as wealth grows large](#sec:TBS-PGroGEQRfree) shows.
+is the level of (normalized) human wealth.  $\cFuncAbove(\mNrm)$ is the solution to a perfect foresight problem in which income grows by the factor $\WGroFac$; it is depicted in order to introduce a final fact: As wealth approaches infinity, the solution to the problem with uncertain labor income approaches arbitrarily close to the perfect foresight solution, as the [appendix on the consumption function as wealth grows large](#sec:TBS-PGroGEQRfree) shows.
 
 :::{margin}
-This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree$), because the perfect foresight consumption function is not defined if $\WGroFac \geq \Rfree$. Informally, the proof is as follows. Define $\underline{\cFunc}(\mNrm) \equiv \MPC\mNrm=\cFunc^{\UnempLbl}(\mNrm)$ as the consumption function for the unemployed consumer who will receive no future labor income. Then $\underline{\cFunc}(\mNrm) < \cFunc(\mNrm) \leq \bar{\cFunc}(\mNrm)$, and so $1 < \cFunc(\mNrm)/\underline{\cFunc}(\mNrm)<\bar{\cFunc}(\mNrm)/\underline{\cFunc}(\mNrm)$. In the limit as $\mNrm \uparrow \infty$, however, human wealth accounts for an arbitrarily small proportion $\MPC \hNrm/\MPC (\hNrm+\mNrm-1)$ of consumption, so $\lim_{\mNrm \uparrow \infty} \cFunc^{\EmpLbl}(\mNrm)/\cFunc^{\UnempLbl}(\mNrm) = 1$ so the precautionary motive captured by $\cGap$ vanishes.
+This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree$), because the perfect foresight consumption function is not defined if $\WGroFac \geq \Rfree$. Informally, the proof is as follows. Define $\cFuncBelow(\mNrm) \equiv \MPC\mNrm=\cFunc^{\UnempLbl}(\mNrm)$ as the consumption function for the unemployed consumer who will receive no future labor income. Then $\cFuncBelow(\mNrm) < \cFunc(\mNrm) \leq \cFuncAbove(\mNrm)$, and so $1 < \cFunc(\mNrm)/\cFuncBelow(\mNrm)<\cFuncAbove(\mNrm)/\cFuncBelow(\mNrm)$. In the limit as $\mNrm \uparrow \infty$, however, human wealth accounts for an arbitrarily small proportion $\MPC \hNrm/\MPC (\hNrm+\mNrm-1)$ of consumption, so $\lim_{\mNrm \uparrow \infty} \cFunc^{\EmpLbl}(\mNrm)/\cFunc^{\UnempLbl}(\mNrm) = 1$ so the precautionary motive captured by $\cGap$ vanishes.
 :::
 
 ```{figure} Figures/TractableBufferStockcFunc.png
@@ -607,7 +607,7 @@ This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree
 
 The Consumption Function
 
-Note: The consumption function lies below the 45 degree line and below the perfect foresight consumption function $\bar{\cFunc}$, which it approaches as $\mNrmE$ grows. [[live version]](#TBS-FigureNotebook)
+Note: The consumption function lies below the 45 degree line and below the perfect foresight consumption function $\cFuncAbove$, which it approaches as $\mNrmE$ grows. [[live version]](#TBS-FigureNotebook)
 ```
 
 Note that $\cFunc(\mNrm)$ is *concave*. That is, the marginal propensity to
