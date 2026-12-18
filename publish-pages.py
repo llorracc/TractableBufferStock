@@ -198,9 +198,18 @@ def parse(parser, path):
     return parser
 
 
+# Headings renamed since the old site was frozen in docs/: the old page's words (make4ht leaves out a heading's math),
+# then the words the new heading has instead. Each is the same heading in the same place, so its anchors go to it.
+RENAMED_HEADINGS = {
+    # Chris, 2026-12-17 19:21:19 EST: "use the shorter cut: Consumption Growth Is Downward Sloping" (one line)
+    "Consumption Growth for a Consumer Who Stays Employed Is Downward Sloping in": "Consumption Growth Is Downward Sloping in",
+}
+
+
 def pair_headings(old, new):
     """The new page's id for each of the old page's headings: the two pages have the same headings in the same order,
-    but for the old page's last, "References", which goes to MyST's bibliography. Stops if they don't pair up."""
+    but for the old page's last, "References", which goes to MyST's bibliography. Stops if they don't pair up. A
+    heading renamed since (RENAMED_HEADINGS) is compared by its new words."""
     olds = list(old.headings)
     tail = []
     if len(olds) == len(new.headings) + 1 and olds[-1].strip() == "References" and "references" in new.ids:
@@ -209,7 +218,7 @@ def pair_headings(old, new):
         sys.exit(f"publish-pages: docs/{old.name} has {len(old.headings)} headings, its MyST page "
                  f"{len(new.headings)}, so its anchors can't be forwarded")
     for o, (nid, ntext) in zip(olds, new.headings):
-        if not words(o) <= words(" ".join(ntext)):
+        if not words(RENAMED_HEADINGS.get(" ".join(o.split()), o)) <= words(" ".join(ntext)):
             sys.exit(f"publish-pages: docs/{old.name}'s heading {o.strip()!r} doesn't match its MyST page's "
                      f"{' '.join(' '.join(ntext).split())!r}, so its anchors can't be forwarded")
     return [nid for nid, _ in new.headings] + tail
