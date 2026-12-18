@@ -1,5 +1,5 @@
 ---
-title: A Macroeconomic Interpretation of the Tractable Buffer Stock Model
+title: Buffer Stock Saving in a Small Open Economy
 numbering:
   headings: true
 math:

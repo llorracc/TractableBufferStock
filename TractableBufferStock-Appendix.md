@@ -1,5 +1,5 @@
 ---
-title: 'Appendix: A Tractable Model of Buffer Stock Saving'
+title: 'Appendix: Tractable Buffer Stock Saving'
 numbering:
   headings: true
 math:
