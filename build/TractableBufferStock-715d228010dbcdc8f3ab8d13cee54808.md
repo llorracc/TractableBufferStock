@@ -1,5 +1,5 @@
 ---
-title: A Macroeconomic Interpretation of the Tractable Buffer Stock Model
+title: Buffer Stock Saving in a Small Open Economy
 numbering:
   headings: true
 math:
@@ -57,21 +57,21 @@ despite a shrinking number of surviving members of the generation,
 production *per active capita* must grow by $\WGroFac/\erate$, as the handout's [growth of individual labor productivity](#eq:TBS-meanPreserve) provides.
 
 Consider the economy in some period 0 in which the size of the newborn population
-and the wage rate have been normalized to $\PopnLvl_{0,0} = \Wage_{0} = 1$, and index each generation by its age $\age$, the number of periods since its birth. If the economy was created $\bar{\age}$ periods before period 0, so that its oldest generation has age $\bar{\age}$, the ratio of the total population to the population
+and the wage rate have been normalized to $\PopnLvl_{0,0} = \Wage_{0} = 1$, and index each generation by its age $\age$, the number of periods since its birth. If the economy was created $\Max{\age}$ periods before period 0, so that its oldest generation has age $\Max{\age}$, the ratio of the total population to the population
 of newborns will be
 
 ```{math}
-1 + (\erate/\PopnGroFac)+ (\erate/\PopnGroFac)^{2}+ ... +(\erate/\PopnGroFac)^{\bar{\age}} = \left(\frac{1-(\erate/\PopnGroFac)^{\bar{\age}+1}}{1-(\erate/\PopnGroFac)}\right)
+1 + (\erate/\PopnGroFac)+ (\erate/\PopnGroFac)^{2}+ ... +(\erate/\PopnGroFac)^{\Max{\age}} = \left(\frac{1-(\erate/\PopnGroFac)^{\Max{\age}+1}}{1-(\erate/\PopnGroFac)}\right)
 ```
 
-whose limit as $\bar{\age} \rightarrow \infty$ is a finite number so long as $\erate/\PopnGroFac < 1$.  We assume that the population grows, $\PopnGroFac > 1$; since $\erate < 1$, that ensures both this and, below, a finite total labor income.
+whose limit as $\Max{\age} \rightarrow \infty$ is a finite number so long as $\erate/\PopnGroFac < 1$.  We assume that the population grows, $\PopnGroFac > 1$; since $\erate < 1$, that ensures both this and, below, a finite total labor income.
 
 Relative to the labor income of period 0's newborn cohort ($\PopnLvl_{0,0} \Wage_{0} = 1$),
 the total labor income in period 0 of the generation born in period $-1$ is $\PopnGroFac^{-1}$; the sum of the incomes of all of the two-period-old individuals is $\PopnGroFac^{-2}$, and so on; total labor income for all generations in the economy in period 0 is
 
 ```{math}
 :label: eq:TBS-LabIncTot
-1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\bar{\age}} = \left(\frac{1-(\PopnGroFac^{-1})^{\bar{\age}+1}}{1-\PopnGroFac^{-1}}\right)
+1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\Max{\age}} = \left(\frac{1-(\PopnGroFac^{-1})^{\Max{\age}+1}}{1-\PopnGroFac^{-1}}\right)
 ,
 ```
 

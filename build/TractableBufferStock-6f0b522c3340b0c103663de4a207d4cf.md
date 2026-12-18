@@ -53,11 +53,11 @@ The consumer lives in a small open economy, so there is a constant interest fact
 \end{aligned}
 ```
 
-where $\labor$ measures the consumer's labor productivity (“endowment”) and $\tranShkAll$ is a dummy variable indicating the consumer's employment state: Everyone is either employed (state “e”), in which case $\tranShkAll = 1$, or unemployed (state “u”), in which case $\tranShkAll=0$, so that for unemployed individuals labor income is zero.
-
 :::{margin}
-We could allow for unemployment insurance by modifying the values of $\tranShkAll$ associated with the two states. The key conclusions would not change.
+We could allow for unemployment insurance by modifying the values of $\tranShkAll$ associated with the two states. The key conclusions would not change. {cite:t}`BufferStockTheory` works out a related case in its appendix [Positive Minimum Income](https://llorracc.github.io/BufferStockTheory/#sec-apndxpositiveminimumincome): unemployment there is transitory, not permanent, and pays a positive income, so the consumer can borrow, up to the present value of the income that is certain.
 :::
+
+where $\labor$ measures the consumer's labor productivity (“endowment”) and $\tranShkAll$ is a dummy variable indicating the consumer's employment state: Everyone is either employed (state “e”), in which case $\tranShkAll = 1$, or unemployed (state “u”), in which case $\tranShkAll=0$, so that for unemployed individuals labor income is zero.
 
 (sec:TBS-Fred)=
 ### The Unemployed Consumer's Problem
@@ -76,7 +76,7 @@ The solution to the unemployed consumer's optimization problem
 is
 
 :::{margin}
-See [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) for a derivation, noting that human wealth is zero for the unemployed consumer.
+See [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) for a derivation, noting that human wealth is zero for the unemployed consumer.
 :::
 
 ```{math}
@@ -91,7 +91,7 @@ with uncertainty {cite:p}`carroll&kimball:concavity`; and $\RPFac$ is
 what {cite:t}`BufferStockTheory` calls the “return patience factor.”
 
 :::{margin}
-The Old English letter $\APFac = (\Rfree \DiscFac)^{1/\CRRA}$, which looks like a combination of $\Rfree, \DiscFac,$ and $\CRRA$, designates the “absolute patience factor,” which determines whether consumption rises ($\APFac > 1$), stays the same ($\APFac = 1$), or falls ($\APFac < 1$) in the perfect foresight problem (see [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA)). Terms like this are defined in {cite:t}`BufferStockTheory`, which we henceforth do not cite each time a new term is introduced; see it for further definition and discussion.
+The Old English letter $\APFac = (\Rfree \DiscFac)^{1/\CRRA}$, which looks like a combination of $\Rfree, \DiscFac,$ and $\CRRA$, designates the “absolute patience factor,” which determines whether consumption rises ($\APFac > 1$), stays the same ($\APFac = 1$), or falls ($\APFac < 1$) in the perfect foresight problem (see [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/)). Terms like this are defined in {cite:t}`BufferStockTheory`, which we henceforth do not cite each time a new term is introduced; see it for further definition and discussion.
 :::
 
 We now impose the “return impatience condition” (RIC),
@@ -109,12 +109,12 @@ interpretation is that the condition guarantees that the present discounted valu
 :::{margin}
 “Pathologically patient” consumers who do not satisfy this condition can be thought of as people who would hoard any incremental resources in order to enable even more extra spending in the distant future.
 
-For a perfect foresight consumer, [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that consumption grows by the factor $\APFac = (\Rfree\DiscFac)^{1/\CRRA}$, so if we do not impose the RIC, consumption would “want” to grow by a factor greater than the factor $\Rfree$ by which it is being discounted.
+For a perfect foresight consumer, [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) shows that consumption grows by the factor $\APFac = (\Rfree\DiscFac)^{1/\CRRA}$, so if we do not impose the RIC, consumption would “want” to grow by a factor greater than the factor $\Rfree$ by which it is being discounted.
 :::
 
 For many purposes (not least, the calibration of the model), it turns out to be useful to alternatively express
 impatience conditions like {eq}`eq:TBS-RIC` in terms of the upper bound of the range of time preference
-factors $\bar{\DiscFac}$ that satisfy the condition; solving {eq}`eq:TBS-RIC` for $\DiscFac$, we designate this
+factors $\Max{\DiscFac}$ that satisfy the condition; solving {eq}`eq:TBS-RIC` for $\DiscFac$, we designate this
 object
 
 ```{math}
@@ -199,7 +199,7 @@ In a model with more realistic shocks – like a lognormal distribution of perma
 
 #### First Order Optimality Condition
 
-The same solution methods used in [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) can
+The same solution methods used in [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) can
 be applied here too (take the first order condition with respect to $\cLvl$, use
 the [`Envelope`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/Envelope) theorem); the only difference is the need to keep the expectations operator
 in place.  Using $\bullet$ as a placeholder for “e” or “u,” the
@@ -235,7 +235,7 @@ It will be useful now to define a “growth patience factor” (terminology just
 \GPFachFix = \left(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\WGroFachFix}\right),
 ```
 
-which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect foresight version of the model with permanent income growth factor $\WGroFachFix$ (again see [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA)).  Using this, {eq}`eq:TBS-Explicit` can be written as
+which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect foresight version of the model with permanent income growth factor $\WGroFachFix$ (again see [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/)).  Using this, {eq}`eq:TBS-Explicit` can be written as
 
 ```{math}
 :label: eq:TBS-BeforePFStep
@@ -368,7 +368,7 @@ In the limit as $\urate$ approaches zero, {eq}`eq:TBS-GICExistsSoln` reduces to 
 ,
 ```
 
-which, as in [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA),  we call a “growth impatience condition” (GIC) by analogy to the “return impatience condition” {eq}`eq:TBS-RIC` imposed earlier.  [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that the limit of {eq}`eq:TBS-GICExistsSoln` as $\urate \downarrow 0$, $\WGroFac > \APFac$, ensures that a consumer facing no uncertainty is sufficiently impatient that their wealth-to-permanent-income ratio will fall over time.
+which, as in [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/),  we call a “growth impatience condition” (GIC) by analogy to the “return impatience condition” {eq}`eq:TBS-RIC` imposed earlier.  [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) shows that the limit of {eq}`eq:TBS-GICExistsSoln` as $\urate \downarrow 0$, $\WGroFac > \APFac$, ensures that a consumer facing no uncertainty is sufficiently impatient that their wealth-to-permanent-income ratio will fall over time.
 We label the weaker condition {eq}`eq:TBS-GICExistsSoln` the “GIC-TBS” (the version of the GIC required for the $\dcEqZero$ locus to exist and slope upward in the Tractable Buffer Stock model).  It will always hold if the plain-vanilla $\GICWGro$ holds because $\urate \geq 0$.  A target level of wealth requires more: the $\GIChFix$, $\GPFachFix < 1$, which is stronger than the GIC-TBS but weaker than the $\GICWGro$, because $\WGroFachFix \geq \WGroFac$.  Thus, a consumer who, in the absence of uncertainty, would satisfy both the RIC and the $\GICWGro$, will have a positive finite target level of wealth when uncertainty is introduced.
 
 :::{margin}
@@ -482,7 +482,7 @@ algebra can be solved explicitly.
 #### Finite Human Wealth and the Existence of a Target
 
 Interestingly, the limit of the buffer stock model as $\urate \downarrow 0$ is *not* the perfect foresight solution obtained when $\urate$ is exactly equal to zero.
-[`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that in the perfect foresight context, it is necessary to impose the Finite Human Wealth Condition $\Rfree > \WGroFac$ (henceforth, $\FHWCWGro$) to obtain a sensible solution.  But if the $\FHWCWGro$ holds, the $\GICWGro$ is strictly stronger than the RIC, because the combination $\APFac/\WGroFac < 1$ and $\Rfree > \WGroFac$ obviously implies $\APFac/\Rfree < 1$.  If we substitute $\WGroFachFix$ for $\WGroFac$, we can define the corresponding version of the condition in the case where growth is $\WGroFachFix$: the $\FHWChFix$.
+[`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) shows that in the perfect foresight context, it is necessary to impose the Finite Human Wealth Condition $\Rfree > \WGroFac$ (henceforth, $\FHWCWGro$) to obtain a sensible solution.  But if the $\FHWCWGro$ holds, the $\GICWGro$ is strictly stronger than the RIC, because the combination $\APFac/\WGroFac < 1$ and $\Rfree > \WGroFac$ obviously implies $\APFac/\Rfree < 1$.  If we substitute $\WGroFachFix$ for $\WGroFac$, we can define the corresponding version of the condition in the case where growth is $\WGroFachFix$: the $\FHWChFix$.
 
 :::{margin}
 The [appendix to perfect foresight CRRA](https://llorracc.github.io/PerfForesightCRRA/PerfForesightCRRA-Appendix.pdf) shows that if the $\FHWCWGro$ fails, the limit of the perfect foresight model is $\cFunc(\mNrm)=\infty~\forall~\mNrm$, which is not a useful or plausible solution.
@@ -503,7 +503,7 @@ The conditions used in this handout, and what each guarantees, are summarized be
 | Condition | Inequality | Bound on $\DiscFac$ | In rates (approximately) | Guarantees |
 |---|---|---|---|---|
 | RIC | $\RPFac < 1$ | $\DiscFac < \Rfree^{\CRRA-1}$ | $\CRRA^{-1}(\rfree-\discRte) < \rfree$ | $\MPC > 0$: the unemployed consumer's problem has a solution |
-| $\FHWCWGro$ | $\WGroFac < \Rfree$ | | $\WGroRte < \rfree$ | human wealth $\hNrm$ is finite, so the perfect foresight $\bar{\cFunc}$ exists |
+| $\FHWCWGro$ | $\WGroFac < \Rfree$ | | $\WGroRte < \rfree$ | human wealth $\hNrm$ is finite, so the perfect foresight $\cFuncAbove$ exists |
 | $\FHWChFix$ | $\WGroFachFix < \Rfree$ | | $\WGroRtehFix < \rfree$ | the $\dmEqZero$ locus slopes upward |
 | $\GICWGro$ | $\APFac < \WGroFac$ | $\DiscFac < \WGroFac^{\CRRA}/\Rfree$ | $\CRRA^{-1}(\rfree-\discRte) < \WGroRte$ | a perfect foresight consumer's wealth ratio falls |
 | $\GIChFix$ | $\GPFachFix < 1$ | $\DiscFac < \WGroFachFix^{\CRRA}/\Rfree$ | $\CRRA^{-1}(\rfree-\discRte) < \WGroRtehFix$ | with the RIC, a target $\mTrgNrm^{\EmpLbl}$ exists (necessary and sufficient) |
@@ -586,7 +586,7 @@ why).  Also plotted are the 45 degree line along which $\cNrm = \mNrm$
 as well as the function
 
 ```{math}
-\bar{\cFunc}(\mNrm) = (\mNrm-1+\hNrm)\MPC
+\cFuncAbove(\mNrm) = (\mNrm-1+\hNrm)\MPC
 ```
 
 where
@@ -595,10 +595,10 @@ where
 \hNrm = \left(\frac{1}{1-\WGroFac/\Rfree}\right)
 ```
 
-is the level of (normalized) human wealth.  $\bar{\cFunc}(\mNrm)$ is the solution to a perfect foresight problem in which income grows by the factor $\WGroFac$; it is depicted in order to introduce a final fact: As wealth approaches infinity, the solution to the problem with uncertain labor income approaches arbitrarily close to the perfect foresight solution, as the [appendix on the consumption function as wealth grows large](#sec:TBS-PGroGEQRfree) shows.
+is the level of (normalized) human wealth.  $\cFuncAbove(\mNrm)$ is the solution to a perfect foresight problem in which income grows by the factor $\WGroFac$; it is depicted in order to introduce a final fact: As wealth approaches infinity, the solution to the problem with uncertain labor income approaches arbitrarily close to the perfect foresight solution, as the [appendix on the consumption function as wealth grows large](#sec:TBS-PGroGEQRfree) shows.
 
 :::{margin}
-This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree$), because the perfect foresight consumption function is not defined if $\WGroFac \geq \Rfree$. Informally, the proof is as follows. Define $\underline{\cFunc}(\mNrm) \equiv \MPC\mNrm=\cFunc^{\UnempLbl}(\mNrm)$ as the consumption function for the unemployed consumer who will receive no future labor income. Then $\underline{\cFunc}(\mNrm) < \cFunc(\mNrm) \leq \bar{\cFunc}(\mNrm)$, and so $1 < \cFunc(\mNrm)/\underline{\cFunc}(\mNrm)<\bar{\cFunc}(\mNrm)/\underline{\cFunc}(\mNrm)$. In the limit as $\mNrm \uparrow \infty$, however, human wealth accounts for an arbitrarily small proportion $\MPC \hNrm/\MPC (\hNrm+\mNrm-1)$ of consumption, so $\lim_{\mNrm \uparrow \infty} \cFunc^{\EmpLbl}(\mNrm)/\cFunc^{\UnempLbl}(\mNrm) = 1$ so the precautionary motive captured by $\cGap$ vanishes.
+This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree$), because the perfect foresight consumption function is not defined if $\WGroFac \geq \Rfree$. Informally, the proof is as follows. Define $\cFuncBelow(\mNrm) \equiv \MPC\mNrm=\cFunc^{\UnempLbl}(\mNrm)$ as the consumption function for the unemployed consumer who will receive no future labor income. Then $\cFuncBelow(\mNrm) < \cFunc(\mNrm) \leq \cFuncAbove(\mNrm)$, and so $1 < \cFunc(\mNrm)/\cFuncBelow(\mNrm)<\cFuncAbove(\mNrm)/\cFuncBelow(\mNrm)$. In the limit as $\mNrm \uparrow \infty$, however, human wealth accounts for an arbitrarily small proportion $\MPC \hNrm/\MPC (\hNrm+\mNrm-1)$ of consumption, so $\lim_{\mNrm \uparrow \infty} \cFunc^{\EmpLbl}(\mNrm)/\cFunc^{\UnempLbl}(\mNrm) = 1$ so the precautionary motive captured by $\cGap$ vanishes.
 :::
 
 ```{figure} Figures/TractableBufferStockcFunc.png
@@ -607,7 +607,7 @@ This limiting result requires that we impose the $\FHWCWGro$ ($\WGroFac < \Rfree
 
 The Consumption Function
 
-Note: The consumption function lies below the 45 degree line and below the perfect foresight consumption function $\bar{\cFunc}$, which it approaches as $\mNrmE$ grows. [[live version]](#TBS-FigureNotebook)
+Note: The consumption function lies below the 45 degree line and below the perfect foresight consumption function $\cFuncAbove$, which it approaches as $\mNrmE$ grows. [[live version]](#TBS-FigureNotebook)
 ```
 
 Note that $\cFunc(\mNrm)$ is *concave*. That is, the marginal propensity to
@@ -635,7 +635,7 @@ in case of disaster (unemployment).
 This is an implication not just of the CRRA utility function used here but of the general class of continuously differentiable utility functions that satisfy the usual *Inada condition* $\uFunc^{\prime}(0) = \infty$.
 :::
 
-#### Consumption Growth for a Consumer Who Stays Employed Is Downward Sloping in $\mNrmE$
+#### Consumption Growth Is Downward Sloping in $\mNrmE$
 
 {numref}`fig:TBS-GrowthA` (“the growth diagram”) illustrates some of the same points in a different
 way.  It depicts the growth rate of consumption as a function of $\mNrmE_{t}$.
@@ -910,7 +910,7 @@ Note: The MPC drops when $\discRte$ falls and keeps falling as wealth accumulate
 
 ## A Macroeconomic Interpretation
 
-Loosely following {cite:t}`cjSOE`, the model can be read as a small open economy of overlapping generations, in which newly unemployed households leave the country and each generation is larger than the one before by the factor $\PopnGroFac$.  If a wage tax finances a “stake” that gives each newborn the target ratio of bank balances, every employed household in the steady state is at the same ratios, so a representative employed consumer describes the economy.  After a rise in patience, aggregate consumption then responds much as the individual's does ({numref}`fig:TBS-SOEStakescPathAfterThetaDropPlot`), apart from a small effect of the higher tax that finances the larger stakes.  Without stakes, aggregate consumption has to be simulated.  [A Macroeconomic Interpretation of the Tractable Buffer Stock Model](TractableBufferStock-Macro.md) works out both cases.
+Loosely following {cite:t}`cjSOE`, the model can be read as a small open economy of overlapping generations, in which newly unemployed households leave the country and each generation is larger than the one before by the factor $\PopnGroFac$.  If a wage tax finances a “stake” that gives each newborn the target ratio of bank balances, every employed household in the steady state is at the same ratios, so a representative employed consumer describes the economy.  After a rise in patience, aggregate consumption then responds much as the individual's does ({numref}`fig:TBS-SOEStakescPathAfterThetaDropPlot`), apart from a small effect of the higher tax that finances the larger stakes.  Without stakes, aggregate consumption has to be simulated.  [Buffer Stock Saving in a Small Open Economy](TractableBufferStock-Macro.md) works out both cases.
 
 ```{figure} Figures/SOEStakescPathAfterThetaDropPlot.png
 :label: fig:TBS-SOEStakescPathAfterThetaDropPlot

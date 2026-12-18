@@ -1,5 +1,5 @@
 ---
-title: 'Appendix: A Tractable Model of Buffer Stock Saving'
+title: 'Appendix: Tractable Buffer Stock Saving'
 numbering:
   headings: true
 math:
@@ -21,7 +21,7 @@ This is the appendix to the handout [A Tractable Model of Buffer Stock Saving](T
 (sec:TBS-CGroApprox)=
 ## Approximate Formula for Consumption Growth
 
-Using the second-order and then the first-order Taylor approximations from [`MathFacts`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/MathFacts/MathFactsList/), [`[TaylorTwo]`](https://www.econ2.jhu.edu/people/ccarroll/public/LectureNotes/MathFacts/MathFactsList#TaylorTwo) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon + (1/2)\zeta(\zeta-1) \epsilon^{2}$ and [`[TaylorOne]`](https://www.econ2.jhu.edu/people/ccarroll/public/LectureNotes/MathFacts/MathFactsList#TaylorOne) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon$, and the handout's prudence term $\prudEx = (\CRRA-1)/2$, the expression in braces
+Using the second-order and then the first-order Taylor approximations from [`MathFacts`](https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/), [`[TaylorTwo]`](https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/#fact-taylortwo) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon + (1/2)\zeta(\zeta-1) \epsilon^{2}$ and [`[TaylorOne]`](https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/#fact-taylorone) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon$, and the handout's prudence term $\prudEx = (\CRRA-1)/2$, the expression in braces
 in the handout's [normalized Euler equation](#eq:TBS-BeforePFStep) can be rewritten
 
 ```{math}
@@ -587,14 +587,14 @@ whose left-hand side is $-\natural^{\UnempLbl} < 0$ at $\MPCE = 0$ and $1$ at $\
 \MPCE = \left(\frac{\natural^{\EmpLbl}-1-\natural^{\UnempLbl}+\sqrt{(1+\natural^{\UnempLbl}-\natural^{\EmpLbl})^{2}+4\natural^{\EmpLbl}\natural^{\UnempLbl}}}{2\natural^{\EmpLbl}}\right) .
 ```
 
-The limiting MPC as consumption approaches zero, $\bar{\MPC}^{\EmpLbl},$ will also be useful.  As ${\cNrm}^{\EmpLbl}_{t}$ approaches zero, the term for the employed state in $\natural_{t+1}$ vanishes, because consumption next period if still employed stays above zero ($\mNrmE_{t+1}$ exceeds 1); and ${\cNrm}^{\EmpLbl}_{t}/\mNrmE_{t}$ approaches $\bar{\MPC}^{\EmpLbl}$, so $\aNrmE_{t}/{\cNrm}^{\EmpLbl}_{t}$ approaches $(1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl}$.  Since $\cNrmU_{t+1} = \MPC\RNrmByG\aNrmE_{t}$,
+The limiting MPC as consumption approaches zero, $\MPCmax^{\EmpLbl},$ will also be useful.  As ${\cNrm}^{\EmpLbl}_{t}$ approaches zero, the term for the employed state in $\natural_{t+1}$ vanishes, because consumption next period if still employed stays above zero ($\mNrmE_{t+1}$ exceeds 1); and ${\cNrm}^{\EmpLbl}_{t}/\mNrmE_{t}$ approaches $\MPCmax^{\EmpLbl}$, so $\aNrmE_{t}/{\cNrm}^{\EmpLbl}_{t}$ approaches $(1-\MPCmax^{\EmpLbl})/\MPCmax^{\EmpLbl}$.  Since $\cNrmU_{t+1} = \MPC\RNrmByG\aNrmE_{t}$,
 
 ```{math}
 \begin{aligned}
 & \lim_{{\cNrm}^{\EmpLbl}_{t} \rightarrow 0} \overbrace{ \DiscFacAlt \RNrmByG \left(\erate ({\cNrm}^{\EmpLbl}_{t+1}/{\cNrm}^{\EmpLbl}_{t})^{-\CRRA-1}\MPCE_{t+1} + \urate (\cNrmU_{t+1}/{\cNrm}^{\EmpLbl}_{t})^{-\CRRA-1}\MPC\right)}^{\natural_{t+1}}
 \\ & \quad = \lim_{{\cNrm}^{\EmpLbl}_{t} \rightarrow 0} \DiscFacAlt \RNrmByG \urate (\cNrmU_{t+1}/{\cNrm}^{\EmpLbl}_{t})^{-\CRRA-1}\MPC
 \\ & \quad = \lim_{{\cNrm}^{\EmpLbl}_{t} \rightarrow 0} \DiscFacAlt \RNrmByG \urate \left(\MPC \RNrmByG \aNrmE_{t}/{\cNrm}^{\EmpLbl}_{t}\right)^{-\CRRA-1}\MPC
-\\ & \quad = \DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl}))^{-\CRRA-1}\MPC
+\\ & \quad = \DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\MPCmax^{\EmpLbl})/\MPCmax^{\EmpLbl}))^{-\CRRA-1}\MPC
 \end{aligned}
 ```
 
@@ -602,17 +602,17 @@ so that from {eq}`eq:TBS-naturalMPC` we have
 
 ```{math}
 :label: eq:TBS-MPCat0
-\bar{\MPC}^{\EmpLbl} \equiv \lim_{\mNrm_{t} \rightarrow 0} \MPCFunc^{\EmpLbl}(\mNrm_{t}) = \left(\frac{
-\DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl}))^{-\CRRA-1}\MPC
+\MPCmax^{\EmpLbl} \equiv \lim_{\mNrm_{t} \rightarrow 0} \MPCFunc^{\EmpLbl}(\mNrm_{t}) = \left(\frac{
+\DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\MPCmax^{\EmpLbl})/\MPCmax^{\EmpLbl}))^{-\CRRA-1}\MPC
 }{1+
-\DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl}))^{-\CRRA-1}\MPC
+\DiscFacAlt \RNrmByG \urate (\MPC \RNrmByG ((1-\MPCmax^{\EmpLbl})/\MPCmax^{\EmpLbl}))^{-\CRRA-1}\MPC
 }\right)
 ```
 
-which implicitly defines $\bar{\MPC}^{\EmpLbl}$.  It can also be solved explicitly: {eq}`eq:TBS-MPCat0` says that $\bar{\MPC}^{\EmpLbl}/(1-\bar{\MPC}^{\EmpLbl}) = \DiscFacAlt \RNrmByG \urate \MPC (\MPC \RNrmByG (1-\bar{\MPC}^{\EmpLbl})/\bar{\MPC}^{\EmpLbl})^{-\CRRA-1}$, whose solution is $\bar{\MPC}^{\EmpLbl}/(1-\bar{\MPC}^{\EmpLbl}) = \MPC \RNrmByG (\DiscFacAlt \urate)^{-1/\CRRA}$.  Since $\DiscFacAlt = \Rfree \DiscFac \WGroFachFix^{-\CRRA}$ and $(\Rfree\DiscFac)^{1/\CRRA}/\Rfree = \RPFac$, this gives
+which implicitly defines $\MPCmax^{\EmpLbl}$.  It can also be solved explicitly: {eq}`eq:TBS-MPCat0` says that $\MPCmax^{\EmpLbl}/(1-\MPCmax^{\EmpLbl}) = \DiscFacAlt \RNrmByG \urate \MPC (\MPC \RNrmByG (1-\MPCmax^{\EmpLbl})/\MPCmax^{\EmpLbl})^{-\CRRA-1}$, whose solution is $\MPCmax^{\EmpLbl}/(1-\MPCmax^{\EmpLbl}) = \MPC \RNrmByG (\DiscFacAlt \urate)^{-1/\CRRA}$.  Since $\DiscFacAlt = \Rfree \DiscFac \WGroFachFix^{-\CRRA}$ and $(\Rfree\DiscFac)^{1/\CRRA}/\Rfree = \RPFac$, this gives
 
 ```{math}
-\bar{\MPC}^{\EmpLbl} = \left(\frac{\MPC}{\MPC+\RPFac\urate^{1/\CRRA}}\right) ,
+\MPCmax^{\EmpLbl} = \left(\frac{\MPC}{\MPC+\RPFac\urate^{1/\CRRA}}\right) ,
 ```
 
 which approaches 1 as $\urate \downarrow 0$ and, since $\RPFac = 1-\MPC$, approaches $\MPC$ as $\urate \uparrow 1$.
@@ -733,10 +733,10 @@ with the first iteration point generated by numerical integration from
 (sec:TBS-PGroGEQRfree)=
 ## The Consumption Function as Wealth Grows Large
 
-The handout asserts that, as wealth grows, the employed consumer's consumption function approaches the perfect foresight function $\bar{\cFunc}(\mNrm) = \MPC(\mNrm-1+\hNrm)$:
+The handout asserts that, as wealth grows, the employed consumer's consumption function approaches the perfect foresight function $\cFuncAbove(\mNrm) = \MPC(\mNrm-1+\hNrm)$:
 
 ```{math}
-\lim_{\mNrm \uparrow \infty} \bar{\cFunc}(\mNrm) - \cFunc(\mNrm) = 0 .
+\lim_{\mNrm \uparrow \infty} \cFuncAbove(\mNrm) - \cFunc(\mNrm) = 0 .
 ```
 
 This holds whenever human wealth is finite, that is, under the $\FHWCWGro$ ($\WGroFac < \Rfree$); the stronger $\FHWChFix$ is not needed.  To see why, write $\cFunc(\mNrm) = \MPC(\mNrm+x)$.  For large $\mNrm$, the handout's [normalized Euler equation](#eq:TBS-BeforePFStep) and [normalized budget constraint](#eq:TBS-metp1) give, to first order in $1/\mNrm$,
@@ -745,6 +745,6 @@ This holds whenever human wealth is finite, that is, under the $\FHWCWGro$ ($\WG
 x_{t} = (\WGroFac/\Rfree)(1+x_{t+1}) ,
 ```
 
-in which the unemployment risk has dropped out, because $(1-\urate)\RNrmByG^{-1} = \WGroFac/\Rfree$.  As wealth grows, $x$ therefore approaches the fixed point $(\WGroFac/\Rfree)/(1-\WGroFac/\Rfree) = \hNrm-1$ when $\WGroFac < \Rfree$, and $\cFunc(\mNrm)$ approaches $\bar{\cFunc}(\mNrm)$: the proportion of consumption financed out of (uncertain) labor income approaches zero, and the precautionary effect, which is proportional to the square of that proportion, vanishes.  $\WGroFachFix$ sets only the speed of convergence.  Since $\mNrm_{t+1} \approx \GPFachFix\mNrm_{t}$ at large $\mNrm$, $\bar{\cFunc}(\mNrm)-\cFunc(\mNrm)$ falls like $\mNrm$ raised to the power $-\min\{1, \log(\Rfree/\WGroFac)/\log(\WGroFachFix/\APFac)\}$ when the $\GIChFix$ holds, and like $1/\mNrm$ when it fails, as numerical solutions confirm; when $\WGroFac < \Rfree \leq \WGroFachFix$ that power can be close to zero, and the convergence very slow.
+in which the unemployment risk has dropped out, because $(1-\urate)\RNrmByG^{-1} = \WGroFac/\Rfree$.  As wealth grows, $x$ therefore approaches the fixed point $(\WGroFac/\Rfree)/(1-\WGroFac/\Rfree) = \hNrm-1$ when $\WGroFac < \Rfree$, and $\cFunc(\mNrm)$ approaches $\cFuncAbove(\mNrm)$: the proportion of consumption financed out of (uncertain) labor income approaches zero, and the precautionary effect, which is proportional to the square of that proportion, vanishes.  $\WGroFachFix$ sets only the speed of convergence.  Since $\mNrm_{t+1} \approx \GPFachFix\mNrm_{t}$ at large $\mNrm$, $\cFuncAbove(\mNrm)-\cFunc(\mNrm)$ falls like $\mNrm$ raised to the power $-\min\{1, \log(\Rfree/\WGroFac)/\log(\WGroFachFix/\APFac)\}$ when the $\GIChFix$ holds, and like $1/\mNrm$ when it fails, as numerical solutions confirm; when $\WGroFac < \Rfree \leq \WGroFachFix$ that power can be close to zero, and the convergence very slow.
 
-When $\WGroFac \geq \Rfree$, human wealth is infinite and $\bar{\cFunc}$ is not defined.  The consumption function then approaches the unemployed consumer's $\MPC\mNrm$ only in ratio: $\cFunc(\mNrm)/(\MPC\mNrm) \rightarrow 1$, but $\cFunc(\mNrm)-\MPC\mNrm$ grows without bound, like $\mNrm$ raised to the power $\log(\WGroFac/\Rfree)/\log(\WGroFachFix/\APFac)$ (like $\log \mNrm$ when $\WGroFac = \Rfree$).  The solution of the perfect foresight problem with liquidity constraints, which {cite:t}`parkLiqConstrContinuous` treats in continuous time, shares that limit in ratio, but differs from $\cFunc(\mNrm)$ by an amount that also grows without bound.
+When $\WGroFac \geq \Rfree$, human wealth is infinite and $\cFuncAbove$ is not defined.  The consumption function then approaches the unemployed consumer's $\MPC\mNrm$ only in ratio: $\cFunc(\mNrm)/(\MPC\mNrm) \rightarrow 1$, but $\cFunc(\mNrm)-\MPC\mNrm$ grows without bound, like $\mNrm$ raised to the power $\log(\WGroFac/\Rfree)/\log(\WGroFachFix/\APFac)$ (like $\log \mNrm$ when $\WGroFac = \Rfree$).  The solution of the perfect foresight problem with liquidity constraints, which {cite:t}`parkLiqConstrContinuous` treats in continuous time, shares that limit in ratio, but differs from $\cFunc(\mNrm)$ by an amount that also grows without bound.
