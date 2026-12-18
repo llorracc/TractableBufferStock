@@ -21,7 +21,7 @@ This is the appendix to the handout [A Tractable Model of Buffer Stock Saving](T
 (sec:TBS-CGroApprox)=
 ## Approximate Formula for Consumption Growth
 
-Using the second-order and then the first-order Taylor approximations from [`MathFacts`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/MathFacts/MathFactsList/), [`[TaylorTwo]`](https://www.econ2.jhu.edu/people/ccarroll/public/LectureNotes/MathFacts/MathFactsList#TaylorTwo) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon + (1/2)\zeta(\zeta-1) \epsilon^{2}$ and [`[TaylorOne]`](https://www.econ2.jhu.edu/people/ccarroll/public/LectureNotes/MathFacts/MathFactsList#TaylorOne) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon$, and the handout's prudence term $\prudEx = (\CRRA-1)/2$, the expression in braces
+Using the second-order and then the first-order Taylor approximations from [`MathFacts`](https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/), [`[TaylorTwo]`](https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/#fact-taylortwo) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon + (1/2)\zeta(\zeta-1) \epsilon^{2}$ and [`[TaylorOne]`](https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/#fact-taylorone) $(1+\epsilon)^{\zeta} \approx 1 + \zeta \epsilon$, and the handout's prudence term $\prudEx = (\CRRA-1)/2$, the expression in braces
 in the handout's [normalized Euler equation](#eq:TBS-BeforePFStep) can be rewritten
 
 ```{math}

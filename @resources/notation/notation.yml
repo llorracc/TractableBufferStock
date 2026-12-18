@@ -11,7 +11,8 @@
 #     define:  "<defining equation, unicode>"          # optional
 #     latex:   {macro: '\Xyz', expansion: '<latex>', args: N}   # optional (glosses may omit); args if it takes #1..
 #     unicode: '<glyph(s)>'
-#     plain:   '<name for terminals and code>'           # optional; where unicode needs a combining underline
+#     plain:   '<name for terminals and code>'           # optional; where unicode needs a combining underline,
+#                                                          # or a language the project uses cannot read it as a name
 #     python:  '<HARKishName>'                          # optional; PROPOSED if not in use
 #     aliases: ["<sanctioned alternates + where>"]      # optional
 #     dialects: {<key>: {expansion, home, note, status}}   # optional; DECLARED divergences
@@ -20,8 +21,17 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.5.1       # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-12-02   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.8.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-12-17   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.8.0: the risk premium \RiskPrem = π* (scoped: no inflation π) and Kimball's
+                        #        precautionary premium \PrecPrem = μ* (scoped: no \logmNrmEx), for the
+                        #        book's chapter Uncertainty, Risk Aversion, and Prudence (owner, 2026-12-17)
+                        # 15.7.0: plain names for TractableBufferStock's objects in code: G_hfix for G̊; a
+                        #        row for ℧ (\urate), p_unemp; plain now also covers a glyph that code
+                        #        cannot use as a name (owner, 2026-12-15)
+                        # 15.6.0: labor supply: the Frisch elasticity \FrischElas = η (scoped), an
+                        #        occupation's relative wage growth \WGroFacRel = 𝛤 (scoped), the weight
+                        #        on the disutility of work \labDisWgt = B (owner, 2026-12-09)
                         # 15.5.1: retired aliases of one-symbol macros (\TaxLev, \TaxRte, \tax, \riskyELev)
                         #        lose their braces, so KaTeX tucks a subscript as it did before
                         # 15.5.0: taxes: \taxRte = τ (\TaxRte, \tax retired aliases); the lump-sum tax a
@@ -315,6 +325,16 @@ symbols:
     python: 'UnempPrb'
     conflicts_checked: "Was 'probability of the zero-income event', python pZero (used nowhere in HARK). HARK's UnempPrb is this object; the probability of the worst income is \\pWorst (HARK's WorstIncPrb). The two coincide when ξ_u = 0. Bears out the HARK-session ruling of 2026-10-20 16:01: 'it is improper to include the unemployment shock as just another value of the transitory shock'."
     ruling: {date: 2026-10-22, source: "owner, in the econ-ark-tools session, 2026-10-22 07:31:41 EDT: ℘ is the probability of unemployment (HARK UnempPrb), chosen over the probability of zero income. Earlier: 2026-07-14, T5"}
+
+  unemployment-prob-permanent:
+    gloss: "the probability that an employed consumer becomes unemployed for good; not ℘ (\\pZero), which in BST is the probability of an unemployment event that lasts one period"
+    latex: {macro: '\urate', expansion: '{\mho}'}
+    unicode: '℧'
+    plain: 'p_unemp'
+    python: 'UnempPrb'
+    scope: "TractableBufferStock and code for its model"
+    conflicts_checked: "\\urate is econark-shortcuts.sty's, with this print; the row records it and changes no print. python: HARK's TractableConsumerType takes this object as UnempPrb, the name HARK's other types use for ℘, so the two rows share it. No row has the plain name p_unemp; bellman-dev's buffer-stock stage writes ℘ as p_zero, which is in no row here."
+    ruling: {date: 2026-12-15, source: "owner, in the jd_bellman-dev session on jhu-dell, 2026-12-15 17:32:41 EST: 'tell the tractable session to fix its letters per your recommendations', and 17:54:57 EST: 'I approve of all your recommendations and want to implement them' (relayed to the jd_TractableBufferStock session and checked there). This change: owner, in the jd_TractableBufferStock session, 2026-12-16 08:47:54 EST, on its text as shown: 'yes, make the fixes and open the PR'", rationale: "a stage file needs names that code can read"}
 
   mpc-min:
     gloss: "limiting MPC as m→∞ (PF MPC); pessimist/lower-bound underline"
@@ -1290,6 +1310,7 @@ symbols:
     define: "G̊ = G/℧̸ (℧̸ = 1 − ℧, \\erate)"
     latex: {macro: '\WGroFachFix', expansion: '\mathring{\WGroFac}'}
     unicode: 'G̊'
+    plain: 'G_hfix'
     scope: "documents that write no survival-ring macro (\\DiscFacEff, \\APFacEff, \\RPFacEff, \\GPFacEff, \\GPFacLiv, \\RfreeEff, \\rfreeEff, \\discRteEff, \\PDVEff): in the course, TractableBufferStock"
     conflicts_checked: "New in v14.3.0. The ring's unscoped meaning is the survival-inclusive variant (the ring rule); TractableBufferStock writes no survival-ring macro, so this second meaning is scoped (accent-locality). Read as the survival ring itself, the rows would need no scope but would take the …Eff names, against the owner's …hFix names. Uses, counted by cc:course-choice in the book's TractableBufferStock page (fc6352e) and the handout (cdec191): page 62, handout 62."
     ruling: {date: 2026-11-18, source: "owner, in the cc:course-choice session (as relayed by that session, from ccarroll; not checkable from jhu-dell), 2026-11-18 23:03:12 EST: 'I accept all of your recommendations', and 23:03:18 EST: 'implement them'; recommendation 18 reads 'one registry batch: TractableBufferStock's own objects (its page's 36 and its handout's 49 overlap), with \\vEndFunc and \\PIHMPC'. Rows proposed by cc:course-choice (llorracc/workspace-course-choice 7190e07, notation/registry-changes-2026-11-18_TractableBufferStock.md); merged under the owner's 2026-11-17 20:18:01 EST '3. yes, merge' (registry PRs that add the course's proposed rows merge once CI passes). The names (…hFix) and the ring: the owner's rulings of 2026-11-08, 16:17:09 and 16:25:48 EST, as cc:course-choice reports them", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
@@ -1663,6 +1684,49 @@ symbols:
     aliases: ["NARK's z for leisure", "the leisure share is ζ (\\leiShare)"]
     conflicts_checked: "z was the matching elasticity (2026-08-30), which moves to ϖ in the same ruling; \\zNrm is only the generic normalized z"
     ruling: {date: 2026-11-03, source: "owner, in the cc:course-choice session, 08:08:44 EST: 'z for leisure; elasticity takes ϖ'; adopted in the econ-ark-tools session, 2026-11-04 19:20:49 EST: 'adopt them'", rationale: "as NARK and the course write it"}
+
+  frisch-elasticity:
+    gloss: "the Frisch elasticity of labor supply: the elasticity of hours l (\\labor) with respect to the wage 𝖶 (\\Wage), holding the marginal utility of wealth fixed. With separable utility that is holding consumption fixed: z/l (\\leisure) under log Cobb-Douglas utility in consumption and leisure, and η itself under u = log c − B l^{1+1/η}/(1+1/η) (\\labDisWgt). A number, so italic (rule C)"
+    define: "η = ∂log l/∂log 𝖶 |_{λ fixed}"
+    latex: {macro: '\FrischElas', expansion: '\eta'}
+    unicode: 'η'
+    scope: "documents that write no \\extElas: the pages on labor supply (in the book, ConsAndLaborSupply and RBC-Prescott) and questions on labor supply"
+    conflicts_checked: "New in v15.6.0. η is \\extElas, the externality elasticity (Romer86, LucasGrowth, Endogenous); that row has no scope, so it keeps η wherever the two meet (letter-locality, 2026-11-17). Neither labor-supply page of the book writes \\extElas (main 28b5f2a). No other row or macro prints η (checked 2026-12-09 at fd541074). The book's other η's are throwaway letters on pages without labor supply (as reported by cc_ConsAndLaborSupply): regression coefficients in TractableBufferStock, a small perturbation in Habits, a variance combination in Portfolio-Multi-CRRA. ConsAndLaborSupply's own η, ζ/(1−ζ) (27 η's at 28b5f2a), is rewritten with ζ (\\leiShare), so that chapter uses η only for this. Passed over: γ (the BufferStockTheory and HAFiscal dialect for risk aversion), ε and ρ (RBC-Prescott's productivity innovation and persistence), ι (it reads as the index i)."
+    ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'; 12:56:08 EST: 'I think we need a registry entry for the Frisch elasticity, if we don't have one already -- make a suggestion'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  wage-growth-relative:
+    gloss: "an occupation's wage growth factor relative to the average: G_i = G𝛤_i, where G is wage growth (\\WGroFac). A number, so italic (rule C)"
+    define: "𝛤_i = G_i/G"
+    latex: {macro: '\WGroFacRel', expansion: '\varGamma'}
+    unicode: '𝛤'
+    scope: "ConsAndLaborSupply"
+    conflicts_checked: "New in v15.6.0. Upright Γ is the growth factor's powerlaw/HARK dialect (the growth-factor row), which no book page writes as an object; italic 𝛤 (\\varGamma) is in no row or macro (checked 2026-12-09 at fd541074). The chapter writes upright Γ beside roman G, \\WGroFac_{i} = \\WGroFac\\Gamma_{i} (9 uses at the book's 28b5f2a); rule C makes it italic, as \\ADElas became 𝛺."
+    ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'; 12:56:08 EST: 'for other raw characters (η and Γ, e.g.) figure out what they are mathematically and propose registry macros for them'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  labor-disutility-weight:
+    gloss: "the weight on the disutility of work in u = log c − B l^{1+1/η}/(1+1/η) (η is \\FrischElas), whose intratemporal condition is 𝖶/c = B l^{1/η}. A number, so italic (rule C)"
+    latex: {macro: '\labDisWgt', expansion: 'B'}
+    unicode: 'B'
+    conflicts_checked: "New in v15.6.0. No row prints B (checked 2026-12-09 at fd541074); italic B is otherwise only the generic \\BNrm of econark-shortcuts.sty, which has no meaning and prints the same (as D for \\Debt, v14.1.0)."
+    ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  risk-premium-pratt:
+    gloss: "the Pratt-Arrow risk premium: the cut in certain consumption that leaves the consumer exactly as badly off as a mean-zero risk ε around consumption c̄ does, so it measures willingness to pay to have the risk removed. For a small risk it is absolute risk aversion, −u″/u′, times half the variance σ² (\\std). The star is part of the symbol. A number, so italic (rule C). Pratt (1964)"
+    define: "u(c̄ − π*) = 𝔼[u(c̄ + ε)];  π* ≈ (σ²/2)(−u″(c̄)/u′(c̄))"
+    latex: {macro: '\RiskPrem', expansion: '{\pi^{*}}'}
+    unicode: 'π*'
+    scope: "documents that write no inflation π: under the π convention a document that writes inflation gives this object another letter, declared in its own macro file (as for \\UpdatePrb)"
+    conflicts_checked: "New in v15.8.0. No row or shared macro prints π (checked 2026-12-17 at d7b5ecbd): \\matchElas is ϖ, and \\UpdatePrb's Π carries this row's scope. π is inflation by convention (terminology.yml, 2026-11-05), so the row holds only where no inflation is written. The book's chapter Uncertainty, Risk Aversion, and Prudence writes π only as π*, on 8 lines, and writes no inflation (the book's main f06f08f). Braced: in each of the chapter's uses the macro prints exactly as its \\pi^{*} (pdflatex box sizes, 2026-12-17), and a power, \\RiskPrem^{2}, compiles instead of stopping on a double superscript; a subscript sits after the star rather than under it, which no page writes."
+    ruling: {date: 2026-12-17, source: "owner, in the cc_intertemporal-choice session (on ccarroll), typed 2026-12-17 17:11:36 EST and checked here with claude-relay-check: '2. I think \\RiskPrem and \\PrecPrem should go in the registry, and nothing else from your table of 8', answering that session's proposal of rows, with the chapter's glyphs, for eight objects its chapter Uncertainty, Risk Aversion, and Prudence writes as raw letters (proposed here in its mail 20261217-173354-ccarroll-a138).", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  precautionary-premium-kimball:
+    gloss: "Kimball's precautionary premium: the cut in certain consumption that raises marginal utility as much as a mean-zero risk ε around consumption c̄ raises expected marginal utility, so a consumer facing the risk acts, at the margin, like one with no risk and μ* less consumption. For a small risk it is absolute prudence, −u‴/u″, times half the variance σ² (\\std). Under CRRA utility absolute prudence, (ϱ+1)/c̄, exceeds absolute risk aversion, ϱ/c̄, so for a small risk μ* > π* (\\RiskPrem). The star is part of the symbol. A number, so italic (rule C). Kimball (1990)"
+    define: "u′(c̄ − μ*) = 𝔼[u′(c̄ + ε)];  μ* ≈ (σ²/2)(−u‴(c̄)/u″(c̄))"
+    latex: {macro: '\PrecPrem', expansion: '{\mu^{*}}'}
+    unicode: 'μ*'
+    scope: "documents that write no \\logmNrmEx: bold μ, log excess resources, has no scope, so it keeps μ wherever the two meet (letter-locality)"
+    conflicts_checked: "New in v15.8.0. The only other μ in a row is \\logmNrmEx, bold μ (log excess resources). Weight and the star set the two apart, but rule B gives weight a meaning, so they are kept to different documents. No shared macro prints an italic μ (checked 2026-12-17 at d7b5ecbd); the legacy econark_demacro_demacro.sty still gives \\IncUnemp μ, which econark-shortcuts.sty prints as ξ_u, and no file here loads it. The book's chapter writes μ only as μ*, on 8 lines, and writes no \\logmNrmEx (the book's main f06f08f). Braced, as \\RiskPrem is. Terminology: 'precautionary premium' alone is banned in the powerlaw corpus and buffer-stock expositions (terminology.yml, 2026-07-16), whose sanctioned 'Kimball Precautionary Premium (KPP)' named the powerlaw draft's J, the buffer stock's adjustment, a different object that left the registry in v5.0.0; this row is Kimball's own premium, named as he named it, for pages outside that scope. notation-lint.sh cannot read scopes and flags the bare term anywhere it is run."
+    ruling: {date: 2026-12-17, source: "owner, in the cc_intertemporal-choice session (on ccarroll), typed 2026-12-17 17:11:36 EST and checked here with claude-relay-check: '2. I think \\RiskPrem and \\PrecPrem should go in the registry, and nothing else from your table of 8', answering that session's proposal of rows, with the chapter's glyphs, for eight objects its chapter Uncertainty, Risk Aversion, and Prudence writes as raw letters (proposed here in its mail 20261217-173354-ccarroll-a138).", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
 
   investment-tax-credit:
     gloss: "investment tax credit rate: the fraction of its spending on new capital that the tax code returns to the firm"

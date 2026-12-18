@@ -3,6 +3,50 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.8.0 — 2026-12-17
+
+MINOR: two new rows for the book's chapter Uncertainty, Risk Aversion, and Prudence; no existing macro prints
+differently.
+- **The Pratt-Arrow risk premium is `\RiskPrem` = π\*** (new row risk-premium-pratt): u(c̄ − π\*) = 𝔼[u(c̄ + ε)],
+  approximately absolute risk aversion times half the variance. Scoped to documents that write no inflation π, under
+  the π convention (2026-11-05), as `\UpdatePrb` is.
+- **Kimball's precautionary premium is `\PrecPrem` = μ\*** (new row precautionary-premium-kimball):
+  u′(c̄ − μ\*) = 𝔼[u′(c̄ + ε)], approximately absolute prudence times half the variance. Scoped to documents that
+  write no `\logmNrmEx` (bold μ), which keeps μ where the two meet (letter-locality).
+- **Both are braced, star included** (`{\pi^{*}}`, `{\mu^{*}}`): they print as the chapter's `\pi^{*}` and `\mu^{*}` in
+  each of its uses, and a power such as `\RiskPrem^{2}` compiles instead of stopping on a double superscript.
+- The term: "precautionary premium" alone stays banned in the powerlaw corpus and buffer-stock expositions
+  (terminology.yml); this row is Kimball's own premium, for pages outside that scope.
+- The owner, in the cc_intertemporal-choice session, typed 2026-12-17 17:11:36 EST (checked here with
+  claude-relay-check): "2. I think \RiskPrem and \PrecPrem should go in the registry, and nothing else from your table
+  of 8". The glyphs are the chapter's, as that session proposed.
+
+## v15.7.0 — 2026-12-16
+
+MINOR: names in code for two of TractableBufferStock's objects; no existing macro prints differently.
+- **G̊ (`\WGroFachFix`) gets the plain name `G_hfix`.**
+- **℧ (`\urate`) gets a row** (new row unemployment-prob-permanent), scoped to TractableBufferStock, with the plain
+  name `p_unemp`. ℘ (`\pZero`) is unchanged: in BST, the probability
+  of an unemployment event that lasts one period.
+- **`plain` also covers a glyph that code cannot read as a name** (README, the schema's note).
+
+## v15.6.0 — 2026-12-10
+
+MINOR: three new rows for labor supply, for the book's Consumption and Labor Supply and RBC-Prescott chapters; no
+existing macro prints differently.
+- **The Frisch elasticity is `\FrischElas` = η** (new row frisch-elasticity), scoped to documents that write no
+  `\extElas`: η stays the externality elasticity wherever the two meet (letter-locality). Neither labor-supply page
+  writes `\extElas`. ConsAndLaborSupply's other η, ζ/(1−ζ), is rewritten there with ζ (`\leiShare`), so it needs no row.
+- **An occupation's wage growth relative to the average is `\WGroFacRel` = 𝛤** (new row wage-growth-relative, scoped
+  to ConsAndLaborSupply): G_i = G𝛤_i, beside roman G (`\WGroFac`). Italic by rule C; the chapter wrote upright Γ.
+- **The weight on the disutility of work is `\labDisWgt` = B** (new row labor-disutility-weight), in
+  u = log c − B l^{1+1/η}/(1+1/η). It prints as the generic `\BNrm` does.
+- The owner, in the cc_ConsAndLaborSupply session (as relayed by it), 2026-12-09 12:56:08 EST: "I think we need a
+  registry entry for the Frisch elasticity, if we don't have one already -- make a suggestion"; 13:08:45 EST: "yes to
+  all registry choices". The relayed draft wrote wage growth as 𝖦; the rows write roman G, as `\WGroFac` prints.
+- Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit,
+  push and merge v15.6.0: "yes to 1, commit push and merge v15.6.0".
+
 ## v15.5.1 — 2026-12-02
 
 PATCH: four retired aliases print again exactly as their old names did.

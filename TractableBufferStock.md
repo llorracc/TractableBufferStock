@@ -76,7 +76,7 @@ The solution to the unemployed consumer's optimization problem
 is
 
 :::{margin}
-See [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) for a derivation, noting that human wealth is zero for the unemployed consumer.
+See [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) for a derivation, noting that human wealth is zero for the unemployed consumer.
 :::
 
 ```{math}
@@ -91,7 +91,7 @@ with uncertainty {cite:p}`carroll&kimball:concavity`; and $\RPFac$ is
 what {cite:t}`BufferStockTheory` calls the “return patience factor.”
 
 :::{margin}
-The Old English letter $\APFac = (\Rfree \DiscFac)^{1/\CRRA}$, which looks like a combination of $\Rfree, \DiscFac,$ and $\CRRA$, designates the “absolute patience factor,” which determines whether consumption rises ($\APFac > 1$), stays the same ($\APFac = 1$), or falls ($\APFac < 1$) in the perfect foresight problem (see [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA)). Terms like this are defined in {cite:t}`BufferStockTheory`, which we henceforth do not cite each time a new term is introduced; see it for further definition and discussion.
+The Old English letter $\APFac = (\Rfree \DiscFac)^{1/\CRRA}$, which looks like a combination of $\Rfree, \DiscFac,$ and $\CRRA$, designates the “absolute patience factor,” which determines whether consumption rises ($\APFac > 1$), stays the same ($\APFac = 1$), or falls ($\APFac < 1$) in the perfect foresight problem (see [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/)). Terms like this are defined in {cite:t}`BufferStockTheory`, which we henceforth do not cite each time a new term is introduced; see it for further definition and discussion.
 :::
 
 We now impose the “return impatience condition” (RIC),
@@ -109,7 +109,7 @@ interpretation is that the condition guarantees that the present discounted valu
 :::{margin}
 “Pathologically patient” consumers who do not satisfy this condition can be thought of as people who would hoard any incremental resources in order to enable even more extra spending in the distant future.
 
-For a perfect foresight consumer, [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that consumption grows by the factor $\APFac = (\Rfree\DiscFac)^{1/\CRRA}$, so if we do not impose the RIC, consumption would “want” to grow by a factor greater than the factor $\Rfree$ by which it is being discounted.
+For a perfect foresight consumer, [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) shows that consumption grows by the factor $\APFac = (\Rfree\DiscFac)^{1/\CRRA}$, so if we do not impose the RIC, consumption would “want” to grow by a factor greater than the factor $\Rfree$ by which it is being discounted.
 :::
 
 For many purposes (not least, the calibration of the model), it turns out to be useful to alternatively express
@@ -199,7 +199,7 @@ In a model with more realistic shocks – like a lognormal distribution of perma
 
 #### First Order Optimality Condition
 
-The same solution methods used in [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) can
+The same solution methods used in [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) can
 be applied here too (take the first order condition with respect to $\cLvl$, use
 the [`Envelope`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/Envelope) theorem); the only difference is the need to keep the expectations operator
 in place.  Using $\bullet$ as a placeholder for “e” or “u,” the
@@ -235,7 +235,7 @@ It will be useful now to define a “growth patience factor” (terminology just
 \GPFachFix = \left(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\WGroFachFix}\right),
 ```
 
-which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect foresight version of the model with permanent income growth factor $\WGroFachFix$ (again see [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA)).  Using this, {eq}`eq:TBS-Explicit` can be written as
+which is the factor by which ${\cNrm}^{\EmpLbl}$ would grow in the perfect foresight version of the model with permanent income growth factor $\WGroFachFix$ (again see [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/)).  Using this, {eq}`eq:TBS-Explicit` can be written as
 
 ```{math}
 :label: eq:TBS-BeforePFStep
@@ -368,7 +368,7 @@ In the limit as $\urate$ approaches zero, {eq}`eq:TBS-GICExistsSoln` reduces to 
 ,
 ```
 
-which, as in [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA),  we call a “growth impatience condition” (GIC) by analogy to the “return impatience condition” {eq}`eq:TBS-RIC` imposed earlier.  [`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that the limit of {eq}`eq:TBS-GICExistsSoln` as $\urate \downarrow 0$, $\WGroFac > \APFac$, ensures that a consumer facing no uncertainty is sufficiently impatient that their wealth-to-permanent-income ratio will fall over time.
+which, as in [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/),  we call a “growth impatience condition” (GIC) by analogy to the “return impatience condition” {eq}`eq:TBS-RIC` imposed earlier.  [`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) shows that the limit of {eq}`eq:TBS-GICExistsSoln` as $\urate \downarrow 0$, $\WGroFac > \APFac$, ensures that a consumer facing no uncertainty is sufficiently impatient that their wealth-to-permanent-income ratio will fall over time.
 We label the weaker condition {eq}`eq:TBS-GICExistsSoln` the “GIC-TBS” (the version of the GIC required for the $\dcEqZero$ locus to exist and slope upward in the Tractable Buffer Stock model).  It will always hold if the plain-vanilla $\GICWGro$ holds because $\urate \geq 0$.  A target level of wealth requires more: the $\GIChFix$, $\GPFachFix < 1$, which is stronger than the GIC-TBS but weaker than the $\GICWGro$, because $\WGroFachFix \geq \WGroFac$.  Thus, a consumer who, in the absence of uncertainty, would satisfy both the RIC and the $\GICWGro$, will have a positive finite target level of wealth when uncertainty is introduced.
 
 :::{margin}
@@ -482,7 +482,7 @@ algebra can be solved explicitly.
 #### Finite Human Wealth and the Existence of a Target
 
 Interestingly, the limit of the buffer stock model as $\urate \downarrow 0$ is *not* the perfect foresight solution obtained when $\urate$ is exactly equal to zero.
-[`PerfForesightCRRA`](https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes/consumption/PerfForesightCRRA) shows that in the perfect foresight context, it is necessary to impose the Finite Human Wealth Condition $\Rfree > \WGroFac$ (henceforth, $\FHWCWGro$) to obtain a sensible solution.  But if the $\FHWCWGro$ holds, the $\GICWGro$ is strictly stronger than the RIC, because the combination $\APFac/\WGroFac < 1$ and $\Rfree > \WGroFac$ obviously implies $\APFac/\Rfree < 1$.  If we substitute $\WGroFachFix$ for $\WGroFac$, we can define the corresponding version of the condition in the case where growth is $\WGroFachFix$: the $\FHWChFix$.
+[`PerfForesightCRRA`](https://llorracc.github.io/PerfForesightCRRA/) shows that in the perfect foresight context, it is necessary to impose the Finite Human Wealth Condition $\Rfree > \WGroFac$ (henceforth, $\FHWCWGro$) to obtain a sensible solution.  But if the $\FHWCWGro$ holds, the $\GICWGro$ is strictly stronger than the RIC, because the combination $\APFac/\WGroFac < 1$ and $\Rfree > \WGroFac$ obviously implies $\APFac/\Rfree < 1$.  If we substitute $\WGroFachFix$ for $\WGroFac$, we can define the corresponding version of the condition in the case where growth is $\WGroFachFix$: the $\FHWChFix$.
 
 :::{margin}
 The [appendix to perfect foresight CRRA](https://llorracc.github.io/PerfForesightCRRA/PerfForesightCRRA-Appendix.pdf) shows that if the $\FHWCWGro$ fails, the limit of the perfect foresight model is $\cFunc(\mNrm)=\infty~\forall~\mNrm$, which is not a useful or plausible solution.

@@ -16,8 +16,11 @@ MyST has no macros for text, so the handout's text macros (\\handoutC, ...) beco
 addresses are read at run time from their definitions in
 @resources/texlive/texmf-local/tex/latex/llorracc-handouts.sty, and the figures' folder and the companion
 PDFs' names from @local/dir-paths.tex. This is a web page, so it takes the definitions a web build of the
-.sty takes: those in its \\ifdvi block too ("If doing a web version"), which link to the HTML versions of
-the other handouts. As in LaTeX, the last definition of a macro wins.
+.sty takes: the first branch of each \\ifdvi ... \\else ... \\fi, which links to the web versions of the other
+handouts, not the second, which links to their PDFs. As in LaTeX, the last definition of a macro wins. Since
+econ-ark-tools #95 [handout-pages], \\handoutC{Name} and its kin call \\llorracc@handout, which links to Name's own
+GitHub Pages when the .sty lists Name with \\handoutHome, and to its econ2 page otherwise; this script makes the
+same choice for each name.
 
 The three pages make one site, as the three PDFs make one handout; the site's download menu has the PDFs
 (myst.yml). A link to a companion, \\href{\\HandoutPDF}, \\href{\\AppendixPDF} or \\href{\\MacroPDF}, goes to the
@@ -120,12 +123,69 @@ def without_hcode_branches(text):
     return re.sub(r"\\ifdefined\\HCode\b.*?\\else\b(.*?)\\fi\b", r"\1", text, flags=re.S)
 
 
+# A TeX conditional's words: any \\if... opens one (\\ifdvi, \\ifcsname, \\ifdefined, \\ifx, ...), \\fi closes it.
+CONDITIONAL = re.compile(r"\\(if[A-Za-z@]*|else|fi)(?![A-Za-z@])")
+
+
+def web_branches(text):
+    """`text` with each \\ifdvi ... \\else ... \\fi (or \\ifdvi ... \\fi) replaced by its first branch, the one a web
+    build (tex4ht) takes. Conditionals nested inside are kept, and their \\else and \\fi are not the block's."""
+    out, i = [], 0
+    while (m := re.search(r"\\ifdvi(?![A-Za-z@])", text[i:])) is not None:
+        start = i + m.start()
+        out.append(text[i:start])
+        depth, else_at, fi = 0, None, None
+        for t in CONDITIONAL.finditer(text, i + m.end()):
+            word = t.group(1)
+            if word.startswith("if"):
+                depth += 1
+            elif word == "else" and depth == 0 and else_at is None:
+                else_at = t.start()
+            elif word == "fi":
+                if depth == 0:
+                    fi = t
+                    break
+                depth -= 1
+        if fi is None:
+            raise ConversionError("an \\ifdvi without its \\fi")
+        out.append(text[i + m.end():else_at if else_at is not None else fi.start()])
+        i = fi.end()
+    out.append(text[i:])
+    return "".join(out)
+
+
+def handout_links(path):
+    """What \\llorracc@handout needs, from the .sty's web build: its body (three arguments) and the names that
+    \\handoutHome lists, whose handouts have GitHub Pages. (None, set()) if the .sty has no \\llorracc@handout."""
+    text = web_branches(strip_comments(path.read_text()))
+    homes = set(re.findall(r"\\handoutHome\{([^{}]+)\}", text))
+    m = re.search(r"\\newcommand\{\\llorracc@handout\}\[3\]", text)
+    if m is None:
+        return None, homes
+    body, _ = read_group(text, m.end())
+    return body, homes
+
+
+def resolve_handout_link(body, defn, homes):
+    """`body` with each \\llorracc@handout{a}{b}{Name} written out: its definition `defn` with the arguments put in,
+    and its \\ifcsname llorracc@handout@home@Name\\endcsname ... \\else ... \\fi decided as LaTeX decides it."""
+    def one(m):
+        if defn is None:
+            raise ConversionError("\\llorracc@handout is used but the .sty does not define it")
+        out = defn
+        for k, arg in enumerate(m.groups(), 1):
+            out = out.replace(f"#{k}", arg)
+        c = re.fullmatch(r"\s*\\ifcsname\s*llorracc@handout@home@([^\\\s]+)\\endcsname(.*?)\\else(.*?)\\fi\s*", out, re.S)
+        if c is None:
+            raise ConversionError(f"\\llorracc@handout's definition, {defn!r}, is not the form this script reads")
+        return (c.group(2) if c.group(1) in homes else c.group(3)).strip()
+    return re.sub(r"\\llorracc@handout\{([^{}]*)\}\{([^{}]*)\}\{([^{}]*)\}", one, body)
+
+
 def macro_definitions(path, names, text=None):
-    """Read \\newcommand / \\providecommand definitions of the given names: {name: (nargs, body)}."""
-    text = strip_comments(path.read_text()) if text is None else text
-    for block in re.findall(r"\\ifdvi\b(.*?)\\fi\b", text, flags=re.S):
-        if "\\else" in block:  # then "the last definition wins" would no longer be the web's
-            raise ConversionError(f"{path.name}: an \\ifdvi block with an \\else; read its branches by hand")
+    """Read \\newcommand / \\providecommand definitions of the given names: {name: (nargs, body)}.
+    A web page takes a web build's definitions: those in the first branch of each \\ifdvi (web_branches)."""
+    text = web_branches(strip_comments(path.read_text()) if text is None else text)
     found = {}
     for m in re.finditer(r"\\(?:newcommand|providecommand|renewcommand)\{\\([A-Za-z]+)\}(\[(\d)\])?", text):
         name = m.group(1)
@@ -203,6 +263,7 @@ class Converter:
         self.name = name  # the document: NAME.tex makes NAME.md
         self.targets = targets  # every target in the three documents (all_targets)
         self.text_macros = macro_definitions(HANDOUTS_STY, TEXT_MACROS)
+        self.handout_link, self.handout_homes = handout_links(HANDOUTS_STY)
         dir_paths = without_hcode_branches(strip_comments(DIR_PATHS.read_text()))
         paths = macro_definitions(DIR_PATHS, ("FigDir",) + COMPANIONS, dir_paths)
         self.paths = {k: v[1].replace("\\econtexRoot/", "") for k, v in paths.items()}
@@ -530,6 +591,7 @@ class Converter:
             for a in range(1, nargs + 1):
                 arg, k = read_group(s, k)
                 body = body.replace(f"#{a}", arg)
+            body = resolve_handout_link(body, self.handout_link, self.handout_homes)
             out.append(self.convert(body))
             return k
         if name in ("bibliographystyle", "bibliography"):

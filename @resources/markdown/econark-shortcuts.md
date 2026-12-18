@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.5.1) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.8.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -404,6 +404,9 @@
 \newcommand{\Labor}{\LLvl}
 \newcommand{\labor}{l}
 \newcommand{\leisure}{z}
+\newcommand{\FrischElas}{\eta}
+\newcommand{\WGroFacRel}{\varGamma}
+\newcommand{\labDisWgt}{B}
 \newcommand{\itcRte}{\chi}
 \newcommand{\savRte}{\mathsf{s}}
 \newcommand{\netWorth}{\mathsf{n}}
@@ -601,11 +604,13 @@
 \newcommand{\Nxt}{_{\prdNxt}}
 \newcommand{\Now}{_{\prdt}}
 \newcommand{\permShkNxt}{\psi\Nxt}
+\newcommand{\PrecPrem}{{\mu^{*}}}
 \newcommand{\mBalLvl}{\check{m}}
 \newcommand{\mNrmEx}{\ddot{m}}
 \newcommand{\mNrmMin}{\underline{m}}
 \newcommand{\mNrmNxt}{m\Nxt}
 \newcommand{\mNrmNow}{m\Now}
+\newcommand{\RiskPrem}{{\pi^{*}}}
 \newcommand{\tranShkNxt}{\tranShkAll\Nxt}
 \newcommand{\wbar}{o}
 \newcommand{\wbarNxt}{\wbar\Nxt}
