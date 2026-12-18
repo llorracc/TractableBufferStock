@@ -635,7 +635,7 @@ in case of disaster (unemployment).
 This is an implication not just of the CRRA utility function used here but of the general class of continuously differentiable utility functions that satisfy the usual *Inada condition* $\uFunc^{\prime}(0) = \infty$.
 :::
 
-#### Consumption Growth for a Consumer Who Stays Employed Is Downward Sloping in $\mNrmE$
+#### Consumption Growth Is Downward Sloping in $\mNrmE$
 
 {numref}`fig:TBS-GrowthA` (“the growth diagram”) illustrates some of the same points in a different
 way.  It depicts the growth rate of consumption as a function of $\mNrmE_{t}$.
