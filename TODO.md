@@ -10,7 +10,6 @@ public for now. It is to become a private repository whose web version is public
    site stays public after the repository goes private. Never privatize before the site is up.
    Its two public forks stay public, as copies of the history up to when they were made.
 
-3. **At the next compile, update `@resources` first,** to econ-ark-tools master 5c9a6b67 or later: turn on
-   `\usepackage[handoutheadings]{llorracc-handouts}`, rebuild, run every check, and see that every heading
-   fits on one line (myst-kit's `check-heading-lines.py`); and title the appendix "Appendix: Tractable Buffer Stock Saving", as the book does. The steps and cautions are in the course
-   workspace's memory `handouts-update-resources-at-next-compile`.
+3. **Done on 2026-12-17, at the compile for the note's sentence and the bounds:** `@resources` updated to
+   econ-ark-tools 365280a (registry v15.8.0), handout headings on, and the appendix and the note titled as the book
+   titles them ("Appendix: Tractable Buffer Stock Saving", "Buffer Stock Saving in a Small Open Economy").
